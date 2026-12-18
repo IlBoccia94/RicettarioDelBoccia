@@ -49,11 +49,13 @@
         <label class="wide">Descrizione<textarea id="edit-description" rows="2" maxlength="400" placeholder="Descrivi il piatto"></textarea></label>
         <label>Categoria<select id="edit-category" required></select></label><label>Alimentazione<select id="edit-diet" required></select></label>
         <label>Difficoltà<select id="edit-difficulty" required></select></label><label>Porzioni<input type="number" id="edit-servings" min="1" max="100" step="1" required></label>
+        <label>Porzioni massime (facoltativo)<input type="number" id="edit-servings-max" min="1" max="100" step="1"></label><label>Unità delle porzioni (facoltativo)<input id="edit-serving-label" placeholder="es. tartufini" maxlength="30"></label>
         <label>Preparazione (min)<input type="number" id="edit-prep" min="0" max="9999" required></label><label>Cottura (min)<input type="number" id="edit-cook" min="0" max="9999" required></label>
         <label>Riposo (min)<input type="number" id="edit-rest" min="0" max="9999" required></label>
-        <label>Foto (URL HTTPS, facoltativo)<input id="edit-image" placeholder="https://..."></label>
+        <label>Riposo massimo (min, facoltativo)<input type="number" id="edit-rest-max" min="0" max="9999"></label>
+        <label class="wide">Foto (URL HTTPS, facoltativo)<input id="edit-image" placeholder="https://..."></label>
       </div>
-      <h3>Ingredienti</h3><div class="ingredient-labels"><span>Quantità</span><span>Unità</span><span>Ingrediente</span><span></span></div><div id="ingredient-editor"></div><button type="button" class="button subtle" id="add-ingredient">＋ Ingrediente</button>
+      <h3>Ingredienti</h3><div class="ingredient-labels"><span>Quantità</span><span>Max (fac.)</span><span>Unità</span><span>Ingrediente</span><span></span></div><div id="ingredient-editor"></div><button type="button" class="button subtle" id="add-ingredient">＋ Ingrediente</button>
       <h3>Procedimento</h3><label>Scrivi un passaggio per riga<textarea id="edit-steps" rows="6" required placeholder="Prepara gli ingredienti..."></textarea></label>
       <label>Preparazione in anticipo (facoltativa)<textarea id="edit-ahead" rows="3"></textarea></label>
       <label>Consigli (uno per riga, facoltativi)<textarea id="edit-tips" rows="3"></textarea></label>

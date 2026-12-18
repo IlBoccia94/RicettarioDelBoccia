@@ -34,5 +34,74 @@ window.RECIPE_SEED = [
     ahead: 'Dopo pranzo puoi assemblare le cocotte senza cuocerle: ricopri bene le patate con la crema, copri e riponi subito in frigorifero. Prima di cena rimuovi la pellicola, copri con alluminio e inforna a 190 °C per circa 40 minuti; poi scopri, aggiungi pangrattato e fai gratinare per altri 15–20 minuti. Controlla la morbidezza delle patate prima di servire.',
     tips: ['Una manciata di porcini secchi reidratati rende il sapore più intenso.', 'Aggiungi granella di nocciole tostate al momento di servire.', 'Per un impiattamento speciale, servi su un fondo di vellutata di zucca.'],
     createdAt: '2026-12-18T12:00:00.000Z'
+  },
+  {
+    "id": "tartufini-vegani-nocciolata-dark",
+    "title": "Tartufini vegani alla Nocciolata Dark con cuore croccante",
+    "description": "Una ricetta senza cottura, con un cuore di nocciola croccante, un interno morbido alla Nocciolata Dark Rigoni di Asiago e un sottile guscio di cioccolato fondente.",
+    "category": "Dessert",
+    "diet": "Vegana",
+    "difficulty": "Facile",
+    "servings": 10,
+    "servingsMax": 12,
+    "servingLabel": "tartufini",
+    "prep": 25,
+    "cook": 0,
+    "rest": 180,
+    "restMax": 195,
+    "image": "assets/tartufini-nocciolata.webp",
+    "ingredients": [
+      {
+        "amount": 120,
+        "unit": "g",
+        "name": "Nocciolata Bio La Dark Rigoni di Asiago"
+      },
+      {
+        "amount": 130,
+        "amountMax": 150,
+        "unit": "g",
+        "name": "Biscotti Oro Saiwa Classico"
+      },
+      {
+        "amount": 25,
+        "unit": "g",
+        "name": "Granella di nocciole tostate"
+      },
+      {
+        "amount": 10,
+        "amountMax": 12,
+        "unit": "",
+        "name": "Nocciole intere tostate"
+      },
+      {
+        "amount": 100,
+        "amountMax": 120,
+        "unit": "g",
+        "name": "Cioccolato fondente vegano"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "Cacao amaro (facoltativo)"
+      }
+    ],
+    "steps": [
+      "Trita i biscotti. Riduci 130 g di biscotti in briciole finissime, quasi una farina. Tieni gli altri 20 g da parte per regolare la consistenza.",
+      "Prepara l'impasto. Mescola i biscotti con 120 g di Nocciolata Dark e 25 g di granella. Lavora fino a ottenere una consistenza simile a una plastilina compatta. Se appiccica troppo, aggiungi gradualmente i biscotti rimasti.",
+      "Riposa e forma i tartufini. Metti l'impasto in frigorifero per 30 minuti. Dividilo in 10–12 porzioni, inserisci una nocciola intera al centro di ciascuna e forma palline compatte di circa 3 cm.",
+      "Fai rassodare. Disponi le palline su carta forno e mettile in frigorifero per almeno 2 ore. Devono risultare ben compatte prima di ricoprirle.",
+      "Prepara il guscio fondente. Sciogli il cioccolato fondente a bagnomaria, evitando che entri acqua. Lascialo intiepidire leggermente, poi immergi ogni tartufino aiutandoti con una forchetta. Fai colare l'eccesso per ottenere uno strato sottile.",
+      "Decora e completa. Prima che il cioccolato si solidifichi, aggiungi un pizzico di granella sopra ogni tartufino (tienine un po' da parte o preparane altra per decorare). Riponi in frigorifero per altri 30–45 minuti, fino a quando il guscio sarà solidificato."
+    ],
+    "ahead": "Puoi prepararli il pomeriggio o il giorno precedente. Conservali in frigorifero, in un contenitore chiuso. Per il trasporto usa preferibilmente una borsa termica, soprattutto se devono aspettare un'ora o più. Durante il quiz, in un locale fresco dovrebbero mantenere la forma per 1–2 ore, ma il guscio di fondente non temperato può ammorbidirsi e sporcare leggermente le dita.",
+    "tips": [
+      "Importante: nessun latte vegetale e nessuna acqua. Controlla che biscotti e fondente non contengano ingredienti di origine animale.",
+      "Le dosi citate nel procedimento si riferiscono alla resa base di 10–12 tartufini: se cambi le porzioni, usa le quantità ricalcolate nella lista ingredienti.",
+      "Il guscio sarà più stabile rispetto alla semplice copertura di cacao, ma per una finitura davvero croccante e resistente servirebbe temperare il cioccolato.",
+      "Confezione regalo ❤️: sistema sei tartufini in una scatolina con pirottini individuali e un piccolo biglietto scritto a mano.",
+      "Biglietto: «Ho preso una delle cose che ami di più e ho provato a renderla ancora più dolce. Non so se ci sono riuscito, ma ci ho messo tutto il cuore. ❤️»",
+      "Il segreto della riuscita: non aggiungere liquidi, controlla la compattezza dell'impasto prima di formare le palline e mantieni il guscio di fondente sottile. Così avrai un esterno più consistente e un interno morbido, con il gusto della Nocciolata ben riconoscibile."
+    ],
+    "createdAt": "2026-12-18T21:10:00.000Z"
   }
 ];

@@ -1,6 +1,6 @@
 # Il Ricettario del Boccia
 
-Un ricettario personale in italiano, responsive e installabile come **PWA**. La prima ricetta è la millefoglie vegana di patate e funghi, con foto illustrativa.
+Un ricettario personale in italiano, responsive e installabile come **PWA**. Le ricette iniziali sono la millefoglie vegana di patate e funghi e i tartufini vegani alla Nocciolata Dark, con foto illustrative.
 
 ## Avvio
 
@@ -28,6 +28,6 @@ In Settings → Pages, selezionare **Deploy from a branch**, ramo **main**, cart
 
 ## Aggiungere ricette condivise
 
-Modificare l'array `window.RECIPE_SEED` in `recipes.js` tramite commit. Ogni ricetta ha ID stabile, titolo, descrizione, categoria, alimentazione, difficoltà, porzioni, tempi in minuti, foto, ingredienti strutturati, procedimento e note. Gli ingredienti con amount null sono "q.b.". Le modifiche locali a una ricetta prevalgono sulla versione del repository sul dispositivo.
+Modificare l'array `window.RECIPE_SEED` in `recipes.js` tramite commit. Ogni ricetta ha ID stabile, titolo, descrizione, categoria, alimentazione, difficoltà, porzioni, tempi in minuti, foto, ingredienti strutturati, procedimento e note. Gli ingredienti con amount null sono "q.b.". Per gli intervalli si può impostare amountMax (opzionale); servingsMax e restMax permettono di indicare rese e tempi di riposo variabili, servingLabel personalizza l’unità delle porzioni. Le modifiche locali a una ricetta prevalgono sulla versione del repository sul dispositivo.
 
 Per distribuire una nuova versione del service worker, aggiornare il nome della cache in `sw.js` quando cambia la shell statica.
