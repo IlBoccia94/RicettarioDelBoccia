@@ -587,7 +587,7 @@ window.RECIPE_SEED = [
       {
         "amount": 600,
         "unit": "ml",
-        "name": "brodo vegetale caldo"
+        "name": "brodo vegetale caldo senza glutine"
       },
       {
         "amount": 0.5,
@@ -602,7 +602,7 @@ window.RECIPE_SEED = [
       {
         "amount": 40,
         "unit": "g",
-        "name": "Philadelphia vegetale (facoltativo)"
+        "name": "Philadelphia vegetale senza glutine (facoltativo)"
       },
       {
         "amount": 0.5,
@@ -627,7 +627,8 @@ window.RECIPE_SEED = [
       "Grattugia soltanto la parte gialla della scorza.",
       "Puoi sostituire il Philadelphia con 15 g di burro vegetale."
     ],
-    "createdAt": "2026-12-18T22:10:01Z"
+    "createdAt": "2026-12-18T22:10:01Z",
+    "glutenFree": true
   },
   {
     "id": "cavolfiore-teriyaki",
@@ -821,7 +822,7 @@ window.RECIPE_SEED = [
       {
         "amount": 4,
         "unit": "",
-        "name": "tortillas piccole vegane"
+        "name": "tortillas piccole di mais, vegane e senza glutine"
       },
       {
         "amount": 240,
@@ -861,7 +862,7 @@ window.RECIPE_SEED = [
       {
         "amount": 60,
         "unit": "g",
-        "name": "yogurt vegetale bianco non zuccherato"
+        "name": "yogurt vegetale bianco non zuccherato senza glutine"
       },
       {
         "amount": 1,
@@ -885,7 +886,8 @@ window.RECIPE_SEED = [
     "tips": [
       "Lascia restringere bene il ripieno per evitare che le tortillas si bagnino troppo."
     ],
-    "createdAt": "2026-12-18T22:10:04Z"
+    "createdAt": "2026-12-18T22:10:04Z",
+    "glutenFree": true
   },
   {
     "id": "curry-ceci-spinaci-cocco",
@@ -913,7 +915,7 @@ window.RECIPE_SEED = [
       {
         "amount": 200,
         "unit": "ml",
-        "name": "latte di cocco da cucina"
+        "name": "latte di cocco da cucina senza glutine"
       },
       {
         "amount": 150,
@@ -938,7 +940,7 @@ window.RECIPE_SEED = [
       {
         "amount": 1,
         "unit": "cucchiaino",
-        "name": "mix di curcuma, cumino e coriandolo",
+        "name": "mix di curcuma, cumino e coriandolo senza glutine",
         "amountMax": 2
       },
       {
@@ -969,7 +971,8 @@ window.RECIPE_SEED = [
       "Per una salsa ancora più cremosa schiaccia alcuni ceci direttamente in padella.",
       "Se usi una miscela di curry pronta, controlla che non contenga peperoni, paprika o peperoncino se vuoi evitarli."
     ],
-    "createdAt": "2026-12-18T22:10:05Z"
+    "createdAt": "2026-12-18T22:10:05Z",
+    "glutenFree": true
   },
   {
     "id": "fagottini-spinaci-philadelphia",
@@ -1059,7 +1062,7 @@ window.RECIPE_SEED = [
       {
         "amount": 100,
         "unit": "g",
-        "name": "farina di ceci"
+        "name": "farina di ceci senza glutine"
       },
       {
         "amount": 100,
@@ -1085,7 +1088,7 @@ window.RECIPE_SEED = [
       {
         "amount": 80,
         "unit": "g",
-        "name": "yogurt vegetale bianco (facoltativo)"
+        "name": "yogurt vegetale bianco senza glutine (facoltativo)"
       },
       {
         "amount": 1,
@@ -1105,7 +1108,8 @@ window.RECIPE_SEED = [
       "Strizzare molto bene le zucchine è il segreto per frittelle compatte e non acquose.",
       "Forma frittelle piccole e sottili per garantire la cottura della farina di ceci."
     ],
-    "createdAt": "2026-12-18T22:10:07Z"
+    "createdAt": "2026-12-18T22:10:07Z",
+    "glutenFree": true
   },
   {
     "id": "tartellette-cipolla-caramellata",
@@ -1248,12 +1252,12 @@ window.RECIPE_SEED = [
       {
         "amount": 100,
         "unit": "g",
-        "name": "cioccolato fondente vegano"
+        "name": "cioccolato fondente vegano senza glutine"
       },
       {
         "amount": 150,
         "unit": "ml",
-        "name": "panna vegetale da montare, ben fredda"
+        "name": "panna vegetale da montare senza glutine, ben fredda"
       },
       {
         "amount": 1,
@@ -1263,7 +1267,7 @@ window.RECIPE_SEED = [
       {
         "amount": 1,
         "unit": "cucchiaino",
-        "name": "zucchero a velo (facoltativo)"
+        "name": "zucchero a velo senza glutine (facoltativo)"
       }
     ],
     "steps": [
@@ -1278,6 +1282,176 @@ window.RECIPE_SEED = [
       "Usa panna specifica da montare, non panna vegetale da cucina.",
       "Non versare succo d’arancia direttamente nel cioccolato fuso: potrebbe farlo rapprendere."
     ],
-    "createdAt": "2026-12-18T22:10:10Z"
+    "createdAt": "2026-12-18T22:10:10Z",
+    "glutenFree": true
+  },
+  {
+    "id": "crocchette-patate-pomodori-secchi",
+    "title": "Crocchette di patate con cuore cremoso ai pomodori secchi",
+    "description": "Croccanti fuori e cremose dentro, con un ripieno di Philadelphia vegetale e pomodori secchi. Da accompagnare con una salsa al limone.",
+    "category": "Secondo",
+    "diet": "Vegana",
+    "glutenFree": true,
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 10,
+    "cook": 35,
+    "rest": 0,
+    "image": "assets/crocchette-patate-pomodori-secchi.webp",
+    "ingredients": [
+      {
+        "amount": 400,
+        "unit": "g",
+        "name": "patate"
+      },
+      {
+        "amount": 80,
+        "unit": "g",
+        "name": "Philadelphia vegetale senza glutine"
+      },
+      {
+        "amount": 4,
+        "unit": "",
+        "name": "pomodori secchi sott’olio"
+      },
+      {
+        "amount": 30,
+        "unit": "g",
+        "name": "farina di ceci senza glutine"
+      },
+      {
+        "amount": 70,
+        "unit": "g",
+        "name": "pangrattato senza glutine"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "rosmarino, prezzemolo, sale e pepe"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "olio extravergine d’oliva"
+      },
+      {
+        "amount": 2,
+        "unit": "cucchiai",
+        "name": "maionese vegana senza glutine (per la salsa, facoltativa)"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "succo di limone (per la salsa)"
+      },
+      {
+        "amount": 0.5,
+        "unit": "spicchio",
+        "name": "aglio (per la salsa)"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "erba cipollina (per la salsa)"
+      }
+    ],
+    "steps": [
+      "Sbuccia e taglia le patate a cubetti. Lessale per 12–15 minuti, finché tenere; scolale molto bene, schiacciale e lasciale intiepidire. Incorpora la farina di ceci, rosmarino, sale e pepe.",
+      "Mescola il Philadelphia con i pomodori secchi scolati e tritati finemente, il prezzemolo e lo spicchio d’aglio tritato.",
+      "Preleva una porzione di impasto, appiattiscila sul palmo della mano e inserisci un cucchiaino di ripieno. Richiudi accuratamente e forma le crocchette.",
+      "Passa le crocchette nel pangrattato senza glutine premendo delicatamente per farlo aderire. Disponile su carta forno e spennellale con poco olio.",
+      "Cuoci in forno ventilato preriscaldato a 200 °C per circa 20 minuti, girando a metà cottura, finché dorate e ben cotte.",
+      "Per la salsa facoltativa mescola la maionese vegana senza glutine, il limone, mezzo spicchio d’aglio grattugiato e l’erba cipollina. Servi le crocchette calde."
+    ],
+    "ahead": "Puoi formarle e conservarle coperte in frigorifero; impanale e cuocile prima di cena.",
+    "tips": [
+      "Per una crosta ancora più croccante, usa corn flakes con dicitura senza glutine sbriciolati al posto del pangrattato.",
+      "Scola molto bene le patate e i pomodori secchi per ottenere un impasto compatto."
+    ],
+    "createdAt": "2026-12-19T00:00:00+01:00"
+  },
+  {
+    "id": "risotto-zucca-porri-nocciole",
+    "title": "Risotto cremoso alla zucca, porri croccanti e nocciole",
+    "description": "Un primo elegante con la dolcezza della zucca, porri dorati e nocciole croccanti.",
+    "category": "Primo",
+    "diet": "Vegana",
+    "glutenFree": true,
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 10,
+    "cook": 25,
+    "rest": 0,
+    "image": "assets/risotto-zucca-porri-nocciole.webp",
+    "ingredients": [
+      {
+        "amount": 160,
+        "unit": "g",
+        "name": "riso Carnaroli"
+      },
+      {
+        "amount": 300,
+        "unit": "g",
+        "name": "zucca"
+      },
+      {
+        "amount": 1,
+        "unit": "",
+        "name": "porro"
+      },
+      {
+        "amount": 60,
+        "unit": "g",
+        "name": "Philadelphia vegetale senza glutine"
+      },
+      {
+        "amount": 30,
+        "unit": "g",
+        "name": "nocciole tostate"
+      },
+      {
+        "amount": 600,
+        "unit": "ml",
+        "name": "brodo vegetale senza glutine"
+      },
+      {
+        "amount": 2,
+        "unit": "cucchiai",
+        "name": "olio EVO"
+      },
+      {
+        "amount": 4,
+        "unit": "foglie",
+        "name": "salvia"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "sale, pepe e noce moscata"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "aceto balsamico (facoltativo)"
+      }
+    ],
+    "steps": [
+      "Taglia la zucca a cubetti e cuocila in padella con metà dell’olio, salvia e poco brodo per 10–12 minuti. Frullane due terzi e conserva il resto a cubetti.",
+      "Mentre la zucca cuoce, taglia parte del porro a striscioline sottili e dorale in poco olio. Scolale su carta da cucina.",
+      "Fai appassire il porro rimasto con l’olio, aggiungi il riso e tostalo per circa 2 minuti. Incorpora la crema di zucca e aggiungi gradualmente il brodo caldo fino a cottura, seguendo i tempi del riso (circa 16–18 minuti).",
+      "A fuoco spento aggiungi il Philadelphia vegetale, i cubetti di zucca, pepe e un pizzico di noce moscata. Regola di sale.",
+      "Completa con le nocciole tritate grossolanamente, il porro croccante e qualche fogliolina di salvia."
+    ],
+    "ahead": "Puoi cuocere e frullare la zucca in anticipo; prepara il risotto e il porro croccante al momento.",
+    "tips": [
+      "Il tocco da ristorante: qualche goccia di aceto balsamico per contrastare la dolcezza della zucca.",
+      "Per rispettare i 35 minuti indicativi, prepara zucca e porro in parallelo e tieni il brodo caldo."
+    ],
+    "createdAt": "2026-12-19T00:00:01+01:00"
   }
 ];
