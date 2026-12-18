@@ -103,5 +103,80 @@ window.RECIPE_SEED = [
       "Il segreto della riuscita: non aggiungere liquidi, controlla la compattezza dell'impasto prima di formare le palline e mantieni il guscio di fondente sottile. Così avrai un esterno più consistente e un interno morbido, con il gusto della Nocciolata ben riconoscibile."
     ],
     "createdAt": "2026-12-18T21:10:00.000Z"
+  },
+  {
+    "id": "olive-croccanti-panatura-vegana",
+    "title": "Olive croccanti con panatura vegana",
+    "description": "Olive verdi denocciolate rivestite da una panatura dorata e croccante, con farina di ceci al posto dell'uovo. Perfette per un aperitivo o da preparare prima di una serata.",
+    "category": "Antipasto",
+    "diet": "Vegana",
+    "difficulty": "Facile",
+    "servings": 20,
+    "servingsMax": 25,
+    "servingLabel": "olive",
+    "prep": 15,
+    "cook": 6,
+    "rest": 15,
+    "restMax": 20,
+    "image": "assets/olive-croccanti.webp",
+    "ingredients": [
+      {
+        "amount": 20,
+        "amountMax": 25,
+        "unit": "",
+        "name": "olive verdi grandi denocciolate"
+      },
+      {
+        "amount": 30,
+        "unit": "g",
+        "name": "farina di ceci"
+      },
+      {
+        "amount": 20,
+        "unit": "g",
+        "name": "farina 00"
+      },
+      {
+        "amount": 50,
+        "amountMax": 60,
+        "unit": "ml",
+        "name": "acqua"
+      },
+      {
+        "amount": 70,
+        "amountMax": 80,
+        "unit": "g",
+        "name": "pangrattato"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "paprika, pepe e rosmarino tritato finemente (facoltativi)"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "olio per friggere"
+      }
+    ],
+    "steps": [
+      "Asciuga molto bene le olive con carta da cucina.",
+      "Infarinale leggermente con la farina 00.",
+      "Prepara il sostituto dell'uovo: mescola la farina di ceci con circa 50 ml d'acqua, ottenendo una crema fluida ma aderente.",
+      "Immergi le olive nella crema di ceci, ricoprendole completamente.",
+      "Passale nel pangrattato, mescolato con le spezie, premendo delicatamente per farlo aderire.",
+      "Per una panatura più spessa, ripeti il passaggio nella crema di ceci e nel pangrattato.",
+      "Lasciale riposare in frigorifero per 15–20 minuti, così la panatura si stabilizza.",
+      "Friggi in olio a 170–175 °C per circa 2–3 minuti per volta, finché sono dorate e croccanti. Scolale su carta assorbente."
+    ],
+    "ahead": "Per la serata, friggi le olive nel pomeriggio, falle raffreddare, conservale in frigorifero e riscaldale a 190 °C in forno ventilato per circa 5–8 minuti.",
+    "tips": [
+      "Pastella: rivestimento uniforme, tipo frittella; non usa pangrattato; croccantezza buona e riscaldamento in forno discreto.",
+      "Panatura: rivestimento granuloso con pangrattato, croccantezza più marcata e risultato generalmente migliore quando riscaldato in forno. È la scelta consigliata.",
+      "Per una panatura ancora più croccante, usa il panko, un pangrattato giapponese a fiocchi più grossi, controllando che sia vegano.",
+      "La farina di ceci è il legante vegetale: non servono uova. Le dosi nel procedimento si riferiscono alla resa base di 20–25 olive.",
+      "Tempi indicativi: 15 minuti di preparazione, 2–3 minuti di frittura per volta (circa 6 minuti per due turni), 15–20 minuti di riposo. Il tempo di frittura totale dipende dal numero di turni."
+    ],
+    "createdAt": "2026-12-18T21:19:00.000Z"
   }
 ];
