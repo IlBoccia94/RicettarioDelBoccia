@@ -60,7 +60,7 @@ window.RECIPE_SEED = [
         "amount": 130,
         "amountMax": 150,
         "unit": "g",
-        "name": "Biscotti Oro Saiwa Classico"
+        "name": "Biscotti Lotus Biscotti alla cannella"
       },
       {
         "amount": 25,
@@ -98,8 +98,6 @@ window.RECIPE_SEED = [
       "Importante: nessun latte vegetale e nessuna acqua. Controlla che biscotti e fondente non contengano ingredienti di origine animale.",
       "Le dosi citate nel procedimento si riferiscono alla resa base di 10–12 tartufini: se cambi le porzioni, usa le quantità ricalcolate nella lista ingredienti.",
       "Il guscio sarà più stabile rispetto alla semplice copertura di cacao, ma per una finitura davvero croccante e resistente servirebbe temperare il cioccolato.",
-      "Confezione regalo ❤️: sistema sei tartufini in una scatolina con pirottini individuali e un piccolo biglietto scritto a mano.",
-      "Biglietto: «Ho preso una delle cose che ami di più e ho provato a renderla ancora più dolce. Non so se ci sono riuscito, ma ci ho messo tutto il cuore. ❤️»",
       "Il segreto della riuscita: non aggiungere liquidi, controlla la compattezza dell'impasto prima di formare le palline e mantieni il guscio di fondente sottile. Così avrai un esterno più consistente e un interno morbido, con il gusto della Nocciolata ben riconoscibile."
     ],
     "createdAt": "2026-12-18T21:10:00.000Z"
