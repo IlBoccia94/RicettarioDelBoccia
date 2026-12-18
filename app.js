@@ -1,0 +1,116 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const CATEGORIES = ['Antipasto','Primo','Secondo','Contorno','Piatto unico','Dessert','Colazione','Snack','Bevanda','Altro'];
+const DIETS = ['Vegana','Vegetariana','Onnivora','Altro'];
+const DIFFICULTIES = ['Facile','Media','Difficile'];
+const STORAGE_KEY = 'ricettario-boccia-v1';
+const seed = window.RECIPE_SEED;
+const safeText = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const fold = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const total = r => r.prep + r.cook + r.rest;
+const minutes = n => n >= 60 ? Math.floor(n / 60) + ' h' + (n % 60 ? ' ' + n % 60 + ' min' : '') : n + ' min';
+const numberFormat = new Intl.NumberFormat('it-IT',{maximumFractionDigits:2});
+const defaultState = () => ({overrides:[],removed:[],favorites:[],checks:{}});
+let state = defaultState(), persistent = true;
+function toast(message){$('toast').textContent=message; clearTimeout(toast.timer); toast.timer=setTimeout(()=>$('toast').textContent='',3500);}
+function isRecipe(r){
+  return !!r && typeof r.id==='string' && /^[a-zA-Z0-9_-]+$/.test(r.id) &&
+    typeof r.title==='string' && r.title.trim() && typeof r.description==='string' &&
+    CATEGORIES.includes(r.category) && DIETS.includes(r.diet) && DIFFICULTIES.includes(r.difficulty) &&
+    Number.isInteger(r.servings) && r.servings>=1 && r.servings<=100 &&
+    ['prep','cook','rest'].every(k=>Number.isInteger(r[k]) && r[k]>=0 && r[k]<=9999) &&
+    typeof r.image==='string' && typeof r.ahead==='string' && typeof r.createdAt==='string' &&
+    Array.isArray(r.ingredients) && r.ingredients.length>0 && r.ingredients.every(i=>i && (i.amount===null||(Number.isFinite(i.amount)&&i.amount>=0)) && typeof i.name==='string' && i.name.trim() && typeof i.unit==='string') &&
+    Array.isArray(r.steps) && r.steps.length>0 && r.steps.every(s=>typeof s==='string'&&s.trim()) &&
+    Array.isArray(r.tips) && r.tips.every(s=>typeof s==='string');
+}
+try{
+  const raw=localStorage.getItem(STORAGE_KEY);
+  if(raw){const data=JSON.parse(raw);state={overrides:Array.isArray(data.overrides)?data.overrides.filter(isRecipe):[],removed:Array.isArray(data.removed)?data.removed.filter(x=>typeof x==='string'):[],favorites:Array.isArray(data.favorites)?data.favorites.filter(x=>typeof x==='string'):[],checks:data.checks&&typeof data.checks==='object'&&!Array.isArray(data.checks)?data.checks:{}};}
+}catch{persistent=false}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));persistent=true;return true;}catch{persistent=false;toast('Memoria locale non disponibile. Esporta le ricette per conservarle.');return false;}}
+function recipes(){const merged=new Map(seed.map(r=>[r.id,r]));state.overrides.forEach(r=>merged.set(r.id,r));state.removed.forEach(id=>merged.delete(id));return [...merged.values()];}
+let favoritesOnly=false, selectedId=null, currentPortions=2, editingId=null;
+let installPrompt=null;
+function fillSelect(id,options,all){const el=$(id);el.replaceChildren();if(all)el.add(new Option(all,''));options.forEach(o=>el.add(new Option(o,o)));}
+fillSelect('category',CATEGORIES,'Tutte');fillSelect('diet',DIETS,'Tutte');fillSelect('difficulty',DIFFICULTIES,'Tutte');
+fillSelect('edit-category',CATEGORIES);fillSelect('edit-diet',DIETS);fillSelect('edit-difficulty',DIFFICULTIES);
+function imageSource(recipe){const value=recipe.image.trim();if(/^assets\/[a-zA-Z0-9_.-]+$/.test(value))return value;try{const u=new URL(value);return u.protocol==='https:'?u.href:'';}catch{return '';}}
+function photo(r){const url=imageSource(r);return '<div class="photo"><span class="photo-placeholder">'+safeText(r.title)+'</span>'+(url?'<img src="'+safeText(url)+'" alt="'+safeText(r.title)+'" '+(selectedId?'':'loading="lazy"')+' decoding="async">':'')+'</div>';}
+function bindImageErrors(scope){scope.querySelectorAll('img').forEach(img=>{const hide=()=>img.hidden=true;img.addEventListener('error',hide,{once:true});if(img.complete&&!img.naturalWidth)hide();});}
+function badge(r){return '<div class="badges"><span class="badge">'+safeText(r.category)+'</span><span class="badge diet">'+safeText(r.diet)+'</span></div>';}
+function isFavorite(id){return state.favorites.includes(id);}
+function difficultyHtml(r){return '<span class="difficulty-dot '+fold(r.difficulty)+'"></span>'+safeText(r.difficulty);}
+function renderCatalog(){
+  const query=fold($('search').value.trim()),category=$('category').value,diet=$('diet').value,difficulty=$('difficulty').value,maxTime=Number($('time').value);
+  let list=recipes().filter(r=>(!favoritesOnly||isFavorite(r.id))&&(!category||r.category===category)&&(!diet||r.diet===diet)&&(!difficulty||r.difficulty===difficulty)&&(!maxTime||total(r)<=maxTime)&&(!query||query.split(/\s+/).every(word=>fold([r.title,r.description,r.category,r.diet,...r.ingredients.map(i=>i.name)].join(' ')).includes(word))));
+  if($('sort').value==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'it'));
+  else if($('sort').value==='time')list.sort((a,b)=>total(a)-total(b));
+  else list.sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+  $('recipe-count').textContent=list.length;
+  $('collection-title').firstChild.textContent=favoritesOnly?'Preferiti ':'Tutte le ricette ';
+  $('nav-all').classList.toggle('active',!favoritesOnly);$('nav-favorites').classList.toggle('active',favoritesOnly);
+  $('nav-all').setAttribute('aria-pressed',String(!favoritesOnly));$('nav-favorites').setAttribute('aria-pressed',String(favoritesOnly));
+  $('recipe-list').innerHTML=list.map(r=>'<article class="recipe-card">'+photo(r)+'<button class="icon-button favorite '+(isFavorite(r.id)?'on':'')+'" data-favorite="'+safeText(r.id)+'" aria-label="'+(isFavorite(r.id)?'Rimuovi dai preferiti':'Aggiungi ai preferiti')+'" aria-pressed="'+isFavorite(r.id)+'">'+(isFavorite(r.id)?'♥':'♡')+'</button><div class="card-body">'+badge(r)+'<h3><a href="#ricetta/'+encodeURIComponent(r.id)+'">'+safeText(r.title)+'</a></h3><p>'+safeText(r.description)+'</p><div class="card-metadata"><span>◷ '+minutes(total(r))+'</span><span>'+difficultyHtml(r)+'</span><span>'+r.servings+' porzioni</span></div><a class="card-link" href="#ricetta/'+encodeURIComponent(r.id)+'">Apri ricetta →</a></div></article>').join('');
+  $('empty').hidden=list.length>0;bindImageErrors($('recipe-list'));
+}
+function toggleFavorite(id){state.favorites=isFavorite(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];save();if(selectedId)renderDetail();else renderCatalog();}
+function resetFilters(){['search','category','diet','difficulty','time'].forEach(id=>$(id).value='');renderCatalog();}
+function catalog(favorites){favoritesOnly=favorites;selectedId=null;if(location.hash){history.replaceState(null,'',location.pathname+location.search);}showCatalog();resetFilters();}
+function showCatalog(){$('catalog').hidden=false;$('detail').hidden=true;document.title='Ricettario del Boccia';renderCatalog();}
+function openRoute(){
+  const match=location.hash.match(/^#ricetta\/([a-zA-Z0-9_-]+)$/);
+  if(match){const r=recipes().find(r=>r.id===match[1]);if(r){if(selectedId!==r.id)currentPortions=r.servings;selectedId=r.id;renderDetail();window.scrollTo(0,0);return;}}
+  selectedId=null;showCatalog();
+}
+function checkData(r){const x=state.checks[r.id];return {ingredients:Array.isArray(x?.ingredients)?x.ingredients:[],steps:Array.isArray(x?.steps)?x.steps:[]};}
+function renderDetail(){
+  const r=recipes().find(r=>r.id===selectedId);if(!r){catalog(false);return;}
+  $('catalog').hidden=true;$('detail').hidden=false;document.title=r.title+' | Ricettario del Boccia';
+  const checks=checkData(r);
+  $('detail').innerHTML='<a href="#" class="back">← Tutte le ricette</a><article><div class="detail-hero">'+photo(r)+'<div class="detail-intro">'+badge(r)+'<h1>'+safeText(r.title)+'</h1><p>'+safeText(r.description)+'</p><div class="detail-btns"><button class="button subtle" data-favorite="'+safeText(r.id)+'" aria-pressed="'+isFavorite(r.id)+'">'+(isFavorite(r.id)?'♥ Nei preferiti':'♡ Preferiti')+'</button><button class="button subtle" id="edit-recipe">Modifica</button><button class="button subtle" id="print-recipe">Stampa</button><button class="button subtle danger" id="delete-recipe">Elimina</button></div></div></div><div class="details-stats">'+[['Preparazione',minutes(r.prep)],['Cottura',minutes(r.cook)],['Riposo',minutes(r.rest)],['Tempo totale',minutes(total(r))],['Difficoltà',difficultyHtml(r)]].map(([label,value])=>'<div class="stat"><small>'+label+'</small><strong>'+value+'</strong></div>').join('')+'</div><div class="detail-columns"><section class="panel"><div class="panel-head"><h2>Ingredienti</h2><div class="servings"><button id="portion-minus" aria-label="Riduci porzioni" '+(currentPortions<=1?'disabled':'')+'>−</button><strong id="portion-number">'+currentPortions+'</strong><button id="portion-plus" aria-label="Aumenta porzioni" '+(currentPortions>=100?'disabled':'')+'>+</button> porzioni</div></div><ul id="ingredient-list" class="ingredient-list">'+r.ingredients.map((i,n)=>'<li class="'+(checks.ingredients.includes(n)?'checked':'')+'"><label><input type="checkbox" data-check="ingredients" data-index="'+n+'" '+(checks.ingredients.includes(n)?'checked':'')+'><span class="check-text"><b data-qty="'+n+'">'+quantity(i,r)+'</b> '+safeText(i.name)+'</span></label></li>').join('')+'</ul></section><section class="panel"><div class="panel-head"><h2>Procedimento</h2><span class="progress" id="step-progress">'+checks.steps.filter(n=>Number.isInteger(n)&&n>=0&&n<r.steps.length).length+' / '+r.steps.length+' completati</span></div><ol class="step-list">'+r.steps.map((s,n)=>'<li class="'+(checks.steps.includes(n)?'checked':'')+'"><label><span class="step-no">'+(n+1)+'</span><input type="checkbox" data-check="steps" data-index="'+n+'" '+(checks.steps.includes(n)?'checked':'')+' aria-label="Completa passaggio '+(n+1)+'"><span class="check-text">'+safeText(s)+'</span></label></li>').join('')+'</ol><button id="reset-checks" class="text-button">Azzera checklist</button></section></div><div class="notes">'+(r.ahead?'<section class="note"><h3>Preparazione in anticipo</h3><p>'+safeText(r.ahead)+'</p></section>':'')+(r.tips.length?'<section class="note"><h3>Consigli</h3><ul>'+r.tips.map(t=>'<li>'+safeText(t)+'</li>').join('')+'</ul></section>':'')+'</div></article>';
+  bindImageErrors($('detail'));
+  $('portion-minus').onclick=()=>changePortions(-1,r);
+  $('portion-plus').onclick=()=>changePortions(1,r);
+  $('edit-recipe').onclick=()=>openEditor(r);
+  $('print-recipe').onclick=()=>window.print();
+  $('delete-recipe').onclick=()=>{if(confirm('Eliminare questa ricetta dalla raccolta su questo dispositivo?')){state.overrides=state.overrides.filter(x=>x.id!==r.id);state.removed=[...new Set([...state.removed,r.id])];state.favorites=state.favorites.filter(id=>id!==r.id);delete state.checks[r.id];save();catalog(false);toast('Ricetta eliminata.');}};
+  $('reset-checks').onclick=()=>{delete state.checks[r.id];save();renderDetail();};
+  $('detail').querySelectorAll('[data-check]').forEach(input=>input.onchange=()=>{
+    const check=checkData(r),type=input.dataset.check,index=Number(input.dataset.index);check[type]=input.checked?[...new Set([...check[type],index])]:check[type].filter(x=>x!==index);
+    state.checks[r.id]=check;save();input.closest('li').classList.toggle('checked',input.checked);$('step-progress').textContent=check.steps.length+' / '+r.steps.length+' completati';
+  });
+}
+function quantity(i,r){let q=i.amount===null?'':numberFormat.format(i.amount*currentPortions/r.servings);return safeText([q,i.unit].filter(Boolean).join(' '));}
+function changePortions(delta,r){currentPortions=Math.max(1,Math.min(100,currentPortions+delta));$('portion-number').textContent=currentPortions;$('portion-minus').disabled=currentPortions<=1;$('portion-plus').disabled=currentPortions>=100;$('ingredient-list').querySelectorAll('[data-qty]').forEach(el=>el.innerHTML=quantity(r.ingredients[Number(el.dataset.qty)],r));}
+function addIngredient(i={amount:null,unit:'',name:''}){
+  const row=document.createElement('div');row.className='ingredient-row';row.innerHTML='<input aria-label="Quantità" type="number" min="0" step="any" placeholder="q.b." value="'+safeText(i.amount??'')+'"><input aria-label="Unità" placeholder="g / ml" value="'+safeText(i.unit)+'"><input aria-label="Nome ingrediente" placeholder="Ingrediente" value="'+safeText(i.name)+'" required><button type="button" class="icon-button" aria-label="Rimuovi ingrediente">×</button>';row.querySelector('button').onclick=()=>{if($('ingredient-editor').children.length>1)row.remove();else row.querySelectorAll('input').forEach(x=>x.value='');};$('ingredient-editor').append(row);
+}
+function openEditor(r=null){
+  editingId=r?.id||null;$('recipe-form').reset();$('editor-title').textContent=r?'Modifica ricetta':'Nuova ricetta';$('form-error').textContent='';
+  const values={title:r?.title||'',description:r?.description||'',category:r?.category||'Primo',diet:r?.diet||'Vegana',difficulty:r?.difficulty||'Facile',servings:r?.servings??2,prep:r?.prep??20,cook:r?.cook??0,rest:r?.rest??0,image:r?.image||'',steps:r?.steps.join('\n')||'',ahead:r?.ahead||'',tips:r?.tips.join('\n')||''};Object.entries(values).forEach(([key,value])=>$('edit-'+key).value=value);
+  $('ingredient-editor').replaceChildren();(r?.ingredients||[{}]).forEach(i=>addIngredient(i));$('editor').showModal();$('edit-title').focus();
+}
+const lineList=id=>$(id).value.split('\n').map(s=>s.trim()).filter(Boolean);
+$('recipe-form').onsubmit=e=>{
+  e.preventDefault();const old=recipes().find(r=>r.id===editingId);
+  const ingredients=[...$('ingredient-editor').children].map(row=>{const [amount,unit,name]=row.querySelectorAll('input');return {amount:amount.value===''?null:Number(amount.value),unit:unit.value.trim(),name:name.value.trim()};});
+  const get=key=>$('edit-'+key).value.trim();
+  const r={id:old?.id||('ricetta-'+(crypto.randomUUID?.()||Date.now().toString(36))),title:get('title'),description:get('description'),category:get('category'),diet:get('diet'),difficulty:get('difficulty'),servings:Number(get('servings')),prep:Number(get('prep')),cook:Number(get('cook')),rest:Number(get('rest')),image:get('image'),ingredients,steps:lineList('edit-steps'),ahead:get('ahead'),tips:lineList('edit-tips'),createdAt:old?.createdAt||new Date().toISOString()};
+  if(!isRecipe(r)|| (r.image&&!imageSource(r))){$('form-error').textContent='Controlla i campi obbligatori, le quantità e l’eventuale URL della foto (HTTPS).';return;}
+  state.overrides=[...state.overrides.filter(x=>x.id!==r.id),r];state.removed=state.removed.filter(id=>id!==r.id);if(old&&JSON.stringify([old.ingredients,old.steps])!==JSON.stringify([r.ingredients,r.steps]))delete state.checks[r.id];const ok=save();$('editor').close();selectedId=null;location.hash='ricetta/'+r.id;openRoute();if(ok)toast('Ricetta salvata su questo dispositivo.');
+};
+$('close-editor').onclick=$('cancel-editor').onclick=()=>$('editor').close();$('add-ingredient').onclick=()=>addIngredient();$('new-recipe').onclick=()=>openEditor();$('nav-all').onclick=()=>catalog(false);$('nav-favorites').onclick=()=>catalog(true);$('reset-filters').onclick=resetFilters;$('empty-reset').onclick=()=>catalog(false);
+['category','diet','difficulty','time','sort'].forEach(id=>$(id).onchange=renderCatalog);$('search').oninput=renderCatalog;document.addEventListener('click',e=>{const fav=e.target.closest('[data-favorite]');if(fav)toggleFavorite(fav.dataset.favorite);});window.addEventListener('hashchange',openRoute);
+$('export-data').onclick=()=>{
+  const data={version:1,recipes:recipes(),favorites:state.favorites,exportedAt:new Date().toISOString()};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='ricettario-boccia.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Backup esportato.');
+};
+$('import-data').onclick=()=>$('import-file').click();
+$('import-file').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{if(file.size>5*1024*1024)throw Error();const parsed=JSON.parse(await file.text());if(parsed.version!==1||!Array.isArray(parsed.recipes)||!parsed.recipes.every(isRecipe)||new Set(parsed.recipes.map(r=>r.id)).size!==parsed.recipes.length)throw Error();if(!confirm('Importare '+parsed.recipes.length+' ricette? Le ricette con lo stesso ID verranno aggiornate.'))return;const incoming=new Map(parsed.recipes.map(r=>[r.id,r]));state.overrides=[...state.overrides.filter(r=>!incoming.has(r.id)),...incoming.values()];state.removed=state.removed.filter(id=>!incoming.has(id));for(const id of incoming.keys())delete state.checks[id];if(Array.isArray(parsed.favorites))state.favorites=[...new Set([...state.favorites,...parsed.favorites.filter(id=>typeof id==='string')])];const ok=save();catalog(false);if(ok)toast('Ricette importate.');}catch{toast('File non valido. Seleziona un backup JSON del ricettario.');}finally{e.target.value='';}
+};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false;});$('install').onclick=async()=>{if(!installPrompt)return;await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').hidden=true;};window.addEventListener('appinstalled',()=>{$('install').hidden=true;installPrompt=null;toast('Ricettario installato.');});
+if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+openRoute();
+if(!persistent)toast('Memoria locale non disponibile. Esporta le ricette per conservarle.');
