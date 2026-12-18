@@ -404,5 +404,90 @@ window.RECIPE_SEED = [
       "Tempo totale indicativo: 25 minuti, facendo bollire l'acqua degli gnocchi mentre prepari la crema."
     ],
     "createdAt": "2026-12-18T21:47:10.630580+00:00"
+  },
+  {
+    "id": "strudel-salato-vegano-patate-funghi",
+    "title": "Strudel salato vegano di patate e funghi",
+    "description": "Un guscio di pasta sfoglia dorata e croccante che racchiude un ripieno morbido di patate, funghi e Philadelphia vegetale.",
+    "category": "Piatto unico",
+    "diet": "Vegana",
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 20,
+    "cook": 25,
+    "cookMax": 30,
+    "rest": 0,
+    "image": "assets/strudel-patate-funghi.webp",
+    "ingredients": [
+      {
+        "amount": 1,
+        "unit": "rotolo",
+        "name": "pasta sfoglia rettangolare vegana"
+      },
+      {
+        "amount": 350,
+        "unit": "g",
+        "name": "patate"
+      },
+      {
+        "amount": 250,
+        "unit": "g",
+        "name": "funghi champignon"
+      },
+      {
+        "amount": 80,
+        "unit": "g",
+        "name": "Philadelphia vegetale"
+      },
+      {
+        "amount": 0.5,
+        "unit": "",
+        "name": "cipolla rossa"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "olio extravergine di oliva"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "pangrattato"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "rosmarino, timo, sale e pepe"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "latte vegetale per spennellare"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "semi di sesamo (facoltativi)"
+      }
+    ],
+    "steps": [
+      "Prepara le patate. Sbucciale, tagliale a cubetti e lessale per 10–12 minuti. Scolale e schiacciale grossolanamente con una forchetta.",
+      "Rosola i funghi. Soffriggi cipolla e aglio con l'olio. Aggiungi i funghi affettati, rosmarino e timo. Cuoci a fiamma medio-alta per 8–10 minuti, facendo evaporare l'acqua.",
+      "Prepara il ripieno. Unisci patate, funghi e Philadelphia vegetale. Regola di sale e pepe, mescola e lascia intiepidire.",
+      "Componi lo strudel. Stendi la sfoglia, distribuisci il pangrattato al centro e aggiungi il ripieno. Richiudi i lembi sigillando bene le estremità.",
+      "Inforna. Spennella con latte vegetale, pratica qualche incisione sulla superficie e aggiungi eventualmente il sesamo. Cuoci a 190 °C ventilato per 25–30 minuti, fino a doratura."
+    ],
+    "ahead": "Puoi preparare il ripieno dopo pranzo, lasciarlo intiepidire e conservarlo in frigorifero in un contenitore chiuso. Assembla lo strudel poco prima di cena, così la sfoglia non si inumidisce.",
+    "tips": [
+      "Il tocco in più: aggiungi 4–5 pomodori secchi sott'olio tagliati finemente e 20 g di noci tritate al ripieno, per un contrasto di sapori e consistenze.",
+      "Fai evaporare bene l'acqua dei funghi e lascia intiepidire il ripieno prima di metterlo sulla sfoglia, per mantenere l'esterno croccante.",
+      "Tempo totale indicativo: 45–50 minuti, lessando le patate mentre rosoli i funghi. La preparazione include la precottura del ripieno; poi cuoci lo strudel in forno per 25–30 minuti."
+    ],
+    "createdAt": "2026-12-18T21:54:14.554796+00:00"
   }
 ];
