@@ -178,5 +178,74 @@ window.RECIPE_SEED = [
       "Tempi indicativi: 15 minuti di preparazione, 2–3 minuti di frittura per volta (circa 6 minuti per due turni), 15–20 minuti di riposo. Il tempo di frittura totale dipende dal numero di turni."
     ],
     "createdAt": "2026-12-18T21:19:00.000Z"
+  },
+  {
+    "id": "zucchine-ripiene-salsiccia-vegetale",
+    "title": "Zucchine ripiene di salsiccia vegetale, cipolla e Philadelphia",
+    "description": "Zucchine al forno con un ripieno di salsiccia vegetale rosolata, cipolla rossa e Philadelphia vegetale, cremose dentro e dorate fuori. Valore energetico indicativo: 300–360 kcal a persona.",
+    "category": "Secondo",
+    "diet": "Vegana",
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 10,
+    "cook": 30,
+    "rest": 0,
+    "image": "assets/zucchine-ripiene.webp",
+    "ingredients": [
+      {
+        "amount": 2,
+        "unit": "",
+        "name": "zucchine medio-grandi"
+      },
+      {
+        "amount": 180,
+        "unit": "g",
+        "name": "salsiccia vegetale"
+      },
+      {
+        "amount": 0.5,
+        "unit": "",
+        "name": "cipolla rossa"
+      },
+      {
+        "amount": 40,
+        "unit": "g",
+        "name": "Philadelphia vegetale"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": 5,
+        "unit": "g",
+        "name": "olio extravergine di oliva"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "paprika affumicata, pepe, sale e rosmarino"
+      },
+      {
+        "amount": 10,
+        "unit": "g",
+        "name": "pangrattato (facoltativo, per la crosticina)"
+      }
+    ],
+    "steps": [
+      "Prepara le zucchine. Tagliale a metà per il lungo e scavale con un cucchiaino, conservando la polpa. Sala leggermente l'interno e inforna i gusci a 200 °C per 10–12 minuti.",
+      "Prepara il ripieno. In padella fai rosolare cipolla e aglio con l'olio, aggiungi la polpa tritata e fai evaporare l'acqua per circa 5–6 minuti.",
+      "Aggiungi la salsiccia. Sbriciolala nella padella, condiscila con paprika affumicata, pepe e rosmarino. Rosola seguendo i tempi indicati sulla confezione.",
+      "Rendi tutto cremoso. Spegni il fuoco e incorpora il Philadelphia vegetale. Mescola fino a ottenere un ripieno compatto e cremoso.",
+      "Riempi le zucchine. Distribuisci il composto nei gusci, aggiungi eventualmente un velo di pangrattato e inforna a 200 °C per altri 15–20 minuti. Ultimi 2 minuti di grill, se vuoi una superficie più dorata."
+    ],
+    "ahead": "",
+    "tips": [
+      "Il segreto del sapore: la salsiccia deve essere ben rosolata e la polpa delle zucchine deve perdere buona parte dell'acqua. Così il ripieno non diventa acquoso.",
+      "Il tempo totale stimato è di 40 minuti; prepara il ripieno mentre i gusci sono in forno. I tempi possono variare secondo la salsiccia vegetale scelta.",
+      "Le 300–360 kcal a persona sono la stima indicata nella ricetta e possono variare secondo il prodotto utilizzato e l'aggiunta del pangrattato."
+    ],
+    "createdAt": "2026-12-18T21:41:00.000Z"
   }
 ];

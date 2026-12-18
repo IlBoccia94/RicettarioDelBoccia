@@ -1,11 +1,11 @@
-const VERSION = '4';
+const VERSION = '5';
 const CACHE = 'boccia-ricettario-v'+VERSION;
 const scope = new URL(self.registration.scope);
 const url = path => new URL(path,scope).href;
 const INDEX = url('index.html?v='+VERSION);
 const SHELL = [
   'index.html?v='+VERSION,'styles.css?v='+VERSION,'recipes.js?v='+VERSION,'app.js?v='+VERSION,
-  'manifest.webmanifest','assets/millefoglie.webp','assets/tartufini-nocciolata.webp','assets/olive-croccanti.webp',
+  'manifest.webmanifest','assets/millefoglie.webp','assets/tartufini-nocciolata.webp','assets/olive-croccanti.webp','assets/zucchine-ripiene.webp',
   'assets/icon-192.png','assets/icon-512.png','assets/icon-maskable.png'
 ];
 self.addEventListener('install', event => {
