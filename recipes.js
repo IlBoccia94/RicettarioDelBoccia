@@ -325,5 +325,84 @@ window.RECIPE_SEED = [
       "Le 190–270 kcal a persona sono la stima fornita nella ricetta e variano in base al tipo e alla quantità di polpette, olio e dolcificante. Le dosi citate nel procedimento si riferiscono a 2 persone."
     ],
     "createdAt": "2026-12-18T21:45:09.880285+00:00"
+  },
+  {
+    "id": "gnocchi-cremosi-funghi-pomodori-secchi-noci",
+    "title": "Gnocchi cremosi ai funghi, pomodori secchi e noci",
+    "description": "Un mix di cremosità, sapidità, profumo e croccantezza: gnocchi di patate con crema di funghi, pomodori secchi e noci tostate.",
+    "category": "Primo",
+    "diet": "Vegana",
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 10,
+    "cook": 15,
+    "rest": 0,
+    "image": "assets/gnocchi-funghi-pomodori-secchi-noci.webp",
+    "ingredients": [
+      {
+        "amount": 500,
+        "unit": "g",
+        "name": "gnocchi di patate senza uova"
+      },
+      {
+        "amount": 250,
+        "unit": "g",
+        "name": "funghi champignon o misti"
+      },
+      {
+        "amount": 150,
+        "unit": "ml",
+        "name": "panna vegetale da cucina"
+      },
+      {
+        "amount": 5,
+        "unit": "",
+        "name": "pomodori secchi sott'olio"
+      },
+      {
+        "amount": 30,
+        "unit": "g",
+        "name": "noci"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "salsa di soia"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "lievito alimentare (facoltativo)"
+      },
+      {
+        "amount": 2,
+        "unit": "cucchiai",
+        "name": "olio extravergine d'oliva"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "rosmarino, pepe nero e sale"
+      }
+    ],
+    "steps": [
+      "Tosta le noci. Tritale grossolanamente e tostale in padella senza olio per 2–3 minuti. Metti da parte.",
+      "Rosola i funghi. Taglia i funghi a fettine e falli saltare in padella con olio, aglio e rosmarino per 7–8 minuti a fiamma medio-alta. Aggiungi la salsa di soia nell'ultimo minuto di cottura. Tieni da parte un terzo dei funghi per guarnire.",
+      "Prepara la crema. Nella stessa padella aggiungi i pomodori secchi tagliati a striscioline, la panna vegetale, il lievito alimentare e una generosa macinata di pepe. Lascia cuocere per 3 minuti. Per una consistenza ancora più vellutata, puoi frullare metà del condimento.",
+      "Cuoci gli gnocchi. Lessali in acqua salata e scolali appena vengono a galla. Trasferiscili direttamente nella padella con la crema, aggiungendo un pochino di acqua di cottura.",
+      "Impiatta. Completa il piatto con i funghi rosolati tenuti da parte, le noci croccanti, una macinata di pepe e un filo d'olio a crudo."
+    ],
+    "ahead": "",
+    "tips": [
+      "Il tocco in più: per renderli ancora più golosi, sostituisci 50 ml di panna con 60 g di Philadelphia vegetale (usa quindi 100 ml di panna) e aggiungi un pizzico di noce moscata.",
+      "Tieni da parte le noci tostate e un terzo dei funghi per la guarnizione, così la crema rimane vellutata e il piatto conserva un contrasto di consistenze.",
+      "Tempo totale indicativo: 25 minuti, facendo bollire l'acqua degli gnocchi mentre prepari la crema."
+    ],
+    "createdAt": "2026-12-18T21:47:10.630580+00:00"
   }
 ];
