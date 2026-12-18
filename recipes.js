@@ -489,5 +489,797 @@ window.RECIPE_SEED = [
       "Tempo totale indicativo: 45–50 minuti, lessando le patate mentre rosoli i funghi. La preparazione include la precottura del ripieno; poi cuoci lo strudel in forno per 25–30 minuti."
     ],
     "createdAt": "2026-12-18T21:54:14.554796+00:00"
+  },
+  {
+    "id": "pasta-pere-noci-philadelphia",
+    "title": "Pasta con pere, noci e Philadelphia vegetale",
+    "description": "Un primo cremoso e delicatamente agrodolce, con pere dorate, salvia e noci croccanti.",
+    "category": "Primo",
+    "diet": "Vegana",
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 10,
+    "cook": 15,
+    "rest": 0,
+    "image": "assets/pasta-pere-noci-philadelphia.webp",
+    "ingredients": [
+      {
+        "amount": 180,
+        "unit": "g",
+        "name": "pasta di semola senza uova"
+      },
+      {
+        "amount": 1,
+        "unit": "",
+        "name": "pera soda"
+      },
+      {
+        "amount": 80,
+        "unit": "g",
+        "name": "Philadelphia vegetale"
+      },
+      {
+        "amount": 30,
+        "unit": "g",
+        "name": "noci"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "olio EVO"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "succo di limone"
+      },
+      {
+        "amount": 4,
+        "unit": "foglie",
+        "name": "salvia"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "sale, pepe e acqua di cottura"
+      }
+    ],
+    "steps": [
+      "Trita grossolanamente le noci e tostale in una padella asciutta per 2–3 minuti. Tienile da parte.",
+      "Cuoci la pasta in abbondante acqua salata. Conserva una tazza di acqua di cottura prima di scolarla.",
+      "Taglia la pera a cubetti. Falla saltare con olio e salvia per 4–5 minuti, quindi aggiungi il limone. Conserva qualche cubetto per guarnire.",
+      "Spegni il fuoco, incorpora il Philadelphia vegetale e qualche cucchiaio d’acqua di cottura. Mescola fino a ottenere una crema liscia.",
+      "Unisci la pasta e manteca aggiungendo, se necessario, altra acqua di cottura. Completa con le noci, la pera tenuta da parte e pepe nero."
+    ],
+    "ahead": "",
+    "tips": [
+      "Scegli una pera soda: deve dorarsi senza disfarsi.",
+      "Tieni da parte parte delle noci per un contrasto croccante."
+    ],
+    "createdAt": "2026-12-18T22:10:00Z"
+  },
+  {
+    "id": "risotto-zafferano-zucchine-limone",
+    "title": "Risotto allo zafferano, zucchine e limone",
+    "description": "Un risotto dorato, fresco e cremoso, con zucchine rosolate e scorza di limone.",
+    "category": "Primo",
+    "diet": "Vegana",
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 8,
+    "cook": 22,
+    "rest": 0,
+    "image": "assets/risotto-zafferano-zucchine-limone.webp",
+    "ingredients": [
+      {
+        "amount": 160,
+        "unit": "g",
+        "name": "riso Carnaroli"
+      },
+      {
+        "amount": 200,
+        "unit": "g",
+        "name": "zucchine"
+      },
+      {
+        "amount": 1,
+        "unit": "bustina",
+        "name": "zafferano"
+      },
+      {
+        "amount": 600,
+        "unit": "ml",
+        "name": "brodo vegetale caldo"
+      },
+      {
+        "amount": 0.5,
+        "unit": "",
+        "name": "cipolla"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "olio EVO"
+      },
+      {
+        "amount": 40,
+        "unit": "g",
+        "name": "Philadelphia vegetale (facoltativo)"
+      },
+      {
+        "amount": 0.5,
+        "unit": "",
+        "name": "limone non trattato (scorza)"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "sale e pepe"
+      }
+    ],
+    "steps": [
+      "Taglia le zucchine a cubetti e saltale in padella con metà dell’olio per circa 5 minuti. Tienile da parte.",
+      "Nella stessa padella ammorbidisci la cipolla tritata con l’olio rimasto. Unisci il riso e tostalo per un paio di minuti.",
+      "Aggiungi il brodo caldo poco alla volta, mescolando spesso. Prosegui secondo i tempi del riso, circa 16–18 minuti.",
+      "A pochi minuti dalla fine sciogli lo zafferano in poco brodo e incorporalo al riso insieme alle zucchine.",
+      "A fuoco spento manteca con il Philadelphia vegetale, se lo usi. Completa con scorza di limone grattugiata, pepe e, se serve, altro brodo per una consistenza all’onda."
+    ],
+    "ahead": "",
+    "tips": [
+      "Grattugia soltanto la parte gialla della scorza.",
+      "Puoi sostituire il Philadelphia con 15 g di burro vegetale."
+    ],
+    "createdAt": "2026-12-18T22:10:01Z"
+  },
+  {
+    "id": "cavolfiore-teriyaki",
+    "title": "Cavolfiore croccante glassato alla teriyaki",
+    "description": "Bocconcini dorati al forno, ricoperti da una glassa agrodolce alla soia e sesamo.",
+    "category": "Secondo",
+    "diet": "Vegana",
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 15,
+    "cook": 25,
+    "rest": 0,
+    "image": "assets/cavolfiore-teriyaki.webp",
+    "ingredients": [
+      {
+        "amount": 500,
+        "unit": "g",
+        "name": "cavolfiore in cimette"
+      },
+      {
+        "amount": 50,
+        "unit": "g",
+        "name": "farina 00 o di ceci"
+      },
+      {
+        "amount": 80,
+        "unit": "ml",
+        "name": "acqua per la pastella"
+      },
+      {
+        "amount": 70,
+        "unit": "g",
+        "name": "panko vegano"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "olio EVO"
+      },
+      {
+        "amount": 30,
+        "unit": "ml",
+        "name": "salsa di soia"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "sciroppo d’agave o acero"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "succo di limone o aceto di riso"
+      },
+      {
+        "amount": 30,
+        "unit": "ml",
+        "name": "acqua per la glassa"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "zenzero fresco e semi di sesamo"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "amido di mais (facoltativo)"
+      }
+    ],
+    "steps": [
+      "Lava e asciuga bene le cimette. Mescola la farina con gli 80 ml d’acqua fino a ottenere una pastella aderente.",
+      "Passa il cavolfiore nella pastella e poi nel panko. Disponi su una teglia con carta forno, senza sovrapporre i pezzi, e distribuisci l’olio.",
+      "Cuoci in forno ventilato preriscaldato a 200 °C per 20–25 minuti, girando a metà cottura, finché le cimette sono dorate e tenere.",
+      "Nel frattempo mescola soia, agave, limone, aglio e zenzero tritati con l’acqua della glassa. Fai sobbollire 2–3 minuti. Se necessario, addensa con l’amido sciolto in poca acqua fredda.",
+      "Mescola velocemente i bocconcini nella glassa poco prima di servire e completa con semi di sesamo."
+    ],
+    "ahead": "Prepara la glassa e la panatura in anticipo; cuoci le cimette e glassale poco prima di cena.",
+    "tips": [
+      "Servi subito dopo la glassatura per conservare la croccantezza.",
+      "Puoi usare la glassa come salsa da intingolo."
+    ],
+    "createdAt": "2026-12-18T22:10:02Z"
+  },
+  {
+    "id": "burger-ceci-cipolla-caramellata",
+    "title": "Burger di ceci con cipolla caramellata",
+    "description": "Burger vegetali con crosticina dorata, cipolla dolce, avocado cremoso e maionese vegetale al limone.",
+    "category": "Piatto unico",
+    "diet": "Vegana",
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 15,
+    "cook": 20,
+    "rest": 0,
+    "image": "assets/burger-ceci-cipolla-caramellata.webp",
+    "ingredients": [
+      {
+        "amount": 240,
+        "unit": "g",
+        "name": "ceci cotti e scolati"
+      },
+      {
+        "amount": 40,
+        "unit": "g",
+        "name": "pangrattato vegano"
+      },
+      {
+        "amount": 1,
+        "unit": "",
+        "name": "cipolla rossa"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": 2,
+        "unit": "cucchiai",
+        "name": "olio EVO"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "senape (facoltativa)"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "prezzemolo, cumino, sale e pepe"
+      },
+      {
+        "amount": 2,
+        "unit": "",
+        "name": "panini da burger vegani"
+      },
+      {
+        "amount": 1,
+        "unit": "",
+        "name": "avocado"
+      },
+      {
+        "amount": 2,
+        "unit": "cucchiai",
+        "name": "maionese vegana"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "succo di limone"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "zucchero (facoltativo)"
+      }
+    ],
+    "steps": [
+      "Affetta sottilmente la cipolla e falla appassire in metà dell’olio a fuoco medio-basso per 12–15 minuti, aggiungendo poca acqua all’occorrenza. Se la vuoi più dolce, aggiungi lo zucchero.",
+      "Schiaccia i ceci ben scolati lasciando qualche pezzetto. Unisci aglio, pangrattato, senape, prezzemolo, cumino, sale e pepe.",
+      "Forma due burger compatti; se l’impasto è umido aggiungi poco pangrattato. Rosolali nell’olio rimasto per 4–5 minuti per lato.",
+      "Mescola la maionese con il limone e affetta l’avocado. Tosta leggermente i panini.",
+      "Farcisci i panini con maionese, burger, avocado e cipolla caramellata."
+    ],
+    "ahead": "",
+    "tips": [
+      "Non frullare completamente i ceci: un po’ di consistenza rende il burger più piacevole.",
+      "Se i burger sono fragili, falli riposare in frigorifero prima di rosolarli."
+    ],
+    "createdAt": "2026-12-18T22:10:03Z"
+  },
+  {
+    "id": "tacos-lenticchie-avocado",
+    "title": "Tacos di lenticchie speziate e avocado",
+    "description": "Tortillas morbide ripiene di lenticchie saporite, avocado fresco e salsa al lime.",
+    "category": "Piatto unico",
+    "diet": "Vegana",
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 12,
+    "cook": 18,
+    "rest": 0,
+    "image": "assets/tacos-lenticchie-avocado.webp",
+    "ingredients": [
+      {
+        "amount": 4,
+        "unit": "",
+        "name": "tortillas piccole vegane"
+      },
+      {
+        "amount": 240,
+        "unit": "g",
+        "name": "lenticchie cotte e scolate"
+      },
+      {
+        "amount": 1,
+        "unit": "",
+        "name": "avocado"
+      },
+      {
+        "amount": 0.5,
+        "unit": "",
+        "name": "cipolla rossa"
+      },
+      {
+        "amount": 1,
+        "unit": "",
+        "name": "lime"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "olio EVO"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "cumino"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": 60,
+        "unit": "g",
+        "name": "yogurt vegetale bianco non zuccherato"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "concentrato di pomodoro"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "origano, sale, pepe e acqua"
+      }
+    ],
+    "steps": [
+      "Trita l’aglio e metà della cipolla prevista. Rosolali nell’olio con cumino e origano.",
+      "Aggiungi le lenticchie, il concentrato di pomodoro e poca acqua. Lascia cuocere 8–10 minuti, fino a ottenere un ripieno umido ma compatto.",
+      "Taglia l’avocado a cubetti e affetta finemente la cipolla rimasta. Condisci con parte del succo di lime.",
+      "Mescola lo yogurt con il lime rimasto e un pizzico di sale. Scalda le tortillas in padella.",
+      "Farcisci con le lenticchie, l’avocado, la cipolla e la salsa al lime. Servi subito."
+    ],
+    "ahead": "",
+    "tips": [
+      "Lascia restringere bene il ripieno per evitare che le tortillas si bagnino troppo."
+    ],
+    "createdAt": "2026-12-18T22:10:04Z"
+  },
+  {
+    "id": "curry-ceci-spinaci-cocco",
+    "title": "Curry di ceci e spinaci al latte di cocco",
+    "description": "Ceci e spinaci in una salsa profumata al cocco e zenzero, accompagnati da riso basmati.",
+    "category": "Piatto unico",
+    "diet": "Vegana",
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 10,
+    "cook": 20,
+    "rest": 0,
+    "image": "assets/curry-ceci-spinaci-cocco.webp",
+    "ingredients": [
+      {
+        "amount": 240,
+        "unit": "g",
+        "name": "ceci cotti e scolati"
+      },
+      {
+        "amount": 150,
+        "unit": "g",
+        "name": "spinaci freschi"
+      },
+      {
+        "amount": 200,
+        "unit": "ml",
+        "name": "latte di cocco da cucina"
+      },
+      {
+        "amount": 150,
+        "unit": "g",
+        "name": "riso basmati"
+      },
+      {
+        "amount": 0.5,
+        "unit": "",
+        "name": "cipolla"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "zenzero fresco grattugiato"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "mix di curcuma, cumino e coriandolo",
+        "amountMax": 2
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "olio EVO"
+      },
+      {
+        "amount": 0.5,
+        "unit": "",
+        "name": "lime (facoltativo)"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "sale"
+      }
+    ],
+    "steps": [
+      "Cuoci il basmati secondo le istruzioni della confezione.",
+      "Trita cipolla e aglio e falli appassire nell’olio insieme allo zenzero. Aggiungi le spezie e mescola per circa 30 secondi.",
+      "Versa il latte di cocco e i ceci. Porta a leggero bollore e cuoci per circa 10 minuti, finché la salsa si addensa.",
+      "Aggiungi gli spinaci lavati e cuoci per altri 2–3 minuti, fino a farli appassire. Regola di sale.",
+      "Servi il curry sul basmati con qualche goccia di lime, se gradito."
+    ],
+    "ahead": "",
+    "tips": [
+      "Per una salsa ancora più cremosa schiaccia alcuni ceci direttamente in padella.",
+      "Se usi una miscela di curry pronta, controlla che non contenga peperoni, paprika o peperoncino se vuoi evitarli."
+    ],
+    "createdAt": "2026-12-18T22:10:05Z"
+  },
+  {
+    "id": "fagottini-spinaci-philadelphia",
+    "title": "Fagottini di sfoglia con spinaci e Philadelphia vegetale",
+    "description": "Quattro fagottini dorati e fragranti con un ripieno cremoso di spinaci e pomodori secchi.",
+    "category": "Secondo",
+    "diet": "Vegana",
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 13,
+    "cook": 22,
+    "rest": 0,
+    "image": "assets/fagottini-spinaci-philadelphia.webp",
+    "ingredients": [
+      {
+        "amount": 1,
+        "unit": "rotolo",
+        "name": "pasta sfoglia rettangolare vegana"
+      },
+      {
+        "amount": 200,
+        "unit": "g",
+        "name": "spinaci freschi"
+      },
+      {
+        "amount": 80,
+        "unit": "g",
+        "name": "Philadelphia vegetale"
+      },
+      {
+        "amount": 4,
+        "unit": "",
+        "name": "pomodori secchi sott’olio"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "olio EVO"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "latte vegetale, semi di sesamo, sale e pepe"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "pangrattato vegano (facoltativo)"
+      }
+    ],
+    "steps": [
+      "Salta gli spinaci con olio e aglio fino a far evaporare l’acqua. Lasciali intiepidire e tritali grossolanamente.",
+      "Mescola gli spinaci con il Philadelphia e i pomodori secchi ben scolati e tagliati. Aggiungi pangrattato se il ripieno è umido.",
+      "Taglia la sfoglia in quattro rettangoli. Distribuisci il ripieno su una metà di ciascuno, lasciando libero il bordo.",
+      "Ripiega e sigilla i bordi con una forchetta. Spennella con latte vegetale e distribuisci il sesamo.",
+      "Inforna a 190 °C ventilato per circa 20–22 minuti, fino a doratura. Lascia intiepidire qualche minuto prima di servire."
+    ],
+    "ahead": "Prepara il ripieno in anticipo e conservalo in frigorifero; farcisci e cuoci i fagottini prima di servirli.",
+    "tips": [
+      "Il ripieno deve essere freddo e piuttosto asciutto per non ammorbidire la sfoglia."
+    ],
+    "createdAt": "2026-12-18T22:10:06Z"
+  },
+  {
+    "id": "frittelle-zucchine-ceci",
+    "title": "Frittelle di zucchine e farina di ceci",
+    "description": "Piccole frittelle croccanti ai bordi e morbide dentro, ideali con una salsa fresca al limone.",
+    "category": "Antipasto",
+    "diet": "Vegana",
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 12,
+    "cook": 13,
+    "rest": 0,
+    "image": "assets/frittelle-zucchine-ceci.webp",
+    "ingredients": [
+      {
+        "amount": 250,
+        "unit": "g",
+        "name": "zucchine"
+      },
+      {
+        "amount": 100,
+        "unit": "g",
+        "name": "farina di ceci"
+      },
+      {
+        "amount": 100,
+        "unit": "ml",
+        "name": "acqua",
+        "amountMax": 120
+      },
+      {
+        "amount": 2,
+        "unit": "cucchiai",
+        "name": "olio EVO"
+      },
+      {
+        "amount": 0.5,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "prezzemolo, sale e pepe"
+      },
+      {
+        "amount": 80,
+        "unit": "g",
+        "name": "yogurt vegetale bianco (facoltativo)"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "succo di limone (facoltativo)"
+      }
+    ],
+    "steps": [
+      "Grattugia le zucchine e strizzale molto bene con un canovaccio pulito.",
+      "Mescola la farina di ceci con 100 ml d’acqua. Aggiungi le zucchine, l’aglio tritato, prezzemolo, sale e pepe. Regola con l’acqua rimasta soltanto se necessario.",
+      "Scalda metà dell’olio in una padella antiaderente. Distribuisci l’impasto a cucchiaiate, appiattendolo leggermente.",
+      "Cuoci circa 3 minuti per lato a fuoco medio, fino a doratura e completa cottura dell’interno. Ripeti con il resto dell’olio.",
+      "Servi calde, accompagnate se vuoi dallo yogurt vegetale mescolato con limone e sale."
+    ],
+    "ahead": "",
+    "tips": [
+      "Strizzare molto bene le zucchine è il segreto per frittelle compatte e non acquose.",
+      "Forma frittelle piccole e sottili per garantire la cottura della farina di ceci."
+    ],
+    "createdAt": "2026-12-18T22:10:07Z"
+  },
+  {
+    "id": "tartellette-cipolla-caramellata",
+    "title": "Tartellette di cipolla caramellata",
+    "description": "Mini sfoglie fragranti con cipolle rosse caramellate, crema vegetale e timo.",
+    "category": "Antipasto",
+    "diet": "Vegana",
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 15,
+    "cook": 20,
+    "rest": 0,
+    "image": "assets/tartellette-cipolla-caramellata.webp",
+    "ingredients": [
+      {
+        "amount": 1,
+        "unit": "rotolo",
+        "name": "pasta sfoglia vegana"
+      },
+      {
+        "amount": 2,
+        "unit": "",
+        "name": "cipolle rosse (circa 200 g)"
+      },
+      {
+        "amount": 80,
+        "unit": "g",
+        "name": "Philadelphia vegetale"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "olio EVO"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "aceto balsamico"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "zucchero di canna o agave (facoltativo)"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "timo, sale e latte vegetale per spennellare"
+      }
+    ],
+    "steps": [
+      "Affetta finemente le cipolle. Cuocile nell’olio a fuoco medio-basso per 12–15 minuti, aggiungendo poca acqua se necessario.",
+      "Quando sono morbide, aggiungi il balsamico e, se gradito, lo zucchero. Lascia restringere e intiepidire.",
+      "Ricava quattro tartellette dalla sfoglia. Incidi leggermente un bordo di circa un centimetro e bucherella il centro.",
+      "Distribuisci il Philadelphia al centro, aggiungi le cipolle e il timo. Spennella i bordi con latte vegetale.",
+      "Cuoci in forno ventilato a 190 °C per 18–20 minuti, finché la sfoglia è gonfia e dorata."
+    ],
+    "ahead": "Puoi caramellare le cipolle nel pomeriggio e assemblare le tartellette al momento.",
+    "tips": [
+      "Non inumidire troppo la sfoglia: fai evaporare bene il liquido delle cipolle."
+    ],
+    "createdAt": "2026-12-18T22:10:08Z"
+  },
+  {
+    "id": "sfogliatine-pere-nocciolata",
+    "title": "Sfogliatine alle pere e Nocciolata Dark",
+    "description": "Sfoglia dorata, pere sottili, crema alla nocciola fondente e granella di nocciole.",
+    "category": "Dessert",
+    "diet": "Vegana",
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 8,
+    "cook": 17,
+    "rest": 0,
+    "image": "assets/sfogliatine-pere-nocciolata.webp",
+    "ingredients": [
+      {
+        "amount": 1,
+        "unit": "rotolo",
+        "name": "pasta sfoglia vegana"
+      },
+      {
+        "amount": 1,
+        "unit": "",
+        "name": "pera"
+      },
+      {
+        "amount": 40,
+        "unit": "g",
+        "name": "Nocciolata Bio La Dark Rigoni di Asiago"
+      },
+      {
+        "amount": 15,
+        "unit": "g",
+        "name": "granella di nocciole"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "succo di limone"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "latte vegetale per spennellare"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "zucchero a velo (facoltativo)"
+      }
+    ],
+    "steps": [
+      "Scalda il forno ventilato a 190 °C e taglia la sfoglia in quattro rettangoli. Incidi leggermente il bordo lasciando il centro libero.",
+      "Taglia la pera a fettine sottili e irrorale con il limone.",
+      "Spalma uno strato sottile di Nocciolata Dark al centro delle sfogliatine e distribuisci sopra le pere.",
+      "Spennella i bordi con latte vegetale e inforna per 15–18 minuti. Controlla che la sfoglia diventi dorata senza bruciare la crema.",
+      "Lascia intiepidire, aggiungi la granella di nocciole e, se vuoi, poco zucchero a velo."
+    ],
+    "ahead": "",
+    "tips": [
+      "Per esaltare la Nocciolata, aggiungine un piccolo filo a crudo subito prima di servire.",
+      "Usa una pera soda e poco succosa."
+    ],
+    "createdAt": "2026-12-18T22:10:09Z"
+  },
+  {
+    "id": "mousse-fondente-arancia",
+    "title": "Mousse al cioccolato fondente e arancia",
+    "description": "Mousse vellutata senza uova, con cioccolato fondente e il profumo della scorza d’arancia.",
+    "category": "Dessert",
+    "diet": "Vegana",
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 10,
+    "cook": 5,
+    "rest": 60,
+    "image": "assets/mousse-fondente-arancia.webp",
+    "ingredients": [
+      {
+        "amount": 100,
+        "unit": "g",
+        "name": "cioccolato fondente vegano"
+      },
+      {
+        "amount": 150,
+        "unit": "ml",
+        "name": "panna vegetale da montare, ben fredda"
+      },
+      {
+        "amount": 1,
+        "unit": "",
+        "name": "arancia non trattata (scorza)"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "zucchero a velo (facoltativo)"
+      }
+    ],
+    "steps": [
+      "Trita il cioccolato e grattugia la scorza dell’arancia, evitando la parte bianca.",
+      "Scalda delicatamente 35 ml della panna prevista, senza farla bollire. Versala sul cioccolato tritato, mescola e, se necessario, sciogli a bagnomaria dolce fino a ottenere una ganache liscia.",
+      "Unisci parte della scorza alla ganache e lasciala intiepidire: non deve essere calda né già solidificata.",
+      "Monta i restanti 115 ml di panna ben fredda; aggiungi lo zucchero soltanto se desiderato. Incorpora alla ganache una piccola parte di panna, poi il resto con movimenti delicati dal basso verso l’alto.",
+      "Distribuisci in due bicchieri e fai rassodare in frigorifero per almeno un’ora. Guarnisci con la scorza rimasta."
+    ],
+    "ahead": "Preparala nel pomeriggio o il giorno prima e conservala coperta in frigorifero.",
+    "tips": [
+      "Usa panna specifica da montare, non panna vegetale da cucina.",
+      "Non versare succo d’arancia direttamente nel cioccolato fuso: potrebbe farlo rapprendere."
+    ],
+    "createdAt": "2026-12-18T22:10:10Z"
   }
 ];
