@@ -118,6 +118,29 @@ $('import-file').onchange=async e=>{
   try{if(file.size>5*1024*1024)throw Error();const parsed=JSON.parse(await file.text());if(parsed.version!==1||!Array.isArray(parsed.recipes)||!parsed.recipes.every(isRecipe)||new Set(parsed.recipes.map(r=>r.id)).size!==parsed.recipes.length)throw Error();if(!confirm('Importare '+parsed.recipes.length+' ricette? Le ricette con lo stesso ID verranno aggiornate.'))return;const incoming=new Map(parsed.recipes.map(r=>[r.id,r]));state.overrides=[...state.overrides.filter(r=>!incoming.has(r.id)),...incoming.values()];state.removed=state.removed.filter(id=>!incoming.has(id));for(const id of incoming.keys())delete state.checks[id];if(Array.isArray(parsed.favorites))state.favorites=[...new Set([...state.favorites,...parsed.favorites.filter(id=>typeof id==='string')])];const ok=save();catalog(false);if(ok)toast('Ricette importate.');}catch{toast('File non valido. Seleziona un backup JSON del ricettario.');}finally{e.target.value='';}
 };
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false;});$('install').onclick=async()=>{if(!installPrompt)return;await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').hidden=true;};window.addEventListener('appinstalled',()=>{$('install').hidden=true;installPrompt=null;toast('Ricettario installato.');});
-if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+let serviceWorkerRegistration=null;
+$('refresh-app').onclick=async()=>{
+  $('refresh-app').disabled=true;
+  try { if(serviceWorkerRegistration)await serviceWorkerRegistration.update(); } catch {}
+  // A unique navigation URL also bypasses cached HTML in a browser without a controller.
+  const next=new URL(location.href);next.searchParams.set('refresh',Date.now().toString());
+  location.replace(next.href);
+};
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  let hadController=Boolean(navigator.serviceWorker.controller),reloading=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    const wasControlled=hadController;hadController=Boolean(navigator.serviceWorker.controller);
+    if(wasControlled&&!reloading){
+      if(!selectedId&&!$('editor').open){reloading=true;location.reload();}
+      else toast('Aggiornamento disponibile: torna alle ricette e premi Aggiorna.');
+    }
+  });
+  const checkUpdate=()=>serviceWorkerRegistration?.update().catch(()=>{});
+  window.addEventListener('load',async()=>{
+    try{serviceWorkerRegistration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});}catch{}
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate();});
+}
+
 openRoute();
 if(!persistent)toast('Memoria locale non disponibile. Esporta le ricette per conservarle.');

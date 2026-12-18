@@ -1,20 +1,34 @@
-const CACHE = 'boccia-ricettario-v2';
-const SHELL = ['./','./index.html','./styles.css','./recipes.js','./app.js','./manifest.webmanifest','./assets/millefoglie.webp','./assets/tartufini-nocciolata.webp','./assets/icon-192.png','./assets/icon-512.png','./assets/icon-maskable.png'];
-self.addEventListener('install', event => {event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));});
-self.addEventListener('activate', event => {event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('boccia-ricettario-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));});
+const VERSION = '3';
+const CACHE = 'boccia-ricettario-v'+VERSION;
+const scope = new URL(self.registration.scope);
+const url = path => new URL(path,scope).href;
+const INDEX = url('index.html?v='+VERSION);
+const SHELL = [
+  'index.html?v='+VERSION,'styles.css?v='+VERSION,'recipes.js?v='+VERSION,'app.js?v='+VERSION,
+  'manifest.webmanifest','assets/millefoglie.webp','assets/tartufini-nocciolata.webp',
+  'assets/icon-192.png','assets/icon-512.png','assets/icon-maskable.png'
+];
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL.map(path=>new Request(url(path),{cache:'reload'})))).then(()=>self.skipWaiting()));
+});
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('boccia-ricettario-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));
+});
 self.addEventListener('fetch', event => {
-  if(event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin)return;
+  const requestUrl=new URL(event.request.url);
+  if(event.request.method!=='GET'||requestUrl.origin!==scope.origin||!requestUrl.pathname.startsWith(scope.pathname))return;
+  const isAppNavigation=event.request.mode==='navigate'&&(requestUrl.pathname===scope.pathname||requestUrl.pathname===new URL('index.html',scope).pathname);
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE);
-    try {
-      const response=await fetch(event.request);
-      if(response.ok)await cache.put(event.request,response.clone());
-      return response;
-    } catch {
-      const cached=await cache.match(event.request);
-      if(cached)return cached;
-      if(event.request.mode==='navigate')return cache.match('./index.html');
-      return Response.error();
+    const key=isAppNavigation?INDEX:event.request;
+    try{
+      // Revalidate so ordinary browser caching cannot hide new deployment assets.
+      const response=await fetch(key,{cache:'no-cache'});
+      if(response.ok){try{await cache.put(key,response.clone());}catch{}}
+      if(response.ok||!isAppNavigation)return response;
+      return (await cache.match(key))||response;
+    }catch{
+      return (await cache.match(key))||Response.error();
     }
   })());
 });

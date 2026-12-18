@@ -9,9 +9,9 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="recipes.js"></script>
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script defer src="recipes.js?v=3"></script>
+  <script defer src="app.js?v=3"></script>
 </head>
 <body>
   <header class="topbar">
@@ -23,7 +23,7 @@
   </header>
   <main id="main">
     <section id="catalog">
-      <div class="heading"><div><p class="eyebrow">LA TUA COLLEZIONE</p><h1>In cucina, <em>con Boccia.</em></h1><p class="intro">Le ricette da provare, da ricordare e da rifare.</p></div><div class="catalog-actions"><button class="button subtle" id="install" hidden>Installa app</button><button class="button subtle" id="export-data">Esporta</button><button class="button subtle" id="import-data">Importa</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div>
+      <div class="heading"><div><p class="eyebrow">LA TUA COLLEZIONE</p><h1>In cucina, <em>con Boccia.</em></h1><p class="intro">Le ricette da provare, da ricordare e da rifare.</p></div><div class="catalog-actions"><button class="button subtle" id="install" hidden>Installa app</button><button class="button subtle" id="refresh-app">↻ Aggiorna</button><button class="button subtle" id="export-data">Esporta</button><button class="button subtle" id="import-data">Importa</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div>
       <div class="filter-panel">
         <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Cerca ricetta o ingrediente..." aria-label="Cerca ricetta o ingrediente"></label>
         <div class="filters">
