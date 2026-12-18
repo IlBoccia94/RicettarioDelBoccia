@@ -28,6 +28,6 @@ In Settings → Pages, selezionare **Deploy from a branch**, ramo **main**, cart
 
 ## Aggiungere ricette condivise
 
-Modificare l'array `window.RECIPE_SEED` in `recipes.js` tramite commit. Ogni ricetta ha ID stabile, titolo, descrizione, categoria, alimentazione, difficoltà, porzioni, tempi in minuti, foto, ingredienti strutturati, procedimento e note. Gli ingredienti con amount null sono "q.b.". Per gli intervalli si può impostare amountMax (opzionale); servingsMax e restMax permettono di indicare rese e tempi di riposo variabili, servingLabel personalizza l’unità delle porzioni. Le modifiche locali a una ricetta prevalgono sulla versione del repository sul dispositivo.
+Modificare l'array `window.RECIPE_SEED` in `recipes.js` tramite commit. Ogni ricetta ha ID stabile, titolo, descrizione, categoria, alimentazione, difficoltà, porzioni, tempi in minuti, foto, ingredienti strutturati, procedimento e note. Gli ingredienti con amount null sono "q.b.". Per gli intervalli si può impostare amountMax (opzionale); servingsMax, cookMax e restMax permettono di indicare rese e tempi di cottura e riposo variabili, servingLabel personalizza l’unità delle porzioni. Le modifiche locali a una ricetta prevalgono sulla versione del repository sul dispositivo.
 
 Per distribuire una nuova versione, incrementare VERSION in `sw.js` e usare lo stesso numero nei parametri v di styles.css, recipes.js e app.js in `index.html`. I file vengono rivalidati quando online e conservati per l’uso offline; il pulsante Aggiorna controlla una nuova versione senza cancellare i dati locali.

@@ -247,5 +247,83 @@ window.RECIPE_SEED = [
       "Le 300–360 kcal a persona sono la stima indicata nella ricetta e possono variare secondo il prodotto utilizzato e l'aggiunta del pangrattato."
     ],
     "createdAt": "2026-12-18T21:41:00.000Z"
+  },
+  {
+    "id": "polpette-veggie-glassate-soia-aglio-paprika",
+    "title": "Polpette veggie glassate alla soia, aglio e paprika",
+    "description": "Polpette vegetali dorate e avvolte da una glassa lucida alla soia, aglio, paprika e sciroppo d’agave. Versione definitiva senza amido, con la variante originale nei consigli. Valore energetico indicativo: 190–270 kcal a persona.",
+    "category": "Secondo",
+    "diet": "Vegana",
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 5,
+    "cook": 10,
+    "cookMax": 15,
+    "rest": 0,
+    "image": "assets/polpette-glassate.webp",
+    "ingredients": [
+      {
+        "amount": 160,
+        "amountMax": 200,
+        "unit": "g",
+        "name": "polpette veggie (controlla che siano effettivamente vegane)"
+      },
+      {
+        "amount": 15,
+        "unit": "ml",
+        "name": "salsa di soia"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio tritato finemente"
+      },
+      {
+        "amount": 5,
+        "unit": "g",
+        "name": "olio extravergine di oliva"
+      },
+      {
+        "amount": 0.5,
+        "unit": "cucchiaino",
+        "name": "paprika affumicata"
+      },
+      {
+        "amount": 1,
+        "unit": "pizzico",
+        "name": "peperoncino (facoltativo)"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "succo di limone"
+      },
+      {
+        "amount": 0.5,
+        "unit": "cucchiaino",
+        "name": "sciroppo d’agave (circa 3–4 g)"
+      },
+      {
+        "amount": 20,
+        "unit": "ml",
+        "name": "acqua"
+      }
+    ],
+    "steps": [
+      "Mescola tutti gli ingredienti della glassa in una ciotolina: salsa di soia, agave, limone, aglio finemente tritato, paprika, peperoncino se lo desideri e 20 ml d'acqua.",
+      "Rosola le polpette. Scalda l'olio in una padella antiaderente e fai dorare le polpette su tutti i lati, rispettando le indicazioni della confezione. Devono formare una bella crosticina esterna.",
+      "Abbassa leggermente il fuoco e versa la salsa sulle polpette dorate.",
+      "Lascia sobbollire per 2–4 minuti, girando spesso le polpette. Quando la parte acquosa sarà evaporata, lo sciroppo d’agave aiuterà la salsa a diventare più lucida e leggermente appiccicosa.",
+      "Completa e servi immediatamente. Se vuoi, aggiungi un pizzico di peperoncino. Attenzione agli ultimi secondi: gli zuccheri dell’agave possono bruciare rapidamente."
+    ],
+    "ahead": "",
+    "tips": [
+      "Il segreto del sapore: la salsa deve avvolgere le polpette, non creare un brodo sul fondo. Quando si addensa e aderisce alla superficie, il risultato è più goloso. Senza amido, non aggiungere altra acqua se non strettamente necessario: fai restringere bene la salsa.",
+      "Variante originale della glassa, con amido facoltativo (2 persone): 15 ml di salsa di soia, 30–40 ml d'acqua, 1 spicchio d'aglio, ½ cucchiaino di paprika affumicata, 1 cucchiaino di succo di limone o aceto, ½ cucchiaino di zucchero o sciroppo d'acero (facoltativo ma consigliato), 1 pizzico di peperoncino (facoltativo) e 1 cucchiaino raso di amido di mais (facoltativo). Le quantità di polpette e olio restano invariate.",
+      "Procedimento della variante originale: rosola le polpette; mescola soia, acqua, paprika, aglio, limone o aceto ed eventualmente zucchero o acero. Versa la salsa e cuoci a fuoco medio per 2–3 minuti, girando continuamente. Se vuoi addensarla, sciogli l’amido in un cucchiaio d'acqua fredda e aggiungilo: bastano 30–60 secondi. Completa con peperoncino e servi subito.",
+      "I tempi indicativi di 15–20 minuti dipendono anche dalle istruzioni delle polpette acquistate.",
+      "Le 190–270 kcal a persona sono la stima fornita nella ricetta e variano in base al tipo e alla quantità di polpette, olio e dolcificante. Le dosi citate nel procedimento si riferiscono a 2 persone."
+    ],
+    "createdAt": "2026-12-18T21:45:09.880285+00:00"
   }
 ];
