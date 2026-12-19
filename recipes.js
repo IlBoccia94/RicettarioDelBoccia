@@ -1,39 +1,82 @@
-// Ricette condivise nel repository. Le modifiche nell'app restano sul dispositivo.
 window.RECIPE_SEED = [
   {
-    id: 'millefoglie-patate-funghi',
-    title: 'Millefoglie di patate e funghi',
-    description: 'Strati di patate sottili, funghi profumati al timo e crema vegetale. Dorata fuori, morbida e cremosa dentro.',
-    category: 'Secondo',
-    diet: 'Vegana',
-    difficulty: 'Facile',
-    servings: 2,
-    prep: 20,
-    cook: 55,
-    rest: 10,
-    image: 'assets/millefoglie.webp',
-    ingredients: [
-      { amount: 500, unit: 'g', name: 'patate' },
-      { amount: 300, unit: 'g', name: 'funghi champignon' },
-      { amount: 150, unit: 'ml', name: 'panna vegetale da cucina' },
-      { amount: 80, unit: 'g', name: 'Philadelphia vegetale' },
-      { amount: 1, unit: 'spicchio', name: 'aglio' },
-      { amount: null, unit: 'q.b.', name: 'olio extravergine di oliva' },
-      { amount: null, unit: 'q.b.', name: 'rosmarino e timo' },
-      { amount: null, unit: 'q.b.', name: 'sale e pepe' },
-      { amount: null, unit: 'q.b.', name: 'pangrattato' }
+    "id": "millefoglie-patate-funghi",
+    "title": "Millefoglie di patate e funghi",
+    "description": "Strati di patate sottili, funghi profumati al timo e crema vegetale. Dorata fuori, morbida e cremosa dentro.",
+    "category": "Secondo",
+    "diet": "Vegana",
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 20,
+    "cook": 55,
+    "rest": 10,
+    "image": "assets/millefoglie.webp",
+    "ingredients": [
+      {
+        "amount": 500,
+        "unit": "g",
+        "name": "patate"
+      },
+      {
+        "amount": 300,
+        "unit": "g",
+        "name": "funghi champignon"
+      },
+      {
+        "amount": 150,
+        "unit": "ml",
+        "name": "panna vegetale da cucina"
+      },
+      {
+        "amount": 80,
+        "unit": "g",
+        "name": "Philadelphia vegetale"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "olio extravergine di oliva"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "rosmarino e timo"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "sale e pepe"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "pangrattato"
+      }
     ],
-    steps: [
-      'Sbuccia le patate e tagliale a rondelle di circa 2 mm, meglio se con una mandolina.',
-      'Pulisci e affetta i funghi. Saltali in padella con olio, aglio e timo per circa 10 minuti; lascia evaporare l’acqua di vegetazione.',
-      'Frulla metà dei funghi con la Philadelphia vegetale e la panna vegetale. Conserva gli altri funghi interi per gli strati e la guarnizione.',
-      'Ungi due cocotte da forno. Alterna patate, crema e funghi, salando leggermente ogni strato di patate. Termina con uno strato di patate e un filo d’olio.',
-      'Cuoci a 190 °C in forno preriscaldato per 35–40 minuti, coperto. Scopri, aggiungi pangrattato e rosmarino e continua per altri 15–20 minuti, finché la superficie è dorata e le patate sono morbide alla prova con un coltello.',
-      'Lascia riposare 10 minuti e servi con i funghi saltati e timo fresco.'
+    "steps": [
+      "Sbuccia le patate e tagliale a rondelle di circa 2 mm, meglio se con una mandolina.",
+      "Pulisci e affetta i funghi. Saltali in padella con olio, aglio e timo per circa 10 minuti; lascia evaporare l’acqua di vegetazione.",
+      "Frulla metà dei funghi con la Philadelphia vegetale e la panna vegetale. Conserva gli altri funghi interi per gli strati e la guarnizione.",
+      "Ungi due cocotte da forno. Alterna patate, crema e funghi, salando leggermente ogni strato di patate. Termina con uno strato di patate e un filo d’olio.",
+      "Cuoci a 190 °C in forno preriscaldato per 35–40 minuti, coperto. Scopri, aggiungi pangrattato e rosmarino e continua per altri 15–20 minuti, finché la superficie è dorata e le patate sono morbide alla prova con un coltello.",
+      "Lascia riposare 10 minuti e servi con i funghi saltati e timo fresco."
     ],
-    ahead: 'Dopo pranzo puoi assemblare le cocotte senza cuocerle: ricopri bene le patate con la crema, copri e riponi subito in frigorifero. Prima di cena rimuovi la pellicola, copri con alluminio e inforna a 190 °C per circa 40 minuti; poi scopri, aggiungi pangrattato e fai gratinare per altri 15–20 minuti. Controlla la morbidezza delle patate prima di servire.',
-    tips: ['Una manciata di porcini secchi reidratati rende il sapore più intenso.', 'Aggiungi granella di nocciole tostate al momento di servire.', 'Per un impiattamento speciale, servi su un fondo di vellutata di zucca.'],
-    createdAt: '2026-12-18T12:00:00.000Z'
+    "ahead": "Dopo pranzo puoi assemblare le cocotte senza cuocerle: ricopri bene le patate con la crema, copri e riponi subito in frigorifero. Prima di cena rimuovi la pellicola, copri con alluminio e inforna a 190 °C per circa 40 minuti; poi scopri, aggiungi pangrattato e fai gratinare per altri 15–20 minuti. Controlla la morbidezza delle patate prima di servire.",
+    "tips": [
+      "Una manciata di porcini secchi reidratati rende il sapore più intenso.",
+      "Aggiungi granella di nocciole tostate al momento di servire.",
+      "Per un impiattamento speciale, servi su un fondo di vellutata di zucca."
+    ],
+    "createdAt": "2026-12-18T12:00:00.000Z",
+    "categories": [
+      "Secondo",
+      "Contorno"
+    ]
   },
   {
     "id": "tartufini-vegani-nocciolata-dark",
@@ -100,7 +143,11 @@ window.RECIPE_SEED = [
       "Il guscio sarà più stabile rispetto alla semplice copertura di cacao, ma per una finitura davvero croccante e resistente servirebbe temperare il cioccolato.",
       "Il segreto della riuscita: non aggiungere liquidi, controlla la compattezza dell'impasto prima di formare le palline e mantieni il guscio di fondente sottile. Così avrai un esterno più consistente e un interno morbido, con il gusto della Nocciolata ben riconoscibile."
     ],
-    "createdAt": "2026-12-18T21:10:00.000Z"
+    "createdAt": "2026-12-18T21:10:00.000Z",
+    "categories": [
+      "Dessert",
+      "Snack"
+    ]
   },
   {
     "id": "olive-croccanti-panatura-vegana",
@@ -175,7 +222,10 @@ window.RECIPE_SEED = [
       "La farina di ceci è il legante vegetale: non servono uova. Le dosi nel procedimento si riferiscono alla resa base di 20–25 olive.",
       "Tempi indicativi: 15 minuti di preparazione, 2–3 minuti di frittura per volta (circa 6 minuti per due turni), 15–20 minuti di riposo. Il tempo di frittura totale dipende dal numero di turni."
     ],
-    "createdAt": "2026-12-18T21:19:00.000Z"
+    "createdAt": "2026-12-18T21:19:00.000Z",
+    "categories": [
+      "Snack"
+    ]
   },
   {
     "id": "zucchine-ripiene-salsiccia-vegetale",
@@ -244,7 +294,10 @@ window.RECIPE_SEED = [
       "Il tempo totale stimato è di 40 minuti; prepara il ripieno mentre i gusci sono in forno. I tempi possono variare secondo la salsiccia vegetale scelta.",
       "Le 300–360 kcal a persona sono la stima indicata nella ricetta e possono variare secondo il prodotto utilizzato e l'aggiunta del pangrattato."
     ],
-    "createdAt": "2026-12-18T21:41:00.000Z"
+    "createdAt": "2026-12-18T21:41:00.000Z",
+    "categories": [
+      "Secondo"
+    ]
   },
   {
     "id": "polpette-veggie-glassate-soia-aglio-paprika",
@@ -322,7 +375,10 @@ window.RECIPE_SEED = [
       "I tempi indicativi di 15–20 minuti dipendono anche dalle istruzioni delle polpette acquistate.",
       "Le 190–270 kcal a persona sono la stima fornita nella ricetta e variano in base al tipo e alla quantità di polpette, olio e dolcificante. Le dosi citate nel procedimento si riferiscono a 2 persone."
     ],
-    "createdAt": "2026-12-18T21:45:09.880285+00:00"
+    "createdAt": "2026-12-18T21:45:09.880285+00:00",
+    "categories": [
+      "Secondo"
+    ]
   },
   {
     "id": "gnocchi-cremosi-funghi-pomodori-secchi-noci",
@@ -401,7 +457,10 @@ window.RECIPE_SEED = [
       "Tieni da parte le noci tostate e un terzo dei funghi per la guarnizione, così la crema rimane vellutata e il piatto conserva un contrasto di consistenze.",
       "Tempo totale indicativo: 25 minuti, facendo bollire l'acqua degli gnocchi mentre prepari la crema."
     ],
-    "createdAt": "2026-12-18T21:47:10.630580+00:00"
+    "createdAt": "2026-12-18T21:47:10.630580+00:00",
+    "categories": [
+      "Primo"
+    ]
   },
   {
     "id": "strudel-salato-vegano-patate-funghi",
@@ -486,7 +545,12 @@ window.RECIPE_SEED = [
       "Fai evaporare bene l'acqua dei funghi e lascia intiepidire il ripieno prima di metterlo sulla sfoglia, per mantenere l'esterno croccante.",
       "Tempo totale indicativo: 45–50 minuti, lessando le patate mentre rosoli i funghi. La preparazione include la precottura del ripieno; poi cuoci lo strudel in forno per 25–30 minuti."
     ],
-    "createdAt": "2026-12-18T21:54:14.554796+00:00"
+    "createdAt": "2026-12-18T21:54:14.554796+00:00",
+    "categories": [
+      "Piatto unico",
+      "Secondo",
+      "Antipasto"
+    ]
   },
   {
     "id": "pasta-pere-noci-philadelphia",
@@ -554,7 +618,10 @@ window.RECIPE_SEED = [
       "Scegli una pera soda: deve dorarsi senza disfarsi.",
       "Tieni da parte parte delle noci per un contrasto croccante."
     ],
-    "createdAt": "2026-12-18T22:10:00Z"
+    "createdAt": "2026-12-18T22:10:00Z",
+    "categories": [
+      "Primo"
+    ]
   },
   {
     "id": "risotto-zafferano-zucchine-limone",
@@ -628,7 +695,10 @@ window.RECIPE_SEED = [
       "Puoi sostituire il Philadelphia con 15 g di burro vegetale."
     ],
     "createdAt": "2026-12-18T22:10:01Z",
-    "glutenFree": true
+    "glutenFree": true,
+    "categories": [
+      "Primo"
+    ]
   },
   {
     "id": "cavolfiore-teriyaki",
@@ -716,7 +786,12 @@ window.RECIPE_SEED = [
       "Servi subito dopo la glassatura per conservare la croccantezza.",
       "Puoi usare la glassa come salsa da intingolo."
     ],
-    "createdAt": "2026-12-18T22:10:02Z"
+    "createdAt": "2026-12-18T22:10:02Z",
+    "categories": [
+      "Secondo",
+      "Contorno",
+      "Antipasto"
+    ]
   },
   {
     "id": "burger-ceci-cipolla-caramellata",
@@ -837,7 +912,10 @@ window.RECIPE_SEED = [
       "Il tempo totale mostrato dal ricettario somma cottura e riposo; facendo l’impasto e raffreddandolo mentre caramellano le cipolle, e rosolando i burger in una seconda padella, calcola circa 55–65 minuti effettivi."
     ],
     "createdAt": "2026-12-18T22:10:03Z",
-    "cookMax": 55
+    "cookMax": 55,
+    "categories": [
+      "Piatto unico"
+    ]
   },
   {
     "id": "tacos-lenticchie-avocado",
@@ -920,7 +998,10 @@ window.RECIPE_SEED = [
       "Lascia restringere bene il ripieno per evitare che le tortillas si bagnino troppo."
     ],
     "createdAt": "2026-12-18T22:10:04Z",
-    "glutenFree": true
+    "glutenFree": true,
+    "categories": [
+      "Piatto unico"
+    ]
   },
   {
     "id": "curry-ceci-spinaci-cocco",
@@ -1005,7 +1086,10 @@ window.RECIPE_SEED = [
       "Se usi una miscela di curry pronta, controlla che non contenga peperoni, paprika o peperoncino se vuoi evitarli."
     ],
     "createdAt": "2026-12-18T22:10:05Z",
-    "glutenFree": true
+    "glutenFree": true,
+    "categories": [
+      "Piatto unico"
+    ]
   },
   {
     "id": "fagottini-spinaci-philadelphia",
@@ -1072,7 +1156,12 @@ window.RECIPE_SEED = [
     "tips": [
       "Il ripieno deve essere freddo e piuttosto asciutto per non ammorbidire la sfoglia."
     ],
-    "createdAt": "2026-12-18T22:10:06Z"
+    "createdAt": "2026-12-18T22:10:06Z",
+    "categories": [
+      "Secondo",
+      "Antipasto",
+      "Snack"
+    ]
   },
   {
     "id": "frittelle-zucchine-ceci",
@@ -1142,7 +1231,12 @@ window.RECIPE_SEED = [
       "Forma frittelle piccole e sottili per garantire la cottura della farina di ceci."
     ],
     "createdAt": "2026-12-18T22:10:07Z",
-    "glutenFree": true
+    "glutenFree": true,
+    "categories": [
+      "Antipasto",
+      "Secondo",
+      "Snack"
+    ]
   },
   {
     "id": "tartellette-cipolla-caramellata",
@@ -1230,7 +1324,11 @@ window.RECIPE_SEED = [
       "I tempi totali sono indicativi e includono la cottura della sfoglia; preparando le basi e la crema mentre caramellano le cipolle, puoi ridurre il tempo effettivo."
     ],
     "createdAt": "2026-12-18T22:10:08Z",
-    "cookMax": 60
+    "cookMax": 60,
+    "categories": [
+      "Antipasto",
+      "Snack"
+    ]
   },
   {
     "id": "sfogliatine-pere-nocciolata",
@@ -1293,7 +1391,12 @@ window.RECIPE_SEED = [
       "Per esaltare la Nocciolata, aggiungine un piccolo filo a crudo subito prima di servire.",
       "Usa una pera soda e poco succosa."
     ],
-    "createdAt": "2026-12-18T22:10:09Z"
+    "createdAt": "2026-12-18T22:10:09Z",
+    "categories": [
+      "Dessert",
+      "Colazione",
+      "Snack"
+    ]
   },
   {
     "id": "mousse-fondente-arancia",
@@ -1342,7 +1445,10 @@ window.RECIPE_SEED = [
       "Non versare succo d’arancia direttamente nel cioccolato fuso: potrebbe farlo rapprendere."
     ],
     "createdAt": "2026-12-18T22:10:10Z",
-    "glutenFree": true
+    "glutenFree": true,
+    "categories": [
+      "Dessert"
+    ]
   },
   {
     "id": "crocchette-patate-pomodori-secchi",
@@ -1432,7 +1538,12 @@ window.RECIPE_SEED = [
       "Per una crosta ancora più croccante, usa corn flakes con dicitura senza glutine sbriciolati al posto del pangrattato.",
       "Scola molto bene le patate e i pomodori secchi per ottenere un impasto compatto."
     ],
-    "createdAt": "2026-12-19T00:00:00+01:00"
+    "createdAt": "2026-12-19T00:00:00+01:00",
+    "categories": [
+      "Secondo",
+      "Antipasto",
+      "Snack"
+    ]
   },
   {
     "id": "risotto-zucca-porri-nocciole",
@@ -1511,7 +1622,10 @@ window.RECIPE_SEED = [
       "Il tocco da ristorante: qualche goccia di aceto balsamico per contrastare la dolcezza della zucca.",
       "Per rispettare i 35 minuti indicativi, prepara zucca e porro in parallelo e tieni il brodo caldo."
     ],
-    "createdAt": "2026-12-19T00:00:01+01:00"
+    "createdAt": "2026-12-19T00:00:01+01:00",
+    "categories": [
+      "Primo"
+    ]
   },
   {
     "id": "pasta-pistacchi-pomodori-secchi",
@@ -1580,7 +1694,10 @@ window.RECIPE_SEED = [
       "Se vuoi una crema più verde, usa pistacchi pelati e non farla bollire a lungo.",
       "I pomodori secchi sono già sapidi: assaggia prima di aggiungere sale."
     ],
-    "createdAt": "2026-12-19T00:45:00Z"
+    "createdAt": "2026-12-19T00:45:00Z",
+    "categories": [
+      "Primo"
+    ]
   },
   {
     "id": "lasagne-ragu-lenticchie",
@@ -1669,7 +1786,11 @@ window.RECIPE_SEED = [
       "Mantieni il ragù e la besciamella abbastanza fluidi, soprattutto con sfoglie da cuocere direttamente in forno.",
       "Per ottimizzare i 70 minuti indicativi prepara la besciamella mentre cuoce il ragù."
     ],
-    "createdAt": "2026-12-19T00:45:01Z"
+    "createdAt": "2026-12-19T00:45:01Z",
+    "categories": [
+      "Primo",
+      "Piatto unico"
+    ]
   },
   {
     "id": "pasta-cipolle-caramellate",
@@ -1746,7 +1867,10 @@ window.RECIPE_SEED = [
       "Tieni il pangrattato separato fino all’impiattamento per mantenerlo croccante."
     ],
     "createdAt": "2026-12-19T00:45:02Z",
-    "cookMax": 50
+    "cookMax": 50,
+    "categories": [
+      "Primo"
+    ]
   },
   {
     "id": "gnocchi-zafferano-limone-mandorle",
@@ -1815,7 +1939,10 @@ window.RECIPE_SEED = [
       "Usa soltanto la parte gialla della scorza per evitare l’amaro.",
       "Per la versione senza glutine, occorrono gnocchi e prodotti trasformati con dicitura senza glutine."
     ],
-    "createdAt": "2026-12-19T00:45:03Z"
+    "createdAt": "2026-12-19T00:45:03Z",
+    "categories": [
+      "Primo"
+    ]
   },
   {
     "id": "parmigiana-melanzane-vegana",
@@ -1879,7 +2006,11 @@ window.RECIPE_SEED = [
       "Non occorre impanare o infarinare le melanzane.",
       "Scegli una mozzarella vegetale adatta alla cottura, con dicitura senza glutine."
     ],
-    "createdAt": "2026-12-19T00:45:04Z"
+    "createdAt": "2026-12-19T00:45:04Z",
+    "categories": [
+      "Secondo",
+      "Piatto unico"
+    ]
   },
   {
     "id": "tofu-arancia-sesamo",
@@ -1963,7 +2094,10 @@ window.RECIPE_SEED = [
       "Asciuga bene il tofu prima di impanarlo per una crosta più marcata.",
       "Usa solo salsa di soia o tamari con dicitura senza glutine; il tamari non è automaticamente privo di glutine."
     ],
-    "createdAt": "2026-12-19T00:45:05Z"
+    "createdAt": "2026-12-19T00:45:05Z",
+    "categories": [
+      "Secondo"
+    ]
   },
   {
     "id": "crepes-spinaci-crema-vegetale",
@@ -2042,7 +2176,11 @@ window.RECIPE_SEED = [
       "Fai evaporare l’acqua degli spinaci: il ripieno deve essere compatto.",
       "Se una crêpe si rompe, lasciala dorare ancora un poco prima di girarla."
     ],
-    "createdAt": "2026-12-19T00:45:06Z"
+    "createdAt": "2026-12-19T00:45:06Z",
+    "categories": [
+      "Piatto unico",
+      "Primo"
+    ]
   },
   {
     "id": "wellington-lenticchie-funghi",
@@ -2126,7 +2264,11 @@ window.RECIPE_SEED = [
       "Il ripieno deve essere freddo e asciutto: altrimenti la sfoglia si inumidisce.",
       "Per una forma compatta aggiungi poco pangrattato se necessario."
     ],
-    "createdAt": "2026-12-19T00:45:07Z"
+    "createdAt": "2026-12-19T00:45:07Z",
+    "categories": [
+      "Piatto unico",
+      "Secondo"
+    ]
   },
   {
     "id": "arancini-zafferano-mozzarella",
@@ -2200,7 +2342,11 @@ window.RECIPE_SEED = [
       "La mozzarella vegetale deve essere specifica per fondere.",
       "Il raffreddamento del riso facilita molto la formatura: non saltare il riposo."
     ],
-    "createdAt": "2026-12-19T00:45:08Z"
+    "createdAt": "2026-12-19T00:45:08Z",
+    "categories": [
+      "Antipasto",
+      "Snack"
+    ]
   },
   {
     "id": "crostini-pere-ricotta-balsamico",
@@ -2263,7 +2409,11 @@ window.RECIPE_SEED = [
       "Una pera soda mantiene la forma mentre cuoce.",
       "Puoi aggiungere poche noci tostate tritate per un extra croccante."
     ],
-    "createdAt": "2026-12-19T00:45:09Z"
+    "createdAt": "2026-12-19T00:45:09Z",
+    "categories": [
+      "Antipasto",
+      "Snack"
+    ]
   },
   {
     "id": "fiori-zucca-fritti-ripieni",
@@ -2322,7 +2472,11 @@ window.RECIPE_SEED = [
       "Evita di riempire troppo i fiori, per non far fuoriuscire il ripieno.",
       "La pastella fredda e l’olio alla giusta temperatura aiutano a ottenere una frittura leggera e croccante."
     ],
-    "createdAt": "2026-12-19T00:45:10Z"
+    "createdAt": "2026-12-19T00:45:10Z",
+    "categories": [
+      "Antipasto",
+      "Snack"
+    ]
   },
   {
     "id": "tortino-nocciolata-dark",
@@ -2391,7 +2545,10 @@ window.RECIPE_SEED = [
       "Per facilitare la farcitura, se hai tempo rassoda due mucchietti di Nocciolata in freezer per 20 minuti prima di inserirli.",
       "Il tempo varia con forma e dimensioni degli stampini: controlla la cottura dell’impasto attorno al ripieno."
     ],
-    "createdAt": "2026-12-19T00:45:11Z"
+    "createdAt": "2026-12-19T00:45:11Z",
+    "categories": [
+      "Dessert"
+    ]
   },
   {
     "id": "cheesecake-lotus-vegana",
@@ -2455,7 +2612,10 @@ window.RECIPE_SEED = [
       "Usa panna specifica da montare, non quella da cucina.",
       "Il formato al bicchiere non richiede gelificanti e permette di mantenere la crema morbida."
     ],
-    "createdAt": "2026-12-19T00:45:12Z"
+    "createdAt": "2026-12-19T00:45:12Z",
+    "categories": [
+      "Dessert"
+    ]
   },
   {
     "id": "tiramisu-vegano-caffe",
@@ -2519,7 +2679,10 @@ window.RECIPE_SEED = [
       "Assaggia la crema e regola la dolcezza; scegli un formaggio vegetale dal gusto delicato.",
       "Non inzuppare troppo i biscotti, per mantenere gli strati ben definiti."
     ],
-    "createdAt": "2026-12-19T00:45:13Z"
+    "createdAt": "2026-12-19T00:45:13Z",
+    "categories": [
+      "Dessert"
+    ]
   },
   {
     "id": "porridge-letizia-nocciolata",
@@ -2575,7 +2738,11 @@ window.RECIPE_SEED = [
       "Usa cucchiaini abbondanti per i fiocchi d’avena, come nella ricetta originale di Letizia.",
       "Il riposo indicato è orientativo: corrisponde a una notte in frigorifero; considera anche il tempo necessario al raffreddamento prima della Nocciolata."
     ],
-    "createdAt": "2026-12-19T00:34:23Z"
+    "createdAt": "2026-12-19T00:34:23Z",
+    "categories": [
+      "Colazione",
+      "Snack"
+    ]
   },
   {
     "id": "gnocchi-ripieni-funghi",
@@ -2653,7 +2820,10 @@ window.RECIPE_SEED = [
       "Il tempo di cottura delle patate varia; prepara il ripieno in parallelo per risparmiare tempo."
     ],
     "createdAt": "2026-12-19T00:50:13Z",
-    "cookMax": 45
+    "cookMax": 45,
+    "categories": [
+      "Primo"
+    ]
   },
   {
     "id": "funghi-ostrica-coreana",
@@ -2760,7 +2930,12 @@ window.RECIPE_SEED = [
       "Amido e acqua molto fredda aiutano a creare un rivestimento leggero e croccante.",
       "La glassa deve aderire alla superficie e non ammollare la frittura. Assaggia prima di aggiungere altro sale."
     ],
-    "createdAt": "2026-12-19T00:50:14Z"
+    "createdAt": "2026-12-19T00:50:14Z",
+    "categories": [
+      "Secondo",
+      "Antipasto",
+      "Snack"
+    ]
   },
   {
     "id": "crocchette-porri-patate",
@@ -2838,7 +3013,12 @@ window.RECIPE_SEED = [
       "Il panko dà una panatura più granulosa e croccante: controlla che non contenga ingredienti di origine animale."
     ],
     "createdAt": "2026-12-19T00:50:15Z",
-    "cookMax": 40
+    "cookMax": 40,
+    "categories": [
+      "Secondo",
+      "Antipasto",
+      "Snack"
+    ]
   },
   {
     "id": "cannelloni-zucca-ricotta",
@@ -2926,7 +3106,11 @@ window.RECIPE_SEED = [
       "Scegli cannelloni senza uova, ricotta e burro rigorosamente vegetali."
     ],
     "createdAt": "2026-12-19T00:50:16Z",
-    "cookMax": 50
+    "cookMax": 50,
+    "categories": [
+      "Primo",
+      "Piatto unico"
+    ]
   },
   {
     "id": "cestini-fillo-patate-dolci",
@@ -2996,7 +3180,11 @@ window.RECIPE_SEED = [
       "Controlla la composizione della pasta fillo e della feta vegetale; usa pistacchi non mescolati ad altra frutta a guscio se devi evitare ingredienti indesiderati.",
       "Per un impiattamento elegante, disponi tre cestini a persona con i colori del melograno e del pistacchio ben visibili."
     ],
-    "createdAt": "2026-12-19T01:06:22Z"
+    "createdAt": "2026-12-19T01:06:22Z",
+    "categories": [
+      "Antipasto",
+      "Snack"
+    ]
   },
   {
     "id": "paccheri-datterini-stracciatella",
@@ -3068,7 +3256,10 @@ window.RECIPE_SEED = [
       "Evita condimenti pronti a base di pesto; qui bastano basilico fresco e olive."
     ],
     "createdAt": "2026-12-19T01:06:23Z",
-    "cookMax": 30
+    "cookMax": 30,
+    "categories": [
+      "Primo"
+    ]
   },
   {
     "id": "riso-croccante-avocado-tofu",
@@ -3170,7 +3361,11 @@ window.RECIPE_SEED = [
       "Per un impiattamento ordinato, realizza tutti i rettangoli della stessa dimensione e usa una sac à poche per la crema."
     ],
     "createdAt": "2026-12-19T01:06:24Z",
-    "cookMax": 30
+    "cookMax": 30,
+    "categories": [
+      "Antipasto",
+      "Snack"
+    ]
   },
   {
     "id": "medaglioni-polenta-fonduta",
@@ -3248,7 +3443,11 @@ window.RECIPE_SEED = [
       "Per la versione senza glutine usa polenta, formaggio, panna e condimenti verificati in etichetta ed evita contaminazioni."
     ],
     "createdAt": "2026-12-19T01:06:25Z",
-    "cookMax": 50
+    "cookMax": 50,
+    "categories": [
+      "Antipasto",
+      "Secondo"
+    ]
   },
   {
     "id": "cordon-bleu-seitan",
@@ -3336,7 +3535,10 @@ window.RECIPE_SEED = [
       "Il seitan è a base di glutine; questa ricetta non è adatta al filtro senza glutine."
     ],
     "createdAt": "2026-12-19T01:06:26Z",
-    "cookMax": 15
+    "cookMax": 15,
+    "categories": [
+      "Secondo"
+    ]
   },
   {
     "id": "bombette-pizza-filanti",
@@ -3413,13 +3615,17 @@ window.RECIPE_SEED = [
       "Per un effetto scenografico cuoci le bombette in una corona e posiziona la salsa al centro solo dopo la cottura."
     ],
     "createdAt": "2026-12-19T01:06:27Z",
-    "cookMax": 22
+    "cookMax": 22,
+    "categories": [
+      "Antipasto",
+      "Snack"
+    ]
   },
   {
     "id": "mozzarella-vegana-bocconcini",
     "title": "Mozzarella vegana fatta in casa – bocconcini filanti",
     "description": "Bocconcini di anacardi e yogurt vegetale, cremosi, compatti a freddo e pensati per fondere in cottura. Ricetta di Sam Turnbull, adattata a circa sei bocconcini, da usare in caprese, pizza e ripieni.",
-    "category": "Altro",
+    "category": "Preparazione di base",
     "diet": "Vegana",
     "glutenFree": true,
     "difficulty": "Media",
@@ -3512,7 +3718,11 @@ window.RECIPE_SEED = [
     ],
     "createdAt": "2026-12-19T01:14:22Z",
     "servingLabel": "bocconcini",
-    "cookMax": 10
+    "cookMax": 10,
+    "categories": [
+      "Preparazione di base",
+      "Antipasto"
+    ]
   },
   {
     "id": "hummus-ceci-tahina",
@@ -3588,6 +3798,11 @@ window.RECIPE_SEED = [
       "L’acqua fredda aggiunta poco per volta e una frullatura prolungata danno una consistenza più soffice.",
       "Per il filtro senza glutine controlla ceci, tahina, cumino e qualsiasi prodotto trasformato; evita contaminazioni e accompagna con verdure o pane senza glutine."
     ],
-    "createdAt": "2026-12-19T01:14:23Z"
+    "createdAt": "2026-12-19T01:14:23Z",
+    "categories": [
+      "Antipasto",
+      "Snack",
+      "Preparazione di base"
+    ]
   }
 ];
