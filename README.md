@@ -43,3 +43,19 @@ Il campo opzionale booleano `glutenFree` identifica ricette senza glutine, indip
 - Menu e spesa vengono salvati in memoria locale e inclusi nei backup JSON. I vecchi backup rimangono importabili; le categorie legacy sono migrate senza sovrascrivere le scelte esplicite. I dati personali non sono sincronizzati automaticamente fra dispositivi.
 
 Test: `node tests/gluten-free.cjs`, `node tests/planner.cjs`; per lo smoke test Playwright, avviare un server statico sulla porta 8765 e usare `node tests/smoke.cjs`.
+
+## Versione 21 — sincronizzazione Supabase (predisposizione)
+
+La raccolta condivisa sincronizza modifiche/aggiunte/eliminazioni delle ricette, preferiti, menu e lista della spesa. Non sono sincronizzati i timer e le checklist della modalità cucina, che rimangono personali. Il catalogo iniziale continua ad essere distribuito da GitHub Pages; solo personalizzazioni e dati dell'utente risiedono sul database.
+
+L'applicazione è deliberatamente ad accesso diretto: nessun account o link privato. Chiunque raggiunga il sito e il suo endpoint può leggere e aggiornare questa raccolta. Non inserire dati riservati. Il client usa esclusivamente una chiave Supabase pubblicabile. Non inserire mai chiavi secret/service_role nel codice.
+
+### Attivazione (prima della pubblicazione)
+
+1. Nel progetto Supabase Club42-Quiz applicare `supabase/ricettario-shared.sql` dal SQL Editor o mediante una migrazione. Non eseguire su altri progetti. La migrazione crea esclusivamente oggetti con prefisso ricettario e assegna ad anon SELECT/UPDATE della sola riga del ricettario, senza modificare altre tabelle, ruoli o impostazioni globali.
+2. Verificare che anon possa leggere e aggiornare solo il payload della riga, che INSERT/DELETE non siano consentiti e che l'aggiornamento incrementi la revisione. Verificare i permessi e il Data API prima di pubblicare.
+3. Controllare che il file `sync-config.js` contenga l'URL del progetto approvato e la sola chiave publishable, quindi pubblicare la PWA.
+
+L'app controlla le modifiche ogni 10 secondi quando è attiva, e sincronizza anche al ritorno online. La prima connessione unisce i dati già presenti nel dispositivo senza sostituire automaticamente le personalizzazioni. Il merge a tre vie e la revisione incrementale (optimistic locking) evitano la perdita delle modifiche indipendenti. Se la stessa voce viene modificata in modo incompatibile da due dispositivi, l'app presenta le due opzioni e attende la scelta dell'utente. Il salvataggio locale e il backup funzionano anche senza connessione.
+
+Test di logica e simulazione a due client: `node tests/sync.cjs`. La migrazione e i test REST sul database reale devono essere verificati prima del deploy in produzione.

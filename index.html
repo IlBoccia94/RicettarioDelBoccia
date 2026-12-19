@@ -9,11 +9,14 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
-  <link rel="stylesheet" href="styles.css?v=20">
-  <script defer src="recipes.js?v=20"></script>
-  <script defer src="planner.js?v=20"></script>
-  <script defer src="app.js?v=20"></script>
-  <script defer src="workspace.js?v=20"></script>
+  <link rel="stylesheet" href="styles.css?v=21">
+  <script defer src="recipes.js?v=21"></script>
+  <script defer src="planner.js?v=21"></script>
+  <script defer src="app.js?v=21"></script>
+  <script defer src="workspace.js?v=21"></script>
+  <script defer src="sync-core.js?v=21"></script>
+  <script defer src="sync-config.js?v=21"></script>
+  <script defer src="sync.js?v=21"></script>
 </head>
 <body>
   <header class="topbar">
@@ -24,6 +27,7 @@
     </div>
   </header>
   <main id="main">
+    <div class="sync-strip"><span id="sync-status" class="sync-status" role="status"><span class="sync-dot"></span><span id="sync-message">Avvio sincronizzazione…</span></span><button class="text-button" type="button" id="sync-now">Sincronizza ora</button><button class="button subtle" type="button" id="sync-resolve" hidden>Risolvi conflitto</button></div>
     <section id="catalog">
       <div class="heading"><div><p class="eyebrow">LA TUA COLLEZIONE</p><h1>In cucina, <em>con Boccia.</em></h1><p class="intro">Le ricette da provare, da ricordare e da rifare.</p></div><div class="catalog-actions"><button class="button subtle" id="install" hidden>Installa app</button><button class="button subtle" id="refresh-app">↻ Aggiorna</button><button class="button subtle" id="export-data">Esporta</button><button class="button subtle" id="import-data">Importa</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div>
       <div class="filter-panel">
@@ -69,6 +73,7 @@
     </form>
   </dialog>
   <dialog id="menu-picker"><form id="menu-picker-form"><div class="dialog-head"><h2>Aggiungi al menu</h2><button class="icon-button" type="button" id="close-picker" aria-label="Chiudi">×</button></div><label>Menu<select id="picker-menu"></select></label><label>Oppure crea un nuovo menu<input id="picker-name" maxlength="100" placeholder="Es. Cena con Letizia"></label><div class="dialog-actions"><button class="button subtle" type="button" id="cancel-picker">Annulla</button><button class="button primary" type="submit">Aggiungi</button></div></form></dialog>
+  <dialog id="sync-conflict"><div class="dialog-head"><h2>Modifiche contemporanee</h2><button class="icon-button" id="sync-conflict-close" type="button" aria-label="Chiudi">×</button></div><p>Alcune voci sono state modificate sia qui sia su un altro dispositivo. Le modifiche indipendenti verranno comunque unite. Scegli quale versione conservare per le sole voci in conflitto.</p><div id="sync-conflict-list"></div><div class="dialog-actions"><button class="button subtle" id="sync-keep-remote" type="button">Usa versione condivisa</button><button class="button primary" id="sync-keep-local" type="button">Mantieni versione locale</button></div></dialog>
   <div id="timer-banner" hidden role="status"></div>
   <div id="toast" role="status" aria-live="polite"></div>
 </body>

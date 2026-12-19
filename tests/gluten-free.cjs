@@ -67,5 +67,5 @@ if(process.env.LEGACY_SEED){
 evaluate("state.overrides=[]");
 const rs=JSON.parse(evaluate('JSON.stringify(seed)'));
 for(const r of rs){assert(fs.existsSync(path.join(root,r.image))); assert(read('sw.js').includes(r.image));}
-const html=read('index.html'); assert(html.includes('id="edit-gluten-free"')); assert(html.includes('recipes.js?v=20')); assert(read('sw.js').includes("VERSION = '20'"));
+const html=read('index.html'); assert(html.includes('id="edit-gluten-free"')); assert(html.includes('recipes.js?v=21')); assert(read('sw.js').includes("VERSION = '21'"));
 console.log('PASS: schema, 47 ricette, 13 senza glutine, filtro e ricerca, categorie, compatibilità legacy, asset e cache.');

@@ -34,7 +34,7 @@ function migrateCatalogRecipes(list,migration){
     return {...r,category,categories:base?.category===category?[...tools.categories(base)]:[category]};
   });
 }
-const defaultState = () => ({catalogMigration:CATALOG_MIGRATION,overrides:[],removed:[],favorites:[],checks:{},shopping:tools.emptyShopping(),menus:[],timer:null});
+const defaultState = () => ({catalogMigration:CATALOG_MIGRATION,overrides:[],removed:[],favorites:[],checks:{},shopping:tools.emptyShopping(),menus:[],timer:null,syncBase:null});
 let state = defaultState(), persistent = true;
 function toast(message){$('toast').textContent=message; clearTimeout(toast.timer); toast.timer=setTimeout(()=>$('toast').textContent='',3500);}
 function isRecipe(r){
@@ -58,11 +58,11 @@ try{
   if(raw){
     const data=JSON.parse(raw);
     const overrides=Array.isArray(data.overrides)?data.overrides.filter(isRecipe):[];
-    state={...defaultState(),overrides:migrateCatalogRecipes(overrides,data.catalogMigration),removed:Array.isArray(data.removed)?data.removed.filter(x=>typeof x==='string'):[],favorites:Array.isArray(data.favorites)?data.favorites.filter(x=>typeof x==='string'):[],checks:data.checks&&typeof data.checks==='object'&&!Array.isArray(data.checks)?data.checks:{},shopping:tools.cleanShopping(data.shopping),menus:tools.cleanMenus(data.menus),timer:data.timer&&Number.isFinite(data.timer.deadline)&&typeof data.timer.label==='string'?data.timer:null};
+    state={...defaultState(),overrides:migrateCatalogRecipes(overrides,data.catalogMigration),removed:Array.isArray(data.removed)?data.removed.filter(x=>typeof x==='string'):[],favorites:Array.isArray(data.favorites)?data.favorites.filter(x=>typeof x==='string'):[],checks:data.checks&&typeof data.checks==='object'&&!Array.isArray(data.checks)?data.checks:{},shopping:tools.cleanShopping(data.shopping),menus:tools.cleanMenus(data.menus),timer:data.timer&&Number.isFinite(data.timer.deadline)&&typeof data.timer.label==='string'?data.timer:null,syncBase:data.syncBase&&typeof data.syncBase==='object'?data.syncBase:null};
     if(!Number.isInteger(data.catalogMigration)||data.catalogMigration<CATALOG_MIGRATION)localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
   }
 }catch{persistent=false}
-function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));persistent=true;return true;}catch{persistent=false;toast('Memoria locale non disponibile. Esporta le ricette per conservarle.');return false;}}
+function save(notifySync=true){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));persistent=true;if(notifySync)window.RecipeSync?.schedule();return true;}catch{persistent=false;toast('Memoria locale non disponibile. Esporta le ricette per conservarle.');if(notifySync)window.RecipeSync?.schedule();return false;}}
 function withDietMetadata(r,base){
   // Non attribuire automaticamente il senza glutine a ricette locali modificate.
   if(r.glutenFree!==undefined||!base?.glutenFree)return r;
