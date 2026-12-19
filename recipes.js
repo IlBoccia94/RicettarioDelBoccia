@@ -2927,5 +2927,492 @@ window.RECIPE_SEED = [
     ],
     "createdAt": "2026-12-19T00:50:16Z",
     "cookMax": 50
+  },
+  {
+    "id": "cestini-fillo-patate-dolci",
+    "title": "Cestini di pasta fillo con patate dolci, feta vegetale e melograno",
+    "description": "Scrigni croccanti di pasta fillo con crema vellutata di patate dolci, feta vegetale, melograno, pistacchi e timo. Sei piccoli antipasti colorati e scenografici.",
+    "category": "Antipasto",
+    "diet": "Vegana",
+    "glutenFree": false,
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 15,
+    "cook": 20,
+    "rest": 0,
+    "image": "assets/cestini-fillo-patate-dolci.webp",
+    "ingredients": [
+      {
+        "amount": 3,
+        "unit": "fogli",
+        "name": "pasta fillo vegana"
+      },
+      {
+        "amount": 250,
+        "unit": "g",
+        "name": "patate dolci già sbucciate"
+      },
+      {
+        "amount": 60,
+        "unit": "g",
+        "name": "feta vegetale"
+      },
+      {
+        "amount": 40,
+        "unit": "g",
+        "name": "chicchi di melograno"
+      },
+      {
+        "amount": 15,
+        "unit": "g",
+        "name": "pistacchi sgusciati"
+      },
+      {
+        "amount": 15,
+        "unit": "ml",
+        "name": "olio extravergine di oliva"
+      },
+      {
+        "amount": 5,
+        "unit": "ml",
+        "name": "succo di limone"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "timo, sale e pepe"
+      }
+    ],
+    "steps": [
+      "Preriscalda il forno ventilato a 180 °C. Sbuccia e taglia le patate dolci a cubetti piccoli. Cuocile al vapore o in poca acqua salata per circa 12–15 minuti, finché tenere; scolale e falle asciugare bene.",
+      "Mentre cuociono le patate, ritaglia dai fogli di fillo 18 quadrati di circa 10–12 cm (tre strati per cestino). Tieni coperti con un panno pulito appena umido i fogli che non stai lavorando: la fillo si secca rapidamente. Spennella i quadrati con poco olio e sovrapponine tre, ruotandoli leggermente per creare punte decorative.",
+      "Ungi leggermente sei cavità di uno stampo da muffin, poi adagia in ognuna i tre quadrati sovrapposti, premendo delicatamente sul fondo. Cuoci per 10–12 minuti, finché dorati e croccanti; lascia intiepidire prima di estrarli.",
+      "Schiaccia le patate dolci ancora tiepide, aggiungi il limone, un filo d’olio, timo, sale e pepe e lavora fino a ottenere una crema sostenuta e liscia, senza diluirla troppo. Lascia raffreddare leggermente.",
+      "Trita grossolanamente i pistacchi, sbriciola la feta vegetale e asciuga bene i chicchi di melograno. Poco prima di servire, distribuisci la crema nei cestini con un cucchiaino o una sac à poche, quindi completa con feta, melograno, pistacchi e qualche fogliolina di timo."
+    ],
+    "ahead": "Cuoci i cestini anche alcune ore prima e conservali asciutti a temperatura ambiente in un contenitore chiuso. Prepara la crema separatamente e tienila in frigorifero; farcisci e decora i cestini solo poco prima di servire.",
+    "tips": [
+      "La crema deve essere densa e i cestini vanno riempiti all’ultimo momento per non perdere croccantezza.",
+      "Controlla la composizione della pasta fillo e della feta vegetale; usa pistacchi non mescolati ad altra frutta a guscio se devi evitare ingredienti indesiderati.",
+      "Per un impiattamento elegante, disponi tre cestini a persona con i colori del melograno e del pistacchio ben visibili."
+    ],
+    "createdAt": "2026-12-19T01:06:22Z"
+  },
+  {
+    "id": "paccheri-datterini-stracciatella",
+    "title": "Paccheri con crema di datterini arrosto, stracciatella vegana e crumble di olive",
+    "description": "Paccheri avvolti da una crema vellutata di pomodorini arrostiti, con stracciatella vegetale fresca, basilico e briciole croccanti alle olive nere.",
+    "category": "Primo",
+    "diet": "Vegana",
+    "glutenFree": false,
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 10,
+    "cook": 25,
+    "rest": 0,
+    "image": "assets/paccheri-datterini-stracciatella.webp",
+    "ingredients": [
+      {
+        "amount": 180,
+        "unit": "g",
+        "name": "paccheri di semola senza uova"
+      },
+      {
+        "amount": 300,
+        "unit": "g",
+        "name": "pomodori datterini"
+      },
+      {
+        "amount": 80,
+        "unit": "g",
+        "name": "stracciatella vegetale"
+      },
+      {
+        "amount": 25,
+        "unit": "g",
+        "name": "olive nere denocciolate"
+      },
+      {
+        "amount": 20,
+        "unit": "g",
+        "name": "pangrattato"
+      },
+      {
+        "amount": 20,
+        "unit": "ml",
+        "name": "olio extravergine di oliva"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "basilico fresco, sale e pepe"
+      }
+    ],
+    "steps": [
+      "Accendi il forno ventilato a 210 °C. Lava i datterini, dividili a metà e sistemali su una teglia con lo spicchio d’aglio, circa metà dell’olio, sale e pepe. Arrostisci per 20–25 minuti, finché morbidi, succosi e leggermente bruniti ai bordi.",
+      "Mentre i pomodori cuociono, scola e trita finemente le olive. Scalda un cucchiaino d’olio in un padellino, aggiungi le olive e il pangrattato, tosta a fiamma media per 3–4 minuti mescolando fino a ottenere briciole dorate e asciutte. Tieni da parte.",
+      "Cuoci i paccheri in abbondante acqua salata seguendo i tempi della confezione, scolandoli al dente e conservando una tazza di acqua di cottura.",
+      "Frulla i datterini con il loro fondo di cottura, l’aglio arrostito (a piacere) e poco basilico. Aggiungi un cucchiaio d’acqua di cottura alla volta solo se necessario: devi ottenere una crema liscia che aderisca alla pasta.",
+      "Trasferisci la crema in una padella ampia, unisci i paccheri e manteca delicatamente per 1–2 minuti con poca acqua di cottura se serve. Regola di sale e pepe.",
+      "Impiatta in due piatti fondi, disponendo i paccheri in modo che siano ben visibili. Completa fuori dal fuoco con ciuffetti di stracciatella vegetale fredda, una spolverata di crumble di olive, basilico e un filo d’olio a crudo."
+    ],
+    "ahead": "Puoi arrostire i datterini e preparare il crumble nel pomeriggio. Conserva la crema in frigorifero e il crumble asciutto in un contenitore chiuso; scalda la crema, cuoci la pasta e aggiungi stracciatella e crumble al momento.",
+    "tips": [
+      "Se non trovi la stracciatella vegetale, lavora 60 g di formaggio spalmabile vegetale con 20 ml di panna vegetale da cucina finché morbida.",
+      "Non aggiungere il crumble durante la mantecatura: deve restare croccante.",
+      "Evita condimenti pronti a base di pesto; qui bastano basilico fresco e olive."
+    ],
+    "createdAt": "2026-12-19T01:06:23Z",
+    "cookMax": 30
+  },
+  {
+    "id": "riso-croccante-avocado-tofu",
+    "title": "Riso croccante con avocado e tofu glassato",
+    "description": "Rettangoli di riso dorati e croccanti, con crema di avocado, bocconcini di tofu alla soia e agave, sesamo e cipollotto. Un antipasto di ispirazione giapponese.",
+    "category": "Antipasto",
+    "diet": "Vegana",
+    "glutenFree": true,
+    "difficulty": "Media",
+    "servings": 2,
+    "prep": 20,
+    "cook": 25,
+    "rest": 60,
+    "image": "assets/riso-croccante-avocado-tofu.webp",
+    "ingredients": [
+      {
+        "amount": 160,
+        "unit": "g",
+        "name": "riso per sushi senza glutine"
+      },
+      {
+        "amount": 150,
+        "unit": "g",
+        "name": "tofu al naturale senza glutine"
+      },
+      {
+        "amount": 1,
+        "unit": "medio",
+        "name": "avocado maturo"
+      },
+      {
+        "amount": 25,
+        "unit": "ml",
+        "name": "tamari senza glutine"
+      },
+      {
+        "amount": 10,
+        "unit": "g",
+        "name": "sciroppo d’agave"
+      },
+      {
+        "amount": 15,
+        "unit": "ml",
+        "name": "aceto di riso senza glutine"
+      },
+      {
+        "amount": 5,
+        "unit": "g",
+        "name": "zucchero"
+      },
+      {
+        "amount": 10,
+        "unit": "ml",
+        "name": "succo di limone"
+      },
+      {
+        "amount": 20,
+        "unit": "ml",
+        "name": "olio di semi"
+      },
+      {
+        "amount": 5,
+        "unit": "g",
+        "name": "semi di sesamo senza glutine"
+      },
+      {
+        "amount": 1,
+        "unit": "gambo",
+        "name": "cipollotto"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": 20,
+        "unit": "ml",
+        "name": "acqua per la glassa"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "sale e pepe"
+      }
+    ],
+    "steps": [
+      "Sciacqua il riso sotto acqua fredda finché l’acqua è quasi limpida, poi cuocilo secondo le istruzioni della confezione, usando la giusta quantità d’acqua e mantenendolo coperto. Quando è pronto, condiscilo con aceto di riso, zucchero e un pizzico di sale.",
+      "Stendi subito il riso ancora caldo in un contenitore basso rivestito di carta forno, formando uno strato spesso circa 1,5–2 cm. Pressalo uniformemente con il dorso di un cucchiaio leggermente umido, coprilo e trasferiscilo prontamente in frigorifero, senza lasciarlo per lungo tempo a temperatura ambiente. Fallo rassodare per almeno un’ora.",
+      "Mentre il riso rassoda, tampona bene il tofu e taglialo in cubetti piccoli. Mescola tamari senza glutine, agave, aglio tritato e 20 ml d’acqua. Rosola il tofu con poco olio in una padella per 5–7 minuti, finché dorato, poi versa la glassa e fai restringere per 2–3 minuti, girando i cubetti. La salsa deve aderire senza lasciare troppo liquido.",
+      "Poco prima di impiattare, schiaccia la polpa dell’avocado con il limone, sale e pepe fino a ottenere una crema morbida ma abbastanza sostenuta. Tienila coperta fino all’uso.",
+      "Sforma il riso ben freddo e taglialo con un coltello affilato in 6–8 rettangoli. Scalda l’olio rimasto in una padella antiaderente a fiamma medio-alta e rosola i rettangoli per 3–4 minuti per lato, finché sviluppano una crosta dorata e croccante. Girali delicatamente solo dopo che la crosta si è formata.",
+      "Disponi i rettangoli su un piatto da portata. Metti su ciascuno un cucchiaio di crema di avocado, uno o due cubetti di tofu glassato e una spolverata di sesamo e cipollotto finemente affettato. Servi subito, prima che la crema inumidisca il riso."
+    ],
+    "ahead": "Puoi preparare il blocco di riso e la glassa in anticipo e conservarli separatamente in frigorifero. Fai dorare i rettangoli appena prima di servirli e prepara l’avocado all’ultimo momento.",
+    "tips": [
+      "Il riso deve essere ben pressato e freddo prima di friggerlo in padella, altrimenti si sfalda.",
+      "Usa una salsa tamari espressamente senza glutine e verifica le diciture degli altri ingredienti trasformati, inclusi tofu e aceto di riso. Evita contaminazioni con utensili e padelle.",
+      "Per un impiattamento ordinato, realizza tutti i rettangoli della stessa dimensione e usa una sac à poche per la crema."
+    ],
+    "createdAt": "2026-12-19T01:06:24Z",
+    "cookMax": 30
+  },
+  {
+    "id": "medaglioni-polenta-fonduta",
+    "title": "Medaglioni di polenta croccante con fonduta vegetale e cipolle caramellate",
+    "description": "Dischi dorati di polenta croccante con fonduta vegetale vellutata e cipolle rosse caramellate lentamente al balsamico.",
+    "category": "Antipasto",
+    "diet": "Vegana",
+    "glutenFree": true,
+    "difficulty": "Media",
+    "servings": 2,
+    "prep": 15,
+    "cook": 45,
+    "rest": 60,
+    "image": "assets/medaglioni-polenta-fonduta.webp",
+    "ingredients": [
+      {
+        "amount": 125,
+        "unit": "g",
+        "name": "polenta istantanea senza glutine"
+      },
+      {
+        "amount": 500,
+        "unit": "ml",
+        "name": "acqua per la polenta (regola in base alla confezione)"
+      },
+      {
+        "amount": 200,
+        "unit": "g",
+        "name": "cipolle rosse"
+      },
+      {
+        "amount": 120,
+        "unit": "g",
+        "name": "formaggio vegetale fondente senza glutine"
+      },
+      {
+        "amount": 100,
+        "unit": "ml",
+        "name": "panna vegetale da cucina senza glutine"
+      },
+      {
+        "amount": 20,
+        "unit": "ml",
+        "name": "olio extravergine di oliva"
+      },
+      {
+        "amount": 10,
+        "unit": "ml",
+        "name": "aceto balsamico senza glutine"
+      },
+      {
+        "amount": 5,
+        "unit": "g",
+        "name": "zucchero (facoltativo)"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "timo, sale e pepe"
+      }
+    ],
+    "steps": [
+      "Prepara la polenta seguendo il rapporto acqua/farina e i tempi indicati sulla confezione. Mescola energicamente con una frusta per evitare grumi e sala leggermente. Quando è densa, versala in una pirofila leggermente unta o rivestita con carta forno, formando uno strato uniforme di circa 1,5–2 cm. Lasciala intiepidire brevemente e riponila in frigorifero per almeno un’ora, finché sarà compatta.",
+      "Affetta le cipolle rosse a mezze lune di circa 2–3 mm. Scalda metà dell’olio in una padella ampia, aggiungi le cipolle e un pizzico di sale. Falle appassire a fuoco medio per 5–7 minuti, mescolando spesso.",
+      "Abbassa la fiamma a medio-bassa e cuocile senza coperchio per altri 25–35 minuti, mescolando ogni 3–4 minuti e più spesso verso fine cottura. Se il fondo si asciuga o si colora troppo, versa un cucchiaio d’acqua, raschia delicatamente e lascia evaporare prima di aggiungerne altra. Le cipolle devono ridursi molto e diventare dolci, morbide e quasi confettate, non annerirsi.",
+      "Assaggia le cipolle; aggiungi lo zucchero solo se necessario, sfuma con il balsamico e lascia restringere per 2–3 minuti. Il fondo deve risultare lucido e senza liquido libero.",
+      "Con un coppapasta ricava 6 medaglioni dalla polenta fredda, oppure tagliala a quadrati. Scalda l’olio rimasto in una padella antiaderente e dorali per circa 3–4 minuti per lato, finché croccanti; girali con una spatola quando si staccano facilmente.",
+      "Prepara la fonduta poco prima di servire: scalda la panna a fuoco dolce senza farla bollire, incorpora il formaggio vegetale grattugiato o tagliato a pezzetti e mescola finché fuso e cremoso. Se necessario aggiungi un cucchiaio di panna o acqua calda. Regola di pepe e sale solo dopo aver assaggiato.",
+      "Disponi i medaglioni caldi sui piatti, versando su ciascuno un cucchiaio di fonduta e un ciuffo di cipolle caramellate. Completa con timo e servi immediatamente."
+    ],
+    "ahead": "Prepara la polenta e le cipolle anche il giorno prima, conservale separatamente in frigorifero e scalda le cipolle in padella prima di servire. Dora i medaglioni e prepara la fonduta all’ultimo momento.",
+    "tips": [
+      "Non usare un formaggio vegetale che tende a restare duro quando scaldato: scegli un’alternativa specifica per fondere.",
+      "La polenta deve essere fredda e soda prima di ritagliarla. Puoi usare gli avanzi per altri quadratini croccanti.",
+      "Per la versione senza glutine usa polenta, formaggio, panna e condimenti verificati in etichetta ed evita contaminazioni."
+    ],
+    "createdAt": "2026-12-19T01:06:25Z",
+    "cookMax": 50
+  },
+  {
+    "id": "cordon-bleu-seitan",
+    "title": "Cordon bleu di seitan con cuore filante e affettato vegetale affumicato",
+    "description": "Cotolette di seitan dalla panatura dorata, farcite con mozzarella vegetale filante e un sottile strato di affettato vegetale affumicato.",
+    "category": "Secondo",
+    "diet": "Vegana",
+    "glutenFree": false,
+    "difficulty": "Media",
+    "servings": 2,
+    "prep": 15,
+    "cook": 12,
+    "rest": 10,
+    "image": "assets/cordon-bleu-seitan.webp",
+    "ingredients": [
+      {
+        "amount": 250,
+        "unit": "g",
+        "name": "seitan precotto in due fette spesse"
+      },
+      {
+        "amount": 60,
+        "unit": "g",
+        "name": "mozzarella vegetale adatta a fondere"
+      },
+      {
+        "amount": 40,
+        "unit": "g",
+        "name": "affettato vegetale affumicato"
+      },
+      {
+        "amount": 20,
+        "unit": "g",
+        "name": "farina 00, per infarinare"
+      },
+      {
+        "amount": 30,
+        "unit": "g",
+        "name": "farina di ceci, per la pastella"
+      },
+      {
+        "amount": 45,
+        "unit": "ml",
+        "name": "acqua fredda",
+        "amountMax": 55
+      },
+      {
+        "amount": 70,
+        "unit": "g",
+        "name": "pangrattato o panko vegano"
+      },
+      {
+        "amount": 150,
+        "unit": "g",
+        "name": "passata di pomodoro per servire (facoltativa)"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "olio extravergine di oliva per la salsa"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "basilico, sale e pepe"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "olio di semi per friggere"
+      }
+    ],
+    "steps": [
+      "Tampona il seitan con carta da cucina. Se hai due fette spesse circa 2–2,5 cm, incidi ciascuna sul lato lungo per ricavare una tasca, senza tagliare fino ai bordi. Se invece hai quattro fette sottili, usane due per ogni cordon bleu e sovrapponile.",
+      "Taglia la mozzarella vegetale in fettine sottili, inseriscila nella tasca insieme a una fetta di affettato vegetale affumicato e lascia libero circa mezzo centimetro lungo il bordo. Richiudi e premi delicatamente; se necessario fissa le estremità con stuzzicadenti di legno, da rimuovere prima di servire. Non esagerare con il ripieno.",
+      "Metti la farina 00 in un piatto. In una ciotola mescola farina di ceci e acqua, aggiungendo qualche millilitro alla volta fino a ottenere una pastella fluida ma aderente. Disponi il pangrattato o il panko in un terzo piatto e insaporisci con pepe e poco sale, se il seitan è già salato.",
+      "Infarina leggermente i cordon bleu, poi passali nella pastella e infine nel pangrattato. Premi delicatamente soprattutto sui bordi; se serve, ripeti il passaggio in pastella e pangrattato solo lungo la chiusura. Lascia rassodare in frigorifero per 10 minuti.",
+      "Scalda in una padella un fondo di olio di semi a circa 170 °C e cuoci i cordon bleu per 4–5 minuti per lato, girandoli una sola volta con delicatezza, finché la crosta è dorata e il cuore è ben caldo e filante. Se la superficie scurisce troppo in fretta, abbassa la fiamma. In alternativa disponili su carta forno, spennellali con olio e cuocili in forno ventilato a 200 °C per 18–22 minuti, girandoli a metà.",
+      "Se vuoi servirli con una salsa, scalda la passata in un pentolino con un cucchiaino d’olio, sale e basilico per 8–10 minuti, mentre cuociono i cordon bleu. Scola le cotolette, togli tutti gli stuzzicadenti eventualmente usati, tagliale a metà e servile sulla salsa di pomodoro o con un contorno fresco."
+    ],
+    "ahead": "Farcisci e impana i cordon bleu qualche ora prima, conservali coperti in frigorifero e cuocili poco prima della cena. Il cuore resta più filante e la panatura più croccante se serviti appena pronti.",
+    "tips": [
+      "Usa seitan precotto abbastanza spesso e compatto: la tasca protegge meglio il formaggio durante la cottura.",
+      "Puoi sostituire l’affettato vegetale con pomodori secchi sgocciolati e basilico per una variante mediterranea.",
+      "Il seitan è a base di glutine; questa ricetta non è adatta al filtro senza glutine."
+    ],
+    "createdAt": "2026-12-19T01:06:26Z",
+    "cookMax": 15
+  },
+  {
+    "id": "bombette-pizza-filanti",
+    "title": "Bombette di pizza ripiene con burro vegetale all’aglio",
+    "description": "Piccole palline di impasto per pizza cotte al forno, ripiene di mozzarella vegetale e pomodori secchi, spennellate con burro vegetale, aglio e prezzemolo. Da intingere nella salsa di pomodoro.",
+    "category": "Antipasto",
+    "diet": "Vegana",
+    "glutenFree": false,
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 15,
+    "cook": 20,
+    "rest": 0,
+    "image": "assets/bombette-pizza-filanti.webp",
+    "ingredients": [
+      {
+        "amount": 300,
+        "unit": "g",
+        "name": "impasto per pizza già pronto vegano"
+      },
+      {
+        "amount": 90,
+        "unit": "g",
+        "name": "mozzarella vegetale adatta a fondere"
+      },
+      {
+        "amount": 30,
+        "unit": "g",
+        "name": "pomodori secchi sott’olio ben sgocciolati"
+      },
+      {
+        "amount": 20,
+        "unit": "g",
+        "name": "burro vegetale"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "prezzemolo fresco tritato"
+      },
+      {
+        "amount": 150,
+        "unit": "g",
+        "name": "passata di pomodoro"
+      },
+      {
+        "amount": 5,
+        "unit": "ml",
+        "name": "olio extravergine di oliva"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "origano, sale e basilico"
+      }
+    ],
+    "steps": [
+      "Preriscalda il forno statico a 200 °C. Se l’impasto per pizza è molto freddo, lascialo a temperatura ambiente il tempo necessario a renderlo più facile da lavorare. Taglia la mozzarella vegetale in 8–10 cubetti e trita i pomodori secchi dopo averli ben sgocciolati.",
+      "Dividi l’impasto in 8–10 porzioni uguali. Appiattisci ogni porzione formando un disco, inserisci al centro un cubetto di mozzarella e pochi pezzetti di pomodoro secco. Ripiega tutti i lembi verso il centro, pizzicali bene per sigillare il ripieno e arrotonda la pallina sul piano.",
+      "Disponi le bombette con la chiusura verso il basso su una teglia rivestita di carta forno, formando una corona con poco spazio tra una e l’altra, così cresceranno e si toccheranno leggermente. Lascia vuoto il centro per una ciotolina da servizio.",
+      "Sciogli dolcemente il burro vegetale, spegni il fuoco, unisci l’aglio grattugiato e il prezzemolo tritato. Spennella le bombette con circa metà del composto e inforna per 18–22 minuti, finché ben dorate. Se necessario abbassa la temperatura nell’ultima parte della cottura per evitare che aglio e prezzemolo brucino.",
+      "Nel frattempo scalda la passata con l’olio EVO, origano, sale e basilico in un pentolino, facendola restringere per 8–10 minuti fino a ottenere una salsa morbida da intingere.",
+      "Sforna le bombette, spennellale ancora calde con il burro aromatico rimasto e trasferiscile su un piatto. Sistema al centro la ciotolina di salsa di pomodoro calda e servile subito, staccandole una alla volta per mostrare il cuore filante."
+    ],
+    "ahead": "Puoi preparare il ripieno e la salsa nel pomeriggio; forma le bombette in anticipo e tienile coperte in frigorifero per qualche ora, poi lasciale perdere il freddo mentre il forno si scalda. Cuocile e spennellale poco prima di servire.",
+    "tips": [
+      "Chiudi con cura ogni pallina e non sovraccaricarla, per evitare fuoriuscite di formaggio.",
+      "La mozzarella vegetale deve essere specifica per fondere; i pomodori secchi vanno asciugati bene.",
+      "Per un effetto scenografico cuoci le bombette in una corona e posiziona la salsa al centro solo dopo la cottura."
+    ],
+    "createdAt": "2026-12-19T01:06:27Z",
+    "cookMax": 22
   }
 ];
