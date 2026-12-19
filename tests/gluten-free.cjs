@@ -5,9 +5,9 @@ vm.runInContext(read('recipes.js'),ctx);
 vm.runInContext(read('app.js').split("fillSelect('category'")[0],ctx);
 const evaluate=source=>vm.runInContext(source,ctx);
 assert(evaluate('seed.every(isRecipe)'));
-assert.equal(evaluate('seed.length'),35);
+assert.equal(evaluate('seed.length'),39);
 assert.equal(evaluate("recipes().filter(r=>matchesDiet(r,'Senza glutine')).length"),9);
-assert.equal(evaluate("recipes().filter(r=>matchesDiet(r,'Vegana')).length"),35);
+assert.equal(evaluate("recipes().filter(r=>matchesDiet(r,'Vegana')).length"),39);
 assert.equal(evaluate("recipes().filter(r=>matchesDiet(r,'Senza glutine')&&r.category==='Primo').length"),2);
 assert.equal(evaluate("recipes().filter(r=>matchesSearch(r,'senza glutine')).length"),9);
 assert(evaluate("DIET_FILTERS.includes('Senza glutine')&&!DIETS.includes('Senza glutine')"));
@@ -17,6 +17,10 @@ assert(evaluate("isRecipe({...seed[0],glutenFree:false})"));
 assert.equal(evaluate("recipes().filter(r=>r.category==='Colazione').length"),1);
 assert(evaluate("recipes().some(r=>r.id==='porridge-letizia-nocciolata'&&r.category==='Colazione'&&r.diet==='Vegana'&&matchesSearch(r,'porridge letizia')&&!matchesDiet(r,'Senza glutine'))"));
 assert(evaluate("recipes().some(r=>r.id==='olive-croccanti-panatura-vegana'&&r.category==='Snack')"));
+assert(evaluate("recipes().some(r=>r.id==='gnocchi-ripieni-funghi'&&r.category==='Primo'&&r.difficulty==='Media'&&r.diet==='Vegana')"));
+assert(evaluate("recipes().some(r=>r.id==='funghi-ostrica-coreana'&&r.category==='Secondo'&&r.difficulty==='Media'&&r.diet==='Vegana')"));
+assert(evaluate("recipes().some(r=>r.id==='crocchette-porri-patate'&&r.category==='Secondo'&&r.difficulty==='Media'&&r.diet==='Vegana')"));
+assert(evaluate("recipes().some(r=>r.id==='cannelloni-zucca-ricotta'&&r.category==='Primo'&&r.difficulty==='Media'&&r.diet==='Vegana')"));
 // Simula un dispositivo con il backup importato prima del cambio di categoria.
 const olive=JSON.parse(evaluate("JSON.stringify(seed.find(r=>r.id==='olive-croccanti-panatura-vegana'))"));
 const oldOlive={...olive,category:'Antipasto',description:'Nota personalizzata'};
@@ -53,5 +57,5 @@ if(process.env.LEGACY_SEED){
 evaluate("state.overrides=[]");
 const rs=JSON.parse(evaluate('JSON.stringify(seed)'));
 for(const r of rs){assert(fs.existsSync(path.join(root,r.image))); assert(read('sw.js').includes(r.image));}
-const html=read('index.html'); assert(html.includes('id="edit-gluten-free"')); assert(html.includes('recipes.js?v=16')); assert(read('sw.js').includes("VERSION = '16'"));
-console.log('PASS: schema, 35 ricette, 9 senza glutine, filtro e ricerca, categorie, compatibilità legacy, asset e cache.');
+const html=read('index.html'); assert(html.includes('id="edit-gluten-free"')); assert(html.includes('recipes.js?v=17')); assert(read('sw.js').includes("VERSION = '17'"));
+console.log('PASS: schema, 39 ricette, 9 senza glutine, filtro e ricerca, categorie, compatibilità legacy, asset e cache.');

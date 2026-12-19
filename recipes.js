@@ -2576,5 +2576,356 @@ window.RECIPE_SEED = [
       "Il riposo indicato è orientativo: corrisponde a una notte in frigorifero; considera anche il tempo necessario al raffreddamento prima della Nocciolata."
     ],
     "createdAt": "2026-12-19T00:34:23Z"
+  },
+  {
+    "id": "gnocchi-ripieni-funghi",
+    "title": "Gnocchi fatti in casa ripieni di funghi",
+    "description": "Gnocchi di patate senza uova, con un cuore cremoso di funghi rosolati e Philadelphia vegetale, conditi con burro vegetale e salvia.",
+    "category": "Primo",
+    "diet": "Vegana",
+    "glutenFree": false,
+    "difficulty": "Media",
+    "servings": 2,
+    "prep": 30,
+    "cook": 35,
+    "rest": 10,
+    "image": "assets/gnocchi-ripieni-funghi.webp",
+    "ingredients": [
+      {
+        "amount": 400,
+        "unit": "g",
+        "name": "patate farinose"
+      },
+      {
+        "amount": 90,
+        "unit": "g",
+        "name": "farina 00, più poca per il piano",
+        "amountMax": 130
+      },
+      {
+        "amount": 180,
+        "unit": "g",
+        "name": "funghi champignon o misti"
+      },
+      {
+        "amount": 40,
+        "unit": "g",
+        "name": "Philadelphia vegetale"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": 10,
+        "unit": "ml",
+        "name": "olio extravergine di oliva"
+      },
+      {
+        "amount": 25,
+        "unit": "g",
+        "name": "burro vegetale"
+      },
+      {
+        "amount": 6,
+        "unit": "foglie",
+        "name": "salvia fresca"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "sale, pepe nero e noce moscata"
+      }
+    ],
+    "steps": [
+      "Cuoci le patate intere con la buccia in acqua leggermente salata per circa 25–35 minuti, a seconda della dimensione: una forchetta deve entrare senza resistenza. Scolale, sbucciale ancora calde, passale allo schiacciapatate e allargale sul piano per far uscire il vapore.",
+      "Mentre cuociono le patate prepara il ripieno. Pulisci i funghi, tritali finemente e rosolali con l’olio e l’aglio a fiamma medio-alta per 8–12 minuti. Fai evaporare bene tutta l’acqua: il trito deve risultare asciutto e saporito. Elimina l’aglio se intero, aggiusta di sale e pepe, lascia raffreddare, quindi incorpora il Philadelphia vegetale e un pizzico di noce moscata. Riponi al fresco mentre prepari l’impasto.",
+      "Quando le patate sono tiepide, aggiungi un pizzico di sale e 90 g di farina. Impasta brevemente, incorporando gradualmente solo la farina necessaria per ottenere un panetto morbido ma modellabile; non lavorarlo a lungo, altrimenti diventerà colloso e gli gnocchi risulteranno duri.",
+      "Dividi il panetto in circa 14–16 pezzi. Su un piano leggermente infarinato, appiattisci ogni pezzo in un disco spesso circa mezzo centimetro; metti al centro un cucchiaino scarso di ripieno. Richiudi i bordi senza lasciare aria o fessure, sigilla con le dita e arrotonda delicatamente formando uno gnocco paffuto. Il ripieno non deve sporcare i bordi. Se avanza ripieno, usalo nel condimento.",
+      "Porta a leggero bollore abbondante acqua salata. Cuoci prima uno gnocco di prova: deve restare integro quando sale a galla; lascialo in acqua ancora circa 30–60 secondi e assaggialo. Se il panetto si sfalda, incorpora poca farina nell’impasto non ancora formato; se si apre, sigilla meglio i successivi. Cuoci gli altri in piccole quantità, senza mescolare energicamente, e prelevali con una schiumarola.",
+      "Scalda il burro vegetale in una padella ampia con la salvia, senza bruciarla. Trasferisci gli gnocchi delicatamente, aggiungi un cucchiaio d’acqua di cottura se serve e falli insaporire per circa un minuto muovendo la padella. Completa con pepe macinato e servi subito."
+    ],
+    "ahead": "Puoi preparare il ripieno anche il giorno prima e conservarlo coperto in frigorifero. Forma gli gnocchi poco prima della cottura; per anticiparli di più, congelali ben distanziati su un vassoio e trasferiscili poi in un sacchetto. Cuocili da congelati in piccole quantità, controllando la cottura.",
+    "tips": [
+      "Patate farinose, ripieno asciutto e poca farina sono il segreto per gnocchi morbidi che non si aprono.",
+      "Il peso della farina è indicativo: dipende dall’umidità delle patate. Non aggiungerla tutta subito.",
+      "Il tempo di cottura delle patate varia; prepara il ripieno in parallelo per risparmiare tempo."
+    ],
+    "createdAt": "2026-12-19T00:50:13Z",
+    "cookMax": 45
+  },
+  {
+    "id": "funghi-ostrica-coreana",
+    "title": "Funghi ostrica fritti alla coreana",
+    "description": "Pleurotus croccanti in pastella leggera, avvolti all’ultimo momento da una glassa agrodolce di soia, agave, zenzero e aglio. Piccante facoltativo, senza peperoni.",
+    "category": "Secondo",
+    "diet": "Vegana",
+    "glutenFree": false,
+    "difficulty": "Media",
+    "servings": 2,
+    "prep": 15,
+    "cook": 20,
+    "rest": 0,
+    "image": "assets/funghi-ostrica-coreana.webp",
+    "ingredients": [
+      {
+        "amount": 250,
+        "unit": "g",
+        "name": "funghi ostrica (Pleurotus)"
+      },
+      {
+        "amount": 60,
+        "unit": "g",
+        "name": "farina 00 (10 g per infarinare)"
+      },
+      {
+        "amount": 40,
+        "unit": "g",
+        "name": "amido di mais"
+      },
+      {
+        "amount": 110,
+        "unit": "ml",
+        "name": "acqua fredda, per la pastella",
+        "amountMax": 130
+      },
+      {
+        "amount": 25,
+        "unit": "ml",
+        "name": "salsa di soia"
+      },
+      {
+        "amount": 10,
+        "unit": "g",
+        "name": "sciroppo d’agave"
+      },
+      {
+        "amount": 10,
+        "unit": "ml",
+        "name": "aceto di riso"
+      },
+      {
+        "amount": 20,
+        "unit": "ml",
+        "name": "acqua, per la glassa"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": 5,
+        "unit": "g",
+        "name": "zenzero fresco grattugiato"
+      },
+      {
+        "amount": 10,
+        "unit": "g",
+        "name": "gochujang vegano (facoltativo, contiene peperoncino)"
+      },
+      {
+        "amount": 5,
+        "unit": "g",
+        "name": "semi di sesamo tostati"
+      },
+      {
+        "amount": 1,
+        "unit": "gambo",
+        "name": "cipollotto"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "olio di semi per friggere"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "sale e pepe"
+      }
+    ],
+    "steps": [
+      "Stacca i funghi in pezzi di dimensioni simili, mantenendo alcune piccole infiorescenze intere. Elimina la base fibrosa, puliscili con un panno umido e asciugali accuratamente. Evita di lasciarli a bagno: l’umidità ostacola la croccantezza.",
+      "Prepara la glassa mescolando salsa di soia, agave, aceto di riso, 20 ml d’acqua, aglio finemente tritato e zenzero. Se ti piace il piccante aggiungi il gochujang (controlla che sia vegano); se non lo usi, la versione sarà più delicata. Fai sobbollire in una piccola padella per 2–4 minuti, mescolando, finché la salsa vela il cucchiaio senza diventare troppo densa. Spegni e tienila da parte.",
+      "Tieni da parte circa 10 g di farina per infarinare i funghi. Mescola la farina rimasta con l’amido di mais e un pizzico di sale; incorpora 110 ml di acqua molto fredda e aggiungine ancora poca alla volta se necessario. La pastella deve essere fluida ma aderire ai funghi, non troppo liquida.",
+      "Scalda l’olio in una pentola profonda a circa 170–175 °C. Infarina leggermente i funghi, scuoti l’eccesso e immergili nella pastella. Fai colare quella in eccesso e friggi pochi pezzi per volta per 3–4 minuti, girandoli, finché dorati e croccanti. Scolali su una griglia o carta assorbente; attendi che l’olio torni in temperatura tra una mandata e l’altra.",
+      "Poco prima di servire, scalda brevemente la glassa, aggiungi i funghi fritti e mescola velocemente per rivestirli con uno strato sottile e lucido. Non lasciarli nella salsa a lungo, altrimenti perderanno croccantezza.",
+      "Completa con sesamo tostato e cipollotto affettato finemente. Servi subito; puoi anche portare la glassa a parte se preferisci conservare tutta la croccantezza."
+    ],
+    "ahead": "Prepara la glassa con anticipo e conservala coperta in frigorifero. Friggi i funghi poco prima di mangiare; se devi anticipare la frittura, riscaldali in forno ventilato a 190 °C per 5–8 minuti e aggiungi la glassa solo alla fine.",
+    "tips": [
+      "La pasta di peperoncino gochujang è facoltativa: la versione senza resta agrodolce e non piccante.",
+      "Amido e acqua molto fredda aiutano a creare un rivestimento leggero e croccante.",
+      "La glassa deve aderire alla superficie e non ammollare la frittura. Assaggia prima di aggiungere altro sale."
+    ],
+    "createdAt": "2026-12-19T00:50:14Z"
+  },
+  {
+    "id": "crocchette-porri-patate",
+    "title": "Crocchette di porri e patate con cuore filante",
+    "description": "Crocchette dorate dal ripieno morbido di patate e porri, con un cuore di formaggio vegetale filante e panatura croccante.",
+    "category": "Secondo",
+    "diet": "Vegana",
+    "glutenFree": false,
+    "difficulty": "Media",
+    "servings": 2,
+    "prep": 20,
+    "cook": 35,
+    "rest": 15,
+    "image": "assets/crocchette-porri-patate.webp",
+    "ingredients": [
+      {
+        "amount": 400,
+        "unit": "g",
+        "name": "patate farinose"
+      },
+      {
+        "amount": 150,
+        "unit": "g",
+        "name": "porro pulito (parte bianca e verde chiaro)"
+      },
+      {
+        "amount": 60,
+        "unit": "g",
+        "name": "mozzarella vegetale adatta a fondere"
+      },
+      {
+        "amount": 15,
+        "unit": "ml",
+        "name": "olio extravergine di oliva"
+      },
+      {
+        "amount": 25,
+        "unit": "g",
+        "name": "farina di ceci, per l’impasto"
+      },
+      {
+        "amount": 15,
+        "unit": "g",
+        "name": "farina di ceci, per la panatura"
+      },
+      {
+        "amount": 35,
+        "unit": "ml",
+        "name": "acqua, per la panatura",
+        "amountMax": 45
+      },
+      {
+        "amount": 60,
+        "unit": "g",
+        "name": "pangrattato o panko vegano"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "sale, pepe e noce moscata"
+      }
+    ],
+    "steps": [
+      "Pela le patate, tagliale a pezzi uniformi e lessale in acqua salata per 12–15 minuti, finché morbide. Scolale molto bene, lasciale asciugare un paio di minuti nella pentola calda a fuoco spento e schiacciale finemente.",
+      "Mentre cuociono le patate, taglia il porro per il lungo e lavalo con cura per eliminare eventuale terra fra gli strati. Affettalo sottile e fallo appassire con circa metà dell’olio a fuoco medio-basso per 8–10 minuti, mescolando; se serve aggiungi un cucchiaio d’acqua e fallo evaporare. Deve essere morbido e asciutto, non bruciato.",
+      "Unisci il porro alle patate tiepide con i 25 g di farina di ceci, sale, pepe e noce moscata. Lavora con una forchetta fino a ottenere un composto compatto; lascia che perda il calore residuo. Se è ancora troppo umido, aggiungi poca farina di ceci alla volta.",
+      "Taglia la mozzarella vegetale in 6–8 cubetti. Dividi l’impasto nello stesso numero di porzioni, appiattiscile nel palmo, metti un cubetto al centro e richiudi con cura formando crocchette ovali. Assicurati che il formaggio sia completamente coperto.",
+      "Mescola i 15 g di farina di ceci rimasti con 35–45 ml d’acqua, fino a ottenere una crema fluida e aderente. Passa le crocchette prima nella crema, poi nel pangrattato o panko premendo delicatamente. Disponile su carta forno e lascia rassodare in frigorifero per 15 minuti.",
+      "Spennella o spruzza con l’olio rimasto. Cuoci in forno ventilato preriscaldato a 200 °C per 20–25 minuti, girandole delicatamente a metà cottura, finché ben dorate. Se preferisci friggerle, usa olio di semi a 170–175 °C e cuoci poche crocchette per volta per circa 3–4 minuti, finché ben calde e croccanti. Servile subito per mantenere il cuore filante."
+    ],
+    "ahead": "Puoi formare e impanare le crocchette qualche ora prima e conservarle coperte in frigorifero fino alla cottura. Se sono già cotte, riscaldale in forno ventilato a 190 °C per circa 5–8 minuti.",
+    "tips": [
+      "Usa un formaggio vegetale specificamente adatto a fondere: non tutte le alternative alla mozzarella diventano filanti.",
+      "Patate e porri devono essere ben asciutti e la crocchetta va sigillata bene intorno al cuore.",
+      "Il panko dà una panatura più granulosa e croccante: controlla che non contenga ingredienti di origine animale."
+    ],
+    "createdAt": "2026-12-19T00:50:15Z",
+    "cookMax": 40
+  },
+  {
+    "id": "cannelloni-zucca-ricotta",
+    "title": "Cannelloni di zucca e ricotta vegetale",
+    "description": "Cannelloni senza uova ripieni di zucca dolce, ricotta vegetale e salvia, gratinati con una besciamella vegetale vellutata fatta in casa.",
+    "category": "Primo",
+    "diet": "Vegana",
+    "glutenFree": false,
+    "difficulty": "Media",
+    "servings": 2,
+    "prep": 20,
+    "cook": 45,
+    "rest": 5,
+    "image": "assets/cannelloni-zucca-ricotta.webp",
+    "ingredients": [
+      {
+        "amount": 8,
+        "unit": "cannelloni",
+        "name": "pasta secca di semola senza uova",
+        "amountMax": 10
+      },
+      {
+        "amount": 350,
+        "unit": "g",
+        "name": "zucca già pulita"
+      },
+      {
+        "amount": 180,
+        "unit": "g",
+        "name": "ricotta vegetale"
+      },
+      {
+        "amount": 400,
+        "unit": "ml",
+        "name": "latte di soia non zuccherato, per la besciamella"
+      },
+      {
+        "amount": 25,
+        "unit": "g",
+        "name": "burro vegetale, per la besciamella"
+      },
+      {
+        "amount": 25,
+        "unit": "g",
+        "name": "farina 00, per la besciamella"
+      },
+      {
+        "amount": 10,
+        "unit": "ml",
+        "name": "olio extravergine di oliva"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": 15,
+        "unit": "g",
+        "name": "lievito alimentare in fiocchi"
+      },
+      {
+        "amount": 5,
+        "unit": "foglie",
+        "name": "salvia fresca"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "sale, pepe e noce moscata"
+      }
+    ],
+    "steps": [
+      "Taglia la zucca in cubetti di circa 2 cm. In una padella scalda l’olio con aglio e salvia, aggiungi la zucca, sala leggermente e falla rosolare per 3–4 minuti. Aggiungi un paio di cucchiai d’acqua, copri e prosegui per circa 10–12 minuti, finché morbida. Scopri, elimina l’aglio e fai evaporare bene l’acqua residua. Schiaccia con una forchetta e lascia intiepidire.",
+      "Prepara il ripieno mescolando la zucca con la ricotta vegetale, metà del lievito alimentare, pepe e noce moscata. Assaggia e regola di sale. Deve risultare cremoso ma fermo: se la ricotta è molto acquosa scolala prima di unirla. Puoi usare al suo posto tofu al naturale frullato con poco succo di limone, sale e un filo d’olio.",
+      "Prepara la besciamella. Sciogli il burro vegetale in un pentolino a fiamma dolce, incorpora la farina e mescola con una frusta per 1–2 minuti senza farla scurire. Versa gradualmente il latte vegetale, mescolando continuamente per evitare grumi. Porta a leggero bollore e cuoci per 4–6 minuti fino a ottenere una salsa liscia e piuttosto fluida. Condisci con sale e noce moscata.",
+      "Controlla le indicazioni dei cannelloni: se sono da farcire a secco, usali direttamente; se richiedono una precottura, sbollentali per il tempo previsto, scolali e lasciali intiepidire su un canovaccio pulito. Trasferisci il ripieno in una sac à poche o usa un cucchiaino lungo e riempi i cannelloni senza lasciare vuoti.",
+      "Distribuisci uno strato di besciamella sul fondo di una pirofila. Disponi i cannelloni in un unico strato e coprili completamente con la besciamella rimasta, soprattutto se la pasta è secca: la salsa deve idratarla durante la cottura. Cospargi con il lievito alimentare rimasto.",
+      "Cuoci in forno statico preriscaldato a 190 °C, coperto con alluminio, per circa 20 minuti; scopri e continua per altri 10–15 minuti, o secondo i tempi della confezione, finché la pasta è morbida anche al centro. Usa il grill per gli ultimi 2 minuti se vuoi una crosticina più dorata. Lascia assestare per 5 minuti prima di servire, completando con salvia e pepe."
+    ],
+    "ahead": "Puoi preparare il ripieno e la besciamella anche il giorno precedente e conservarli separatamente in frigorifero. Assembla i cannelloni qualche ora prima e tienili coperti al fresco; se li inforni direttamente dal frigorifero, calcola qualche minuto in più e controlla la cottura.",
+    "tips": [
+      "La besciamella deve essere abbastanza fluida da cuocere i cannelloni secchi: se si addensa troppo, diluiscila con poco latte vegetale.",
+      "La zucca molto asciutta e una ricotta ben scolata evitano un ripieno acquoso.",
+      "Scegli cannelloni senza uova, ricotta e burro rigorosamente vegetali."
+    ],
+    "createdAt": "2026-12-19T00:50:16Z",
+    "cookMax": 50
   }
 ];

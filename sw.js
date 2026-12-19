@@ -1,4 +1,4 @@
-const VERSION = '16';
+const VERSION = '17';
 const CACHE = 'boccia-ricettario-v'+VERSION;
 const scope = new URL(self.registration.scope);
 const url = path => new URL(path,scope).href;
@@ -33,6 +33,10 @@ const SHELL = [
   'assets/cheesecake-lotus-vegana.webp',
   'assets/tiramisu-vegano-caffe.webp',
   'assets/porridge-letizia.webp',
+  'assets/gnocchi-ripieni-funghi.webp',
+  'assets/funghi-ostrica-coreana.webp',
+  'assets/crocchette-porri-patate.webp',
+  'assets/cannelloni-zucca-ricotta.webp',
   'assets/icon-192.png','assets/icon-512.png','assets/icon-maskable.png'
 ];
 self.addEventListener('install', event => {
