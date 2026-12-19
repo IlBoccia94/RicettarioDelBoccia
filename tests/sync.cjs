@@ -65,5 +65,14 @@ function device(initial){
   backend.patchRace=()=>{backend.payload.favorites.push('additional');backend.revision++;};
   await d2.run();
   assert(backend.payload.favorites.includes('additional'));assert.equal(backend.payload.menus.length,1);assert.equal(d2.$('sync-status').dataset.state,'ok');
+  // Wait for another no-op synchronization while the menu form is open. It must
+  // preserve the reference to the menu used by event handlers.
+  const menuRef=d2.state.menus[0];
+  await d2.run();
+  assert.strictEqual(d2.state.menus[0],menuRef);
+  menuRef.serve='20:30';
+  await d2.run();
+  assert.equal(backend.payload.menus[0].serve,'20:30');
+  await d1.run();assert.equal(d1.state.menus[0].serve,'20:30');
   console.log('PASS: merge a tre vie, due dispositivi, preferiti, offline, conflitti, revisione concorrente, menu e spesa.');
 })().catch(err=>{console.error(err);process.exit(1);});

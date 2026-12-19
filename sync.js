@@ -54,9 +54,10 @@
   }
   function baseline(){try{return state.syncBase?validate(state.syncBase):empty();}catch{return empty();}}
   function busy(){
-    const a=document.activeElement;
-    // Do not replace drafts, focused inputs, or instructions being used in cooking mode.
-    return $('editor').open||$('menu-picker').open||!$('cooking').hidden||
+    const a=document.activeElement,serve=$('serve-time');
+    // Keep an uncommitted time-picker draft intact, including native mobile pickers.
+    const timeDraft=!$('workspace').hidden&&serve&&serve.value!==serve.dataset.saved;
+    return $('editor').open||$('menu-picker').open||!$('cooking').hidden||Boolean(timeDraft)||
       (!$('workspace').hidden&&a?.matches('input:not([type=checkbox]),textarea,select')&&viewContains(a));
   }
   const viewContains=a=>$('workspace').contains(a);
@@ -67,14 +68,20 @@
   }
   function applySnapshot(s,base){
     const changed=!core.equal(getLocal(),s);
-    const oldRecipes=new Map(state.overrides.map(r=>[r.id,r]));
-    const newRecipes=new Map(s.overrides.map(r=>[r.id,r]));
-    for(const id of new Set([...oldRecipes.keys(),...newRecipes.keys(),...s.removed])){
-      if(!core.equal(oldRecipes.get(id),newRecipes.get(id))||s.removed.includes(id))delete state.checks[id];
+    const nextBase=core.snapshot(base),baseChanged=!core.equal(state.syncBase,nextBase);
+    // An unchanged poll must not replace the menu objects captured by form handlers.
+    // Replace shared data only if it actually changed, then rebind the UI.
+    if(changed){
+      const oldRecipes=new Map(state.overrides.map(r=>[r.id,r]));
+      const newRecipes=new Map(s.overrides.map(r=>[r.id,r]));
+      for(const id of new Set([...oldRecipes.keys(),...newRecipes.keys(),...s.removed])){
+        if(!core.equal(oldRecipes.get(id),newRecipes.get(id))||s.removed.includes(id))delete state.checks[id];
+      }
+      state.overrides=s.overrides;state.removed=s.removed;state.favorites=s.favorites;
+      state.menus=s.menus;state.shopping=s.shopping;
     }
-    state.overrides=s.overrides;state.removed=s.removed;state.favorites=s.favorites;
-    state.menus=s.menus;state.shopping=s.shopping;state.syncBase=core.snapshot(base);lastObserved=getLocal();
-    save(false);
+    state.syncBase=nextBase;lastObserved=getLocal();
+    if(changed||baseChanged)save(false);
     if(changed)rerender();
   }
   async function request(method,query,body){

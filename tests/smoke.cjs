@@ -81,7 +81,7 @@ const quickCount=seed.filter(r=>r.prep+(r.cookMax??r.cook)+(r.restMax??r.rest)<=
  await page.locator('#nav-menus').click();await page.locator('#new-menu-name').fill('Cena test');await page.locator('#create-menu button').click();
  await page.locator('#menu-recipe').selectOption('hummus-ceci-tahina');await page.locator('#menu-add button').click();
  await page.locator('#menu-recipe').selectOption('millefoglie-patate-funghi');await page.locator('#menu-add button').click();
- assert.equal(await page.locator('.planner-entry').count(),2);await page.locator('#serve-time').fill('20:00');
+ assert.equal(await page.locator('.planner-entry').count(),2);await page.locator('#serve-time').fill('20:00');await page.locator('#serve-form button[type=submit]').click();assert.equal(await page.locator('#serve-time').inputValue(),'20:00');
  assert.equal(await page.locator('.timeline-entry').count(),2);
  await page.locator('[data-action="menu-shopping"]').click();assert.equal(await page.locator('.planner-entry').count(),3);
  await page.locator('#nav-all').click();await choose('category','Preparazione di base');

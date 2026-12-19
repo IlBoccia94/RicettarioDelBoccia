@@ -57,3 +57,7 @@ node tests/smoke.cjs
 ```
 
 Il fixture dei test deriva dalla migrazione SQL congelata, non dal catalogo runtime. I test browser non scrivono nel database di produzione.
+
+## Versione 23
+
+L'orario del servizio si conferma con Salva orario. I polling senza differenze mantengono le referenze dei menu e non sostituiscono le bozze dei campi.
