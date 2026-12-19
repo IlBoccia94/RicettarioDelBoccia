@@ -7,6 +7,7 @@ const DIET_FILTERS = [...DIETS, GLUTEN_FREE_LABEL];
 const GLUTEN_FREE_NOTICE = 'Per persone celiache: scegli prodotti trasformati con dicitura «senza glutine», verifica anche condimenti, spezie e ingredienti facoltativi ed evita contaminazioni con utensili, superfici e olio di cottura condivisi.';
 const DIFFICULTIES = ['Facile','Media','Difficile'];
 const STORAGE_KEY = 'ricettario-boccia-v1';
+const CATALOG_MIGRATION = 1;
 const seed = window.RECIPE_SEED;
 // Etichette precedenti: migra solo le versioni locali con composizione non modificata.
 const LEGACY_GF_NAMES = {"risotto-zafferano-zucchine-limone":{"3":"brodo vegetale caldo","6":"Philadelphia vegetale (facoltativo)"},"tacos-lenticchie-avocado":{"0":"tortillas piccole vegane","8":"yogurt vegetale bianco non zuccherato"},"curry-ceci-spinaci-cocco":{"2":"latte di cocco da cucina","7":"mix di curcuma, cumino e coriandolo"},"frittelle-zucchine-ceci":{"1":"farina di ceci","6":"yogurt vegetale bianco (facoltativo)"},"mousse-fondente-arancia":{"0":"cioccolato fondente vegano","1":"panna vegetale da montare, ben fredda","3":"zucchero a velo (facoltativo)"}};
@@ -19,7 +20,12 @@ const numberFormat = new Intl.NumberFormat('it-IT',{maximumFractionDigits:2});
 const timeRange = (min,max=min) => min===max ? minutes(min) : minutes(min)+' – '+minutes(max);
 const yieldNumber = (r,n=r.servings) => r.servingsMax>r.servings ? n+'–'+Math.round(n*r.servingsMax/r.servings) : String(n);
 const yieldText = (r,n=r.servings) => yieldNumber(r,n)+' '+(r.servingLabel||'porzioni');
-const defaultState = () => ({overrides:[],removed:[],favorites:[],checks:{}});
+// Aggiorna una sola volta la categoria delle olive nelle copie locali e nei backup precedenti.
+function migrateCatalogRecipes(list, migration){
+  if(Number.isInteger(migration)&&migration>=CATALOG_MIGRATION)return list;
+  return list.map(r=>r.id==='olive-croccanti-panatura-vegana'&&r.category==='Antipasto'?{...r,category:'Snack'}:r);
+}
+const defaultState = () => ({catalogMigration:CATALOG_MIGRATION,overrides:[],removed:[],favorites:[],checks:{}});
 let state = defaultState(), persistent = true;
 function toast(message){$('toast').textContent=message; clearTimeout(toast.timer); toast.timer=setTimeout(()=>$('toast').textContent='',3500);}
 function isRecipe(r){
@@ -40,7 +46,12 @@ function isRecipe(r){
 }
 try{
   const raw=localStorage.getItem(STORAGE_KEY);
-  if(raw){const data=JSON.parse(raw);state={overrides:Array.isArray(data.overrides)?data.overrides.filter(isRecipe):[],removed:Array.isArray(data.removed)?data.removed.filter(x=>typeof x==='string'):[],favorites:Array.isArray(data.favorites)?data.favorites.filter(x=>typeof x==='string'):[],checks:data.checks&&typeof data.checks==='object'&&!Array.isArray(data.checks)?data.checks:{}};}
+  if(raw){
+    const data=JSON.parse(raw);
+    const overrides=Array.isArray(data.overrides)?data.overrides.filter(isRecipe):[];
+    state={...defaultState(),overrides:migrateCatalogRecipes(overrides,data.catalogMigration),removed:Array.isArray(data.removed)?data.removed.filter(x=>typeof x==='string'):[],favorites:Array.isArray(data.favorites)?data.favorites.filter(x=>typeof x==='string'):[],checks:data.checks&&typeof data.checks==='object'&&!Array.isArray(data.checks)?data.checks:{}};
+    if(!Number.isInteger(data.catalogMigration)||data.catalogMigration<CATALOG_MIGRATION)localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+  }
 }catch{persistent=false}
 function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));persistent=true;return true;}catch{persistent=false;toast('Memoria locale non disponibile. Esporta le ricette per conservarle.');return false;}}
 function withDietMetadata(r,base){
@@ -129,12 +140,12 @@ $('recipe-form').onsubmit=e=>{
 $('close-editor').onclick=$('cancel-editor').onclick=()=>$('editor').close();$('add-ingredient').onclick=()=>{clearGlutenFree();addIngredient();};['edit-steps','edit-tips','edit-ahead'].forEach(id=>$(id).oninput=clearGlutenFree);$('new-recipe').onclick=()=>openEditor();$('nav-all').onclick=()=>catalog(false);$('nav-favorites').onclick=()=>catalog(true);$('reset-filters').onclick=resetFilters;$('empty-reset').onclick=()=>catalog(false);
 ['category','diet','difficulty','time','sort'].forEach(id=>$(id).onchange=renderCatalog);$('search').oninput=renderCatalog;document.addEventListener('click',e=>{const fav=e.target.closest('[data-favorite]');if(fav)toggleFavorite(fav.dataset.favorite);});window.addEventListener('hashchange',openRoute);
 $('export-data').onclick=()=>{
-  const data={version:1,recipes:recipes(),favorites:state.favorites,exportedAt:new Date().toISOString()};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='ricettario-boccia.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Backup esportato.');
+  const data={version:1,catalogMigration:CATALOG_MIGRATION,recipes:recipes(),favorites:state.favorites,exportedAt:new Date().toISOString()};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='ricettario-boccia.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Backup esportato.');
 };
 $('import-data').onclick=()=>$('import-file').click();
 $('import-file').onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
-  try{if(file.size>5*1024*1024)throw Error();const parsed=JSON.parse(await file.text());if(parsed.version!==1||!Array.isArray(parsed.recipes)||!parsed.recipes.every(isRecipe)||new Set(parsed.recipes.map(r=>r.id)).size!==parsed.recipes.length)throw Error();if(!confirm('Importare '+parsed.recipes.length+' ricette? Le ricette con lo stesso ID verranno aggiornate.'))return;const incoming=new Map(parsed.recipes.map(r=>[r.id,r]));state.overrides=[...state.overrides.filter(r=>!incoming.has(r.id)),...incoming.values()];state.removed=state.removed.filter(id=>!incoming.has(id));for(const id of incoming.keys())delete state.checks[id];if(Array.isArray(parsed.favorites))state.favorites=[...new Set([...state.favorites,...parsed.favorites.filter(id=>typeof id==='string')])];const ok=save();catalog(false);if(ok)toast('Ricette importate.');}catch{toast('File non valido. Seleziona un backup JSON del ricettario.');}finally{e.target.value='';}
+  try{if(file.size>5*1024*1024)throw Error();const parsed=JSON.parse(await file.text());if(parsed.version!==1||!Array.isArray(parsed.recipes)||!parsed.recipes.every(isRecipe)||new Set(parsed.recipes.map(r=>r.id)).size!==parsed.recipes.length)throw Error();if(!confirm('Importare '+parsed.recipes.length+' ricette? Le ricette con lo stesso ID verranno aggiornate.'))return;const incoming=new Map(migrateCatalogRecipes(parsed.recipes,parsed.catalogMigration).map(r=>[r.id,r]));state.overrides=[...state.overrides.filter(r=>!incoming.has(r.id)),...incoming.values()];state.removed=state.removed.filter(id=>!incoming.has(id));for(const id of incoming.keys())delete state.checks[id];if(Array.isArray(parsed.favorites))state.favorites=[...new Set([...state.favorites,...parsed.favorites.filter(id=>typeof id==='string')])];const ok=save();catalog(false);if(ok)toast('Ricette importate.');}catch{toast('File non valido. Seleziona un backup JSON del ricettario.');}finally{e.target.value='';}
 };
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false;});$('install').onclick=async()=>{if(!installPrompt)return;await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').hidden=true;};window.addEventListener('appinstalled',()=>{$('install').hidden=true;installPrompt=null;toast('Ricettario installato.');});
 let serviceWorkerRegistration=null;
