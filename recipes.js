@@ -721,30 +721,36 @@ window.RECIPE_SEED = [
   {
     "id": "burger-ceci-cipolla-caramellata",
     "title": "Burger di ceci con cipolla caramellata",
-    "description": "Burger vegetali con crosticina dorata, cipolla dolce, avocado cremoso e maionese vegetale al limone.",
+    "description": "Due burger di ceci fatti in casa, compatti e dorati, con tahina, cipolla lentamente caramellata, avocado e maionese vegetale al limone.",
     "category": "Piatto unico",
     "diet": "Vegana",
-    "difficulty": "Facile",
+    "difficulty": "Media",
     "servings": 2,
     "prep": 15,
-    "cook": 20,
-    "rest": 0,
+    "cook": 45,
+    "rest": 20,
     "image": "assets/burger-ceci-cipolla-caramellata.webp",
     "ingredients": [
       {
         "amount": 240,
         "unit": "g",
-        "name": "ceci cotti e scolati"
+        "name": "ceci cotti e ben scolati"
       },
       {
-        "amount": 40,
+        "amount": 25,
         "unit": "g",
-        "name": "pangrattato vegano"
+        "name": "pangrattato vegano",
+        "amountMax": 40
+      },
+      {
+        "amount": 15,
+        "unit": "g",
+        "name": "tahina (crema di sesamo)"
       },
       {
         "amount": 1,
-        "unit": "",
-        "name": "cipolla rossa"
+        "unit": "cucchiaino",
+        "name": "senape"
       },
       {
         "amount": 1,
@@ -752,19 +758,44 @@ window.RECIPE_SEED = [
         "name": "aglio"
       },
       {
-        "amount": 2,
-        "unit": "cucchiai",
-        "name": "olio EVO"
-      },
-      {
-        "amount": 1,
+        "amount": 0.5,
         "unit": "cucchiaino",
-        "name": "senape (facoltativa)"
+        "name": "cumino"
       },
       {
         "amount": null,
         "unit": "q.b.",
-        "name": "prezzemolo, cumino, sale e pepe"
+        "name": "prezzemolo, sale e pepe"
+      },
+      {
+        "amount": 200,
+        "unit": "g",
+        "name": "cipolla rossa, peso già pulito (1 grande o 2 piccole)"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "olio EVO per le cipolle"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "aceto balsamico"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "zucchero di canna (facoltativo)"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "acqua per deglassare le cipolle e regolare l’impasto"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "olio EVO per rosolare i burger"
       },
       {
         "amount": 2,
@@ -774,7 +805,7 @@ window.RECIPE_SEED = [
       {
         "amount": 1,
         "unit": "",
-        "name": "avocado"
+        "name": "avocado maturo"
       },
       {
         "amount": 2,
@@ -785,26 +816,28 @@ window.RECIPE_SEED = [
         "amount": 1,
         "unit": "cucchiaino",
         "name": "succo di limone"
-      },
-      {
-        "amount": 1,
-        "unit": "cucchiaino",
-        "name": "zucchero (facoltativo)"
       }
     ],
     "steps": [
-      "Affetta sottilmente la cipolla e falla appassire in metà dell’olio a fuoco medio-basso per 12–15 minuti, aggiungendo poca acqua all’occorrenza. Se la vuoi più dolce, aggiungi lo zucchero.",
-      "Schiaccia i ceci ben scolati lasciando qualche pezzetto. Unisci aglio, pangrattato, senape, prezzemolo, cumino, sale e pepe.",
-      "Forma due burger compatti; se l’impasto è umido aggiungi poco pangrattato. Rosolali nell’olio rimasto per 4–5 minuti per lato.",
-      "Mescola la maionese con il limone e affetta l’avocado. Tosta leggermente i panini.",
-      "Farcisci i panini con maionese, burger, avocado e cipolla caramellata."
+      "Inizia dalle cipolle. Sbuccia e affetta sottilmente la cipolla a mezze lune di circa 2–3 mm. Scalda un cucchiaio d’olio in una padella larga a fuoco medio, aggiungi la cipolla e un pizzico di sale. Fai appassire per 5–7 minuti, mescolando spesso.",
+      "Abbassa la fiamma a medio-bassa e cuoci senza coperchio per altri 25–35 minuti. Mescola ogni 3–4 minuti, più spesso verso fine cottura. Se il fondo si asciuga o si colora troppo, versa un cucchiaio d’acqua, raschia delicatamente i residui dorati e fai evaporare. Non aggiungere acqua tutta insieme e non lasciare bruciare la cipolla.",
+      "Quando la cipolla è molto morbida, scura e dolce, assaggia: se vuoi una nota più dolce aggiungi lo zucchero, altrimenti omettilo. Sfuma con il balsamico e lascia restringere per 2–3 minuti. Deve essere quasi confettata, senza liquido libero. Tienila da parte tiepida.",
+      "Nel frattempo prepara i burger. Sciacqua e scola i ceci, poi asciugali accuratamente con carta da cucina. Schiacciane circa due terzi con una forchetta o un passaverdure fino a ottenere una pasta; schiaccia grossolanamente il resto. Il composto deve avere una base legante ma conservare qualche pezzetto.",
+      "Unisci tahina, senape, aglio finemente tritato, cumino, prezzemolo, sale e pepe. Aggiungi inizialmente 25 g di pangrattato e mescola. Prendi una piccola porzione tra le dita e comprimila: se non tiene perché troppo asciutta, aggiungi un cucchiaino d’acqua alla volta; se è appiccicosa o molle, aggiungi gradualmente il pangrattato rimasto. Deve essere modellabile e compatta, non farinosa.",
+      "Dividi l’impasto in due porzioni e forma due dischi del diametro dei panini, spessi circa 1,5–2 cm. Pressa bene il centro e i bordi, levigando eventuali crepe. Disponili su carta forno, copri e riponi in frigorifero per almeno 20 minuti mentre terminano di cuocere le cipolle.",
+      "Prepara la salsa mescolando la maionese con il limone e affetta l’avocado poco prima di servire. Apri i panini e tostali dal lato del taglio in padella, così non si inumidiscono quando li farcisci.",
+      "Scalda un cucchiaio d’olio in una padella antiaderente a fuoco medio. Adagia i burger senza schiacciarli e cuoci per circa 5–6 minuti sul primo lato finché si forma una crosta dorata e i bordi risultano stabili. Girali una sola volta con una spatola larga e cuoci altri 5–6 minuti. Se scuriscono troppo rapidamente abbassa la fiamma; devono essere ben caldi al centro.",
+      "Assembla ciascun panino: maionese al limone sulla base tostata, burger caldo, avocado, cipolla caramellata e qualche altra goccia di salsa se desideri. Chiudi e servi subito."
     ],
-    "ahead": "",
+    "ahead": "Puoi preparare le cipolle e modellare i burger nel pomeriggio; falli raffreddare e conservali separatamente, coperti, in frigorifero fino all’uso. Rosola i burger, scalda le cipolle, taglia l’avocado e tosta i panini poco prima di cena.",
     "tips": [
-      "Non frullare completamente i ceci: un po’ di consistenza rende il burger più piacevole.",
-      "Se i burger sono fragili, falli riposare in frigorifero prima di rosolarli."
+      "La tahina aggiunge sapore e cremosità e, insieme ai ceci schiacciati e al pangrattato, aiuta a legare l’impasto. Non usare il frullatore fino a renderlo una crema liscia.",
+      "La quantità di pangrattato dipende dall’umidità dei ceci: parti da 25 g. Aggiungine poco per volta soltanto se necessario; troppo pangrattato rende il burger secco.",
+      "Il riposo in frigorifero e una crosta ben formata prima di girare sono importanti per evitare che i burger si sfaldino.",
+      "Il tempo totale mostrato dal ricettario somma cottura e riposo; facendo l’impasto e raffreddandolo mentre caramellano le cipolle, e rosolando i burger in una seconda padella, calcola circa 55–65 minuti effettivi."
     ],
-    "createdAt": "2026-12-18T22:10:03Z"
+    "createdAt": "2026-12-18T22:10:03Z",
+    "cookMax": 55
   },
   {
     "id": "tacos-lenticchie-avocado",
@@ -1114,64 +1147,90 @@ window.RECIPE_SEED = [
   {
     "id": "tartellette-cipolla-caramellata",
     "title": "Tartellette di cipolla caramellata",
-    "description": "Mini sfoglie fragranti con cipolle rosse caramellate, crema vegetale e timo.",
+    "description": "Quattro mini sfoglie fragranti con una crema vellutata di cannellini, Philadelphia vegetale e timo, sormontata da cipolle rosse lentamente caramellate.",
     "category": "Antipasto",
     "diet": "Vegana",
-    "difficulty": "Facile",
+    "difficulty": "Media",
     "servings": 2,
     "prep": 15,
-    "cook": 20,
+    "cook": 50,
     "rest": 0,
     "image": "assets/tartellette-cipolla-caramellata.webp",
     "ingredients": [
       {
         "amount": 1,
         "unit": "rotolo",
-        "name": "pasta sfoglia vegana"
+        "name": "pasta sfoglia rettangolare vegana"
       },
       {
-        "amount": 2,
-        "unit": "",
-        "name": "cipolle rosse (circa 200 g)"
-      },
-      {
-        "amount": 80,
+        "amount": 250,
         "unit": "g",
-        "name": "Philadelphia vegetale"
+        "name": "cipolle rosse, peso già pulito (circa 2 medie)"
       },
       {
         "amount": 1,
         "unit": "cucchiaio",
-        "name": "olio EVO"
+        "name": "olio EVO per le cipolle"
       },
       {
-        "amount": 1,
-        "unit": "cucchiaino",
+        "amount": 2,
+        "unit": "cucchiaini",
         "name": "aceto balsamico"
       },
       {
         "amount": 1,
         "unit": "cucchiaino",
-        "name": "zucchero di canna o agave (facoltativo)"
+        "name": "zucchero di canna (facoltativo)"
+      },
+      {
+        "amount": 100,
+        "unit": "g",
+        "name": "fagioli cannellini cotti, ben scolati"
+      },
+      {
+        "amount": 50,
+        "unit": "g",
+        "name": "Philadelphia vegetale"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "olio EVO per la crema"
+      },
+      {
+        "amount": 0.5,
+        "unit": "cucchiaino",
+        "name": "succo di limone"
       },
       {
         "amount": null,
         "unit": "q.b.",
-        "name": "timo, sale e latte vegetale per spennellare"
+        "name": "timo, sale e pepe nero"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "acqua per deglassare e latte vegetale per spennellare"
       }
     ],
     "steps": [
-      "Affetta finemente le cipolle. Cuocile nell’olio a fuoco medio-basso per 12–15 minuti, aggiungendo poca acqua se necessario.",
-      "Quando sono morbide, aggiungi il balsamico e, se gradito, lo zucchero. Lascia restringere e intiepidire.",
-      "Ricava quattro tartellette dalla sfoglia. Incidi leggermente un bordo di circa un centimetro e bucherella il centro.",
-      "Distribuisci il Philadelphia al centro, aggiungi le cipolle e il timo. Spennella i bordi con latte vegetale.",
-      "Cuoci in forno ventilato a 190 °C per 18–20 minuti, finché la sfoglia è gonfia e dorata."
+      "Prepara le cipolle. Sbucciale, dividile a metà e affettale in mezze lune dello spessore di 2–3 mm. Scalda un cucchiaio d’olio in una padella larga (circa 24–26 cm), a fuoco medio. Unisci le cipolle e un pizzico di sale.",
+      "Falle appassire per 5–7 minuti mescolando spesso: devono perdere volume e diventare morbide e traslucide, non bruciarsi. Abbassa quindi la fiamma a medio-bassa e prosegui senza coperchio per altri 25–35 minuti, mescolando ogni 3–4 minuti, più spesso quando iniziano a prendere colore. Se il fondo si asciuga o si formano residui color nocciola, aggiungi un cucchiaio d’acqua per volta e raschia delicatamente il fondo. Lasciala evaporare prima di aggiungerne altra. Se anneriscono, la fiamma è troppo alta.",
+      "Quando le cipolle saranno molto morbide, notevolmente ridotte e di colore bruno-dorato (con le rosse anche violaceo scuro), assaggiale. Devono essere dolci e quasi confettate. Solo se necessario aggiungi un cucchiaino di zucchero. Versa il balsamico, mescola e lascia restringere per altri 2–3 minuti: il fondo deve risultare lucido, non acquoso. Per una caramellizzazione più profonda possono servire altri 5–10 minuti. Lascia intiepidire.",
+      "Prepara la crema mentre cuociono le cipolle. Scola e asciuga bene i cannellini. Frullali con Philadelphia, un cucchiaino d’olio, il limone, foglioline di timo, sale e pepe. Frulla fino a ottenere una crema omogenea e sostenuta, simile a un hummus denso. Se troppo compatta aggiungi un solo cucchiaino d’acqua alla volta, ma evita di diluirla: deve reggere sulla sfoglia senza colare.",
+      "Forma quattro tartellette. Ricava dalla sfoglia fredda quattro rettangoli o dischi da circa 9–12 cm; incidi superficialmente un bordo di 1 cm senza tagliare fino in fondo e bucherella il centro con una forchetta. Spennella solo i bordi con latte vegetale. Fai una precottura in forno ventilato a 190 °C per 7–8 minuti.",
+      "Estrai la teglia e, se il centro è gonfio, abbassalo delicatamente con il dorso di un cucchiaio. Distribuisci un quarto della crema su ciascuna base, lasciando libero il bordo, poi aggiungi un ciuffo di cipolle caramellate ben asciutte.",
+      "Rimetti in forno a 190 °C per altri 10–12 minuti, finché la sfoglia è dorata, croccante e ben cotta sul fondo. Completa con timo fresco e pepe. Servi tiepide, non appena sfornate."
     ],
-    "ahead": "Puoi caramellare le cipolle nel pomeriggio e assemblare le tartellette al momento.",
+    "ahead": "Puoi caramellare le cipolle e preparare la crema il pomeriggio o il giorno prima. Lasciale raffreddare, riponile separatamente e coperte in frigorifero. Fai la precottura della sfoglia, farcisci e termina la cottura poco prima di servire, per mantenere la base croccante.",
     "tips": [
-      "Non inumidire troppo la sfoglia: fai evaporare bene il liquido delle cipolle."
+      "La vera caramellizzazione richiede pazienza: per circa 250 g di cipolle calcola 35–45 minuti, anche di più se vuoi un colore bruno intenso. Lo zucchero non è indispensabile; il balsamico va solo alla fine.",
+      "Con 100 g di cannellini e 50 g di Philadelphia ottieni una crema più sostanziosa e delicata, circa 35–40 g a tartelletta. Assaggia prima di aggiungere liquidi.",
+      "La precottura e il ripieno asciutto evitano il fondo molle. Se le cipolle sono molto umide, lasciale restringere prima di farcire.",
+      "I tempi totali sono indicativi e includono la cottura della sfoglia; preparando le basi e la crema mentre caramellano le cipolle, puoi ridurre il tempo effettivo."
     ],
-    "createdAt": "2026-12-18T22:10:08Z"
+    "createdAt": "2026-12-18T22:10:08Z",
+    "cookMax": 60
   },
   {
     "id": "sfogliatine-pere-nocciolata",
@@ -1615,14 +1674,14 @@ window.RECIPE_SEED = [
   {
     "id": "pasta-cipolle-caramellate",
     "title": "Pasta con crema di cipolle caramellate e pangrattato croccante",
-    "description": "Una crema dolce e sapida di cipolle dorate, con briciole tostate al timo.",
+    "description": "Una crema dolce e sapida ottenuta da cipolle realmente caramellate, accompagnata da briciole croccanti al timo.",
     "category": "Primo",
     "diet": "Vegana",
     "glutenFree": false,
     "difficulty": "Facile",
     "servings": 2,
     "prep": 10,
-    "cook": 25,
+    "cook": 40,
     "rest": 0,
     "image": "assets/pasta-cipolle-caramellate.webp",
     "ingredients": [
@@ -1632,9 +1691,9 @@ window.RECIPE_SEED = [
         "name": "pasta di semola senza uova"
       },
       {
-        "amount": 2,
-        "unit": "",
-        "name": "cipolle dorate grandi"
+        "amount": 350,
+        "unit": "g",
+        "name": "cipolle dorate, peso già pulito (circa 2 grandi)"
       },
       {
         "amount": 100,
@@ -1665,21 +1724,29 @@ window.RECIPE_SEED = [
         "amount": null,
         "unit": "q.b.",
         "name": "timo, pepe e sale"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "acqua per deglassare e acqua di cottura della pasta"
       }
     ],
     "steps": [
-      "Affetta finemente le cipolle. Cuocile a fuoco medio-basso con metà dell’olio e un pizzico di sale per 18–22 minuti, mescolando e aggiungendo poca acqua all’occorrenza.",
-      "A fine cottura aggiungi il balsamico e, se vuoi, lo zucchero. Lascia evaporare.",
-      "Mentre cuociono le cipolle, tosta il pangrattato in un padellino con l’olio rimasto e un po’ di timo. Tienilo da parte.",
-      "Cuoci la pasta e conserva acqua di cottura. Frulla circa due terzi delle cipolle con la panna, lasciando alcune striscioline intere.",
-      "Manteca la pasta con la crema e un po’ d’acqua di cottura. Completa con le cipolle rimaste, pangrattato croccante e pepe."
+      "Affetta le cipolle a mezze lune sottili di 2–3 mm. Scalda metà dell’olio in una padella larga, unisci le cipolle e un pizzico di sale. Falle appassire a fuoco medio per 5–7 minuti, mescolando spesso.",
+      "Abbassa la fiamma a medio-bassa e prosegui senza coperchio per altri 25–40 minuti, mescolando ogni 3–4 minuti e più spesso verso la fine. Quando il fondo prende colore, deglassa con un cucchiaio d’acqua alla volta, raschia delicatamente e lascia evaporare. Non serve zucchero per caramellare; serve tempo. Le cipolle dovranno ridursi molto, diventare morbide, brune e dolci. Se servono altri minuti, continua a fuoco moderato.",
+      "Assaggia e aggiungi lo zucchero solo se gradito; unisci il balsamico e lascia restringere per 2–3 minuti, fino a ottenere una consistenza quasi confettata, senza acqua libera.",
+      "Mentre caramellano le cipolle, tosta il pangrattato con l’olio rimasto e il timo in un padellino per 2–3 minuti, finché dorato. Tienilo da parte. Cuoci la pasta e conserva una tazza di acqua di cottura.",
+      "Frulla circa due terzi delle cipolle caramellate con la panna vegetale; aggiungi poca acqua di cottura fino a ottenere una crema liscia e vellutata. Conserva le restanti cipolle intere.",
+      "Versa la crema in padella e unisci la pasta scolata. Manteca a fuoco dolce per 1–2 minuti, regolando la cremosità con l’acqua di cottura. Assaggia, regola sale e pepe e completa con le cipolle rimaste e il pangrattato croccante."
     ],
-    "ahead": "",
+    "ahead": "Puoi preparare le cipolle il giorno prima, raffreddarle e conservarle coperte in frigorifero. Al momento di condire la pasta, scaldale dolcemente e prepara la crema.",
     "tips": [
-      "Non alzare troppo la fiamma: le cipolle devono diventare morbide e dorate, non bruciarsi.",
+      "Per circa 350 g di cipolle calcola 40–50 minuti indicativi: la padella larga e la fiamma moderata aiutano a far evaporare l’acqua prima di farle dorare. Un colore dorato intenso è sufficiente; se le vuoi profondamente brune possono servire più minuti.",
+      "Lo zucchero è facoltativo e il balsamico va aggiunto alla fine. Aggiungere un cucchiaio d’acqua alla volta evita di bruciare i residui sul fondo.",
       "Tieni il pangrattato separato fino all’impiattamento per mantenerlo croccante."
     ],
-    "createdAt": "2026-12-19T00:45:02Z"
+    "createdAt": "2026-12-19T00:45:02Z",
+    "cookMax": 50
   },
   {
     "id": "gnocchi-zafferano-limone-mandorle",
