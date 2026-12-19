@@ -16,6 +16,7 @@ assert(evaluate("!isRecipe({...seed[0],glutenFree:'sì'})"));
 assert(evaluate("isRecipe({...seed[0],glutenFree:false})"));
 assert.equal(evaluate("recipes().filter(r=>r.category==='Colazione').length"),1);
 assert(evaluate("recipes().some(r=>r.id==='porridge-letizia-nocciolata'&&r.category==='Colazione'&&r.diet==='Vegana'&&matchesSearch(r,'porridge letizia')&&!matchesDiet(r,'Senza glutine'))"));
+assert(evaluate("recipes().some(r=>r.id==='olive-croccanti-panatura-vegana'&&r.category==='Snack')"));
 const before={window:{}};vm.createContext(before);
 if(process.env.LEGACY_SEED){
  vm.runInContext(fs.readFileSync(process.env.LEGACY_SEED,'utf8'),before);
@@ -31,5 +32,5 @@ if(process.env.LEGACY_SEED){
 evaluate("state.overrides=[]");
 const rs=JSON.parse(evaluate('JSON.stringify(seed)'));
 for(const r of rs){assert(fs.existsSync(path.join(root,r.image))); assert(read('sw.js').includes(r.image));}
-const html=read('index.html'); assert(html.includes('id="edit-gluten-free"')); assert(html.includes('recipes.js?v=14')); assert(read('sw.js').includes("VERSION = '14'"));
+const html=read('index.html'); assert(html.includes('id="edit-gluten-free"')); assert(html.includes('recipes.js?v=15')); assert(read('sw.js').includes("VERSION = '15'"));
 console.log('PASS: schema, 35 ricette, 9 senza glutine, filtro e ricerca, categorie, compatibilità legacy, asset e cache.');

@@ -36,6 +36,7 @@ const quickCount=seed.filter(r=>r.prep+(r.cookMax??r.cook)+(r.restMax??r.rest)<=
  await page.locator('#time').selectOption('60');assert.equal(await page.locator('.recipe-card').count(),quickCount);
  await page.locator('#reset-filters').click();
  await page.locator('#category').selectOption('Antipasto');assert.equal(await page.locator('.recipe-card').count(),seed.filter(r=>r.category==='Antipasto').length);
+ await page.locator('#category').selectOption('Snack');assert.equal(await page.locator('.recipe-card').count(),seed.filter(r=>r.category==='Snack').length);
  await page.locator('a.card-link[href="#ricetta/olive-croccanti-panatura-vegana"]').click();
  assert.equal(await page.locator('#portion-number').textContent(),'20–25');
  assert.equal(await page.locator('[data-qty="3"]').textContent(),'50–60 ml');

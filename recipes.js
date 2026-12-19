@@ -106,7 +106,7 @@ window.RECIPE_SEED = [
     "id": "olive-croccanti-panatura-vegana",
     "title": "Olive croccanti con panatura vegana",
     "description": "Olive verdi denocciolate rivestite da una panatura dorata e croccante, con farina di ceci al posto dell'uovo. Perfette per un aperitivo o da preparare prima di una serata.",
-    "category": "Antipasto",
+    "category": "Snack",
     "diet": "Vegana",
     "difficulty": "Facile",
     "servings": 20,
