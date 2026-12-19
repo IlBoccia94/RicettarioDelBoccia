@@ -1453,5 +1453,1005 @@ window.RECIPE_SEED = [
       "Per rispettare i 35 minuti indicativi, prepara zucca e porro in parallelo e tieni il brodo caldo."
     ],
     "createdAt": "2026-12-19T00:00:01+01:00"
+  },
+  {
+    "id": "pasta-pistacchi-pomodori-secchi",
+    "title": "Pasta con crema di pistacchi e pomodori secchi",
+    "description": "Una crema vellutata al pistacchio, pomodori secchi saporiti e granella croccante.",
+    "category": "Primo",
+    "diet": "Vegana",
+    "glutenFree": false,
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 10,
+    "cook": 15,
+    "rest": 0,
+    "image": "assets/pasta-pistacchi-pomodori-secchi.webp",
+    "ingredients": [
+      {
+        "amount": 180,
+        "unit": "g",
+        "name": "pasta di semola senza uova"
+      },
+      {
+        "amount": 60,
+        "unit": "g",
+        "name": "pistacchi sgusciati non salati"
+      },
+      {
+        "amount": 100,
+        "unit": "ml",
+        "name": "panna vegetale da cucina"
+      },
+      {
+        "amount": 5,
+        "unit": "",
+        "name": "pomodori secchi sott’olio"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "olio EVO"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "lievito alimentare (facoltativo)"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "sale, pepe e acqua di cottura"
+      }
+    ],
+    "steps": [
+      "Tosta i pistacchi in padella asciutta per 2 minuti. Tienine da parte circa un terzo e tritalo per la guarnizione.",
+      "Frulla il resto dei pistacchi con la panna vegetale, il lievito alimentare e poco sale fino a ottenere una crema.",
+      "Cuoci la pasta in acqua salata; conserva una tazza di acqua di cottura.",
+      "Rosola l’aglio nell’olio, aggiungi i pomodori secchi ben scolati e tagliati a striscioline. Elimina l’aglio, versa la crema e scaldala dolcemente.",
+      "Scola la pasta e manteca in padella con poca acqua di cottura. Completa con la granella e pepe nero."
+    ],
+    "ahead": "",
+    "tips": [
+      "Se vuoi una crema più verde, usa pistacchi pelati e non farla bollire a lungo.",
+      "I pomodori secchi sono già sapidi: assaggia prima di aggiungere sale."
+    ],
+    "createdAt": "2026-12-19T00:45:00Z"
+  },
+  {
+    "id": "lasagne-ragu-lenticchie",
+    "title": "Lasagne al ragù di lenticchie e besciamella vegetale",
+    "description": "Strati di pasta, ragù di lenticchie al pomodoro e besciamella morbida, gratinati in forno.",
+    "category": "Primo",
+    "diet": "Vegana",
+    "glutenFree": false,
+    "difficulty": "Media",
+    "servings": 2,
+    "prep": 20,
+    "cook": 50,
+    "rest": 0,
+    "image": "assets/lasagne-ragu-lenticchie.webp",
+    "ingredients": [
+      {
+        "amount": 120,
+        "unit": "g",
+        "name": "sfoglie per lasagne senza uova"
+      },
+      {
+        "amount": 240,
+        "unit": "g",
+        "name": "lenticchie cotte e scolate"
+      },
+      {
+        "amount": 350,
+        "unit": "g",
+        "name": "passata di pomodoro"
+      },
+      {
+        "amount": 0.5,
+        "unit": "",
+        "name": "cipolla"
+      },
+      {
+        "amount": 1,
+        "unit": "",
+        "name": "carota piccola"
+      },
+      {
+        "amount": 1,
+        "unit": "",
+        "name": "costa di sedano"
+      },
+      {
+        "amount": 2,
+        "unit": "cucchiai",
+        "name": "olio EVO"
+      },
+      {
+        "amount": 300,
+        "unit": "ml",
+        "name": "latte di soia non zuccherato"
+      },
+      {
+        "amount": 25,
+        "unit": "g",
+        "name": "farina 00"
+      },
+      {
+        "amount": 25,
+        "unit": "g",
+        "name": "burro vegetale"
+      },
+      {
+        "amount": 15,
+        "unit": "g",
+        "name": "lievito alimentare (facoltativo)"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "sale, pepe, noce moscata e rosmarino"
+      }
+    ],
+    "steps": [
+      "Trita cipolla, carota e sedano e fai appassire il soffritto nell’olio per 5 minuti.",
+      "Aggiungi lenticchie, passata, rosmarino, sale e pepe. Lascia sobbollire per 15–20 minuti, senza asciugare troppo il ragù.",
+      "Nel frattempo prepara la besciamella: sciogli il burro vegetale, incorpora la farina e cuoci 1 minuto. Versa il latte gradualmente mescolando; cuoci a fuoco dolce per 5–7 minuti e condisci con sale e noce moscata.",
+      "Prepara le sfoglie secondo le indicazioni della confezione. In una piccola pirofila alterna ragù, sfoglie e besciamella; termina con abbondante besciamella e lievito alimentare.",
+      "Cuoci a 190 °C per circa 25–30 minuti, coprendo nella prima parte se necessario. Scopri negli ultimi minuti e verifica che la pasta sia tenera. Lascia assestare qualche minuto prima di tagliare."
+    ],
+    "ahead": "Assembla dopo pranzo e conserva coperto in frigorifero. Cuoci prima di cena, aggiungendo qualche minuto se la pirofila è fredda.",
+    "tips": [
+      "Mantieni il ragù e la besciamella abbastanza fluidi, soprattutto con sfoglie da cuocere direttamente in forno.",
+      "Per ottimizzare i 70 minuti indicativi prepara la besciamella mentre cuoce il ragù."
+    ],
+    "createdAt": "2026-12-19T00:45:01Z"
+  },
+  {
+    "id": "pasta-cipolle-caramellate",
+    "title": "Pasta con crema di cipolle caramellate e pangrattato croccante",
+    "description": "Una crema dolce e sapida di cipolle dorate, con briciole tostate al timo.",
+    "category": "Primo",
+    "diet": "Vegana",
+    "glutenFree": false,
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 10,
+    "cook": 25,
+    "rest": 0,
+    "image": "assets/pasta-cipolle-caramellate.webp",
+    "ingredients": [
+      {
+        "amount": 180,
+        "unit": "g",
+        "name": "pasta di semola senza uova"
+      },
+      {
+        "amount": 2,
+        "unit": "",
+        "name": "cipolle dorate grandi"
+      },
+      {
+        "amount": 100,
+        "unit": "ml",
+        "name": "panna vegetale da cucina"
+      },
+      {
+        "amount": 30,
+        "unit": "g",
+        "name": "pangrattato vegano"
+      },
+      {
+        "amount": 2,
+        "unit": "cucchiai",
+        "name": "olio EVO"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "aceto balsamico"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "zucchero di canna (facoltativo)"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "timo, pepe e sale"
+      }
+    ],
+    "steps": [
+      "Affetta finemente le cipolle. Cuocile a fuoco medio-basso con metà dell’olio e un pizzico di sale per 18–22 minuti, mescolando e aggiungendo poca acqua all’occorrenza.",
+      "A fine cottura aggiungi il balsamico e, se vuoi, lo zucchero. Lascia evaporare.",
+      "Mentre cuociono le cipolle, tosta il pangrattato in un padellino con l’olio rimasto e un po’ di timo. Tienilo da parte.",
+      "Cuoci la pasta e conserva acqua di cottura. Frulla circa due terzi delle cipolle con la panna, lasciando alcune striscioline intere.",
+      "Manteca la pasta con la crema e un po’ d’acqua di cottura. Completa con le cipolle rimaste, pangrattato croccante e pepe."
+    ],
+    "ahead": "",
+    "tips": [
+      "Non alzare troppo la fiamma: le cipolle devono diventare morbide e dorate, non bruciarsi.",
+      "Tieni il pangrattato separato fino all’impiattamento per mantenerlo croccante."
+    ],
+    "createdAt": "2026-12-19T00:45:02Z"
+  },
+  {
+    "id": "gnocchi-zafferano-limone-mandorle",
+    "title": "Gnocchi cremosi allo zafferano, limone e mandorle",
+    "description": "Gnocchi avvolti in una crema dorata allo zafferano e limone, completati da mandorle tostate.",
+    "category": "Primo",
+    "diet": "Vegana",
+    "glutenFree": false,
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 8,
+    "cook": 12,
+    "rest": 0,
+    "image": "assets/gnocchi-zafferano-limone-mandorle.webp",
+    "ingredients": [
+      {
+        "amount": 500,
+        "unit": "g",
+        "name": "gnocchi di patate senza uova"
+      },
+      {
+        "amount": 150,
+        "unit": "ml",
+        "name": "panna vegetale da cucina"
+      },
+      {
+        "amount": 1,
+        "unit": "bustina",
+        "name": "zafferano"
+      },
+      {
+        "amount": 0.5,
+        "unit": "",
+        "name": "limone non trattato (scorza)"
+      },
+      {
+        "amount": 25,
+        "unit": "g",
+        "name": "mandorle a lamelle"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "olio EVO"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "sale, pepe e acqua di cottura"
+      }
+    ],
+    "steps": [
+      "Tosta le mandorle in padella asciutta per 2–3 minuti e tienile da parte.",
+      "Rosola leggermente l’aglio nell’olio, poi rimuovilo. Versa la panna e lo zafferano sciolto in un paio di cucchiai di acqua calda. Lascia addensare a fuoco dolce per 3–4 minuti.",
+      "Cuoci gli gnocchi in acqua salata e scolali appena salgono a galla. Conserva poca acqua di cottura.",
+      "Trasferiscili nella crema e mescola delicatamente. A fuoco spento aggiungi scorza di limone grattugiata e pepe; regola la consistenza con poca acqua.",
+      "Impiatta e completa con le mandorle croccanti e altra scorza se gradita."
+    ],
+    "ahead": "",
+    "tips": [
+      "Usa soltanto la parte gialla della scorza per evitare l’amaro.",
+      "Per la versione senza glutine, occorrono gnocchi e prodotti trasformati con dicitura senza glutine."
+    ],
+    "createdAt": "2026-12-19T00:45:03Z"
+  },
+  {
+    "id": "parmigiana-melanzane-vegana",
+    "title": "Parmigiana di melanzane vegana",
+    "description": "Melanzane arrostite, pomodoro al basilico e mozzarella vegetale, gratinati in strati.",
+    "category": "Secondo",
+    "diet": "Vegana",
+    "glutenFree": true,
+    "difficulty": "Media",
+    "servings": 2,
+    "prep": 15,
+    "cook": 45,
+    "rest": 0,
+    "image": "assets/parmigiana-melanzane-vegana.webp",
+    "ingredients": [
+      {
+        "amount": 500,
+        "unit": "g",
+        "name": "melanzane"
+      },
+      {
+        "amount": 350,
+        "unit": "g",
+        "name": "passata di pomodoro"
+      },
+      {
+        "amount": 150,
+        "unit": "g",
+        "name": "mozzarella vegetale senza glutine, adatta a fondere"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": 2,
+        "unit": "cucchiai",
+        "name": "olio EVO"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "basilico, sale e pepe"
+      },
+      {
+        "amount": 10,
+        "unit": "g",
+        "name": "lievito alimentare senza glutine (facoltativo)"
+      }
+    ],
+    "steps": [
+      "Taglia le melanzane a fette di circa 5 mm. Spennellale con parte dell’olio e salale leggermente.",
+      "Disponile su teglie separate e arrostiscile a 210 °C ventilato per circa 18–20 minuti, girando a metà cottura. Devono risultare tenere e dorate.",
+      "Nel frattempo fai profumare l’aglio nell’olio rimasto, versa la passata, regola di sale e cuoci per circa 15 minuti. Completa con basilico.",
+      "In una pirofila alterna salsa, melanzane e mozzarella vegetale a pezzetti. Termina con pomodoro, mozzarella e lievito alimentare se gradito.",
+      "Cuoci a 190 °C per 20–25 minuti, finché la superficie è dorata. Lascia assestare prima di porzionare."
+    ],
+    "ahead": "Puoi assemblarla nel pomeriggio e conservarla in frigorifero; inforna prima di cena.",
+    "tips": [
+      "Non occorre impanare o infarinare le melanzane.",
+      "Scegli una mozzarella vegetale adatta alla cottura, con dicitura senza glutine."
+    ],
+    "createdAt": "2026-12-19T00:45:04Z"
+  },
+  {
+    "id": "tofu-arancia-sesamo",
+    "title": "Tofu croccante glassato all’arancia e sesamo",
+    "description": "Bocconcini di tofu dorati con una glassa lucida e agrodolce all’arancia e zenzero.",
+    "category": "Secondo",
+    "diet": "Vegana",
+    "glutenFree": true,
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 10,
+    "cook": 15,
+    "rest": 0,
+    "image": "assets/tofu-arancia-sesamo.webp",
+    "ingredients": [
+      {
+        "amount": 300,
+        "unit": "g",
+        "name": "tofu compatto al naturale senza glutine"
+      },
+      {
+        "amount": 25,
+        "unit": "g",
+        "name": "amido di mais senza glutine"
+      },
+      {
+        "amount": 1,
+        "unit": "",
+        "name": "arancia (succo e scorza)"
+      },
+      {
+        "amount": 20,
+        "unit": "ml",
+        "name": "salsa di soia o tamari con dicitura senza glutine"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "sciroppo d’agave"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "aceto di riso senza glutine"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "zenzero fresco grattugiato"
+      },
+      {
+        "amount": 2,
+        "unit": "cucchiai",
+        "name": "olio EVO"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "semi di sesamo"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "cipollotto (facoltativo)"
+      }
+    ],
+    "steps": [
+      "Asciuga molto bene il tofu con carta da cucina e taglialo a cubetti. Passalo nell’amido scuotendo l’eccesso.",
+      "Scalda l’olio in padella e rosola i cubetti su tutti i lati per 8–10 minuti, fino a ottenere una crosticina dorata.",
+      "Mescola succo e poca scorza dell’arancia, tamari, agave, aceto, aglio tritato e zenzero.",
+      "Versa la salsa sul tofu a fuoco medio e lasciala restringere 2–4 minuti, mescolando. L’amido della crosticina contribuirà ad addensarla.",
+      "Completa con sesamo e, se vuoi, cipollotto affettato. Servi immediatamente."
+    ],
+    "ahead": "",
+    "tips": [
+      "Asciuga bene il tofu prima di impanarlo per una crosta più marcata.",
+      "Usa solo salsa di soia o tamari con dicitura senza glutine; il tamari non è automaticamente privo di glutine."
+    ],
+    "createdAt": "2026-12-19T00:45:05Z"
+  },
+  {
+    "id": "crepes-spinaci-crema-vegetale",
+    "title": "Crêpes salate gratinate con spinaci e crema vegetale",
+    "description": "Quattro crêpes vegane farcite con spinaci e formaggio vegetale, ricoperte da crema e gratinate.",
+    "category": "Piatto unico",
+    "diet": "Vegana",
+    "glutenFree": false,
+    "difficulty": "Media",
+    "servings": 2,
+    "prep": 15,
+    "cook": 30,
+    "rest": 0,
+    "image": "assets/crepes-spinaci-crema-vegetale.webp",
+    "ingredients": [
+      {
+        "amount": 100,
+        "unit": "g",
+        "name": "farina 00"
+      },
+      {
+        "amount": 220,
+        "unit": "ml",
+        "name": "latte di soia non zuccherato per le crêpes"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "olio EVO per le crêpes"
+      },
+      {
+        "amount": 200,
+        "unit": "g",
+        "name": "spinaci freschi"
+      },
+      {
+        "amount": 100,
+        "unit": "g",
+        "name": "Philadelphia vegetale"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "olio EVO per il ripieno"
+      },
+      {
+        "amount": 150,
+        "unit": "ml",
+        "name": "panna vegetale da cucina"
+      },
+      {
+        "amount": 15,
+        "unit": "g",
+        "name": "lievito alimentare (facoltativo)"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "sale, pepe e noce moscata"
+      }
+    ],
+    "steps": [
+      "Mescola farina, latte di soia, olio e un pizzico di sale fino a ottenere una pastella liscia. Se troppo densa, aggiungi un cucchiaio di latte.",
+      "Scalda una padella antiaderente leggermente unta. Versa un mestolino di pastella, ruota la padella e cuoci circa 1–2 minuti per lato. Ripeti per ottenere quattro crêpes.",
+      "Salta gli spinaci con olio e aglio finché asciutti. Tritali e mescolali con Philadelphia, pepe e noce moscata.",
+      "Distribuisci il ripieno sulle crêpes, arrotolale e sistemale in una pirofila con poca panna sul fondo. Ricopri con la panna rimasta e il lievito alimentare.",
+      "Cuoci a 190 °C ventilato per circa 15 minuti, con breve grill finale se necessario."
+    ],
+    "ahead": "Prepara le crêpes e il ripieno in anticipo; assembla, conserva in frigorifero e gratina poco prima di cena.",
+    "tips": [
+      "Fai evaporare l’acqua degli spinaci: il ripieno deve essere compatto.",
+      "Se una crêpe si rompe, lasciala dorare ancora un poco prima di girarla."
+    ],
+    "createdAt": "2026-12-19T00:45:06Z"
+  },
+  {
+    "id": "wellington-lenticchie-funghi",
+    "title": "Wellington vegano di lenticchie e funghi",
+    "description": "Un arrosto di lenticchie e funghi racchiuso in una sfoglia dorata, ideale per una cena speciale.",
+    "category": "Piatto unico",
+    "diet": "Vegana",
+    "glutenFree": false,
+    "difficulty": "Media",
+    "servings": 2,
+    "prep": 15,
+    "cook": 45,
+    "rest": 0,
+    "image": "assets/wellington-lenticchie-funghi.webp",
+    "ingredients": [
+      {
+        "amount": 1,
+        "unit": "rotolo",
+        "name": "pasta sfoglia rettangolare vegana"
+      },
+      {
+        "amount": 240,
+        "unit": "g",
+        "name": "lenticchie cotte e ben scolate"
+      },
+      {
+        "amount": 220,
+        "unit": "g",
+        "name": "funghi champignon"
+      },
+      {
+        "amount": 1,
+        "unit": "",
+        "name": "carota piccola"
+      },
+      {
+        "amount": 0.5,
+        "unit": "",
+        "name": "cipolla"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio"
+      },
+      {
+        "amount": 35,
+        "unit": "g",
+        "name": "pangrattato vegano"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "salsa di soia"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "olio EVO"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "senape (facoltativa)"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "timo, pepe e latte vegetale per spennellare"
+      }
+    ],
+    "steps": [
+      "Trita finemente i funghi, la carota, la cipolla e l’aglio. Salta le verdure nell’olio a fuoco medio-alto per circa 10–12 minuti, finché asciutte; aggiungi soia e timo.",
+      "Schiaccia grossolanamente le lenticchie. Mescolale con il trito rosolato, il pangrattato e la senape. Regola di pepe e lascia intiepidire completamente.",
+      "Forma con il composto un cilindro compatto e sistemalo al centro della sfoglia. Ripiega e sigilla i bordi, lasciando la giuntura sotto.",
+      "Spennella con latte vegetale, incidi leggermente la superficie per far uscire il vapore e disponi su carta forno.",
+      "Cuoci a 190 °C ventilato per 28–32 minuti, o finché la sfoglia risulta cotta e dorata. Lascia assestare qualche minuto prima di affettare."
+    ],
+    "ahead": "Puoi preparare il ripieno il giorno prima e conservare in frigo; avvolgilo nella sfoglia poco prima della cottura.",
+    "tips": [
+      "Il ripieno deve essere freddo e asciutto: altrimenti la sfoglia si inumidisce.",
+      "Per una forma compatta aggiungi poco pangrattato se necessario."
+    ],
+    "createdAt": "2026-12-19T00:45:07Z"
+  },
+  {
+    "id": "arancini-zafferano-mozzarella",
+    "title": "Mini arancini allo zafferano con cuore filante",
+    "description": "Piccoli arancini dorati con risotto allo zafferano e mozzarella vegetale da fondere.",
+    "category": "Antipasto",
+    "diet": "Vegana",
+    "glutenFree": false,
+    "difficulty": "Media",
+    "servings": 2,
+    "prep": 15,
+    "cook": 30,
+    "rest": 30,
+    "image": "assets/arancini-zafferano-mozzarella.webp",
+    "ingredients": [
+      {
+        "amount": 150,
+        "unit": "g",
+        "name": "riso Carnaroli"
+      },
+      {
+        "amount": 450,
+        "unit": "ml",
+        "name": "brodo vegetale caldo"
+      },
+      {
+        "amount": 1,
+        "unit": "bustina",
+        "name": "zafferano"
+      },
+      {
+        "amount": 70,
+        "unit": "g",
+        "name": "mozzarella vegetale adatta a fondere"
+      },
+      {
+        "amount": 40,
+        "unit": "g",
+        "name": "farina di ceci"
+      },
+      {
+        "amount": 60,
+        "unit": "ml",
+        "name": "acqua"
+      },
+      {
+        "amount": 80,
+        "unit": "g",
+        "name": "pangrattato vegano"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "olio EVO"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "sale e olio per friggere"
+      }
+    ],
+    "steps": [
+      "Tosta il riso con l’olio e aggiungi gradualmente il brodo caldo. Sciogli lo zafferano in poco brodo verso fine cottura. Cuoci il riso per circa 16–18 minuti, lasciandolo piuttosto compatto.",
+      "Stendilo in un contenitore basso, lascialo intiepidire brevemente e refrigeralo finché ben freddo e compatto (indicativamente 30 minuti).",
+      "Taglia la mozzarella a cubetti. Preleva il riso, forma 6–8 palline inserendo un cubetto al centro e sigilla accuratamente.",
+      "Mescola la farina di ceci con l’acqua per una pastella fluida. Passa le palline nella pastella e nel pangrattato, premendo bene.",
+      "Friggi in olio a 170–175 °C per circa 3–4 minuti per volta, fino a doratura e interno ben caldo. Scola su carta assorbente."
+    ],
+    "ahead": "Cuoci e raffredda il riso in anticipo; conserva gli arancini impanati in frigorifero e friggili poco prima di servirli.",
+    "tips": [
+      "La mozzarella vegetale deve essere specifica per fondere.",
+      "Il raffreddamento del riso facilita molto la formatura: non saltare il riposo."
+    ],
+    "createdAt": "2026-12-19T00:45:08Z"
+  },
+  {
+    "id": "crostini-pere-ricotta-balsamico",
+    "title": "Crostini con Philadelphia vegetale, pere caramellate e balsamico",
+    "description": "Pane tostato, formaggio vegetale cremoso, pere dorate e una nota di aceto balsamico.",
+    "category": "Antipasto",
+    "diet": "Vegana",
+    "glutenFree": false,
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 5,
+    "cook": 10,
+    "rest": 0,
+    "image": "assets/crostini-pere-ricotta-balsamico.webp",
+    "ingredients": [
+      {
+        "amount": 6,
+        "unit": "fette",
+        "name": "baguette vegana"
+      },
+      {
+        "amount": 1,
+        "unit": "",
+        "name": "pera soda"
+      },
+      {
+        "amount": 80,
+        "unit": "g",
+        "name": "Philadelphia vegetale"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "olio EVO"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "sciroppo d’agave (facoltativo)"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "aceto balsamico"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "timo e pepe nero"
+      }
+    ],
+    "steps": [
+      "Taglia la pera a fettine sottili. Saltala in padella con l’olio per 4–5 minuti, girandola con cura. Se desideri, aggiungi lo sciroppo d’agave negli ultimi secondi.",
+      "Tosta le fette di baguette su entrambi i lati in una padella o sotto il grill.",
+      "Spalma il Philadelphia sulle fette calde e disponi le pere dorate sopra.",
+      "Completa con qualche goccia di aceto balsamico, timo e pepe nero. Servi subito."
+    ],
+    "ahead": "",
+    "tips": [
+      "Una pera soda mantiene la forma mentre cuoce.",
+      "Puoi aggiungere poche noci tostate tritate per un extra croccante."
+    ],
+    "createdAt": "2026-12-19T00:45:09Z"
+  },
+  {
+    "id": "fiori-zucca-fritti-ripieni",
+    "title": "Fiori di zucca fritti con ripieno cremoso",
+    "description": "Fiori di zucca fragranti, farciti di Philadelphia vegetale e pomodori secchi. Da preparare quando sono di stagione.",
+    "category": "Antipasto",
+    "diet": "Vegana",
+    "glutenFree": false,
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 15,
+    "cook": 10,
+    "rest": 0,
+    "image": "assets/fiori-zucca-fritti-ripieni.webp",
+    "ingredients": [
+      {
+        "amount": 8,
+        "unit": "",
+        "name": "fiori di zucca freschi"
+      },
+      {
+        "amount": 80,
+        "unit": "g",
+        "name": "Philadelphia vegetale"
+      },
+      {
+        "amount": 3,
+        "unit": "",
+        "name": "pomodori secchi sott’olio"
+      },
+      {
+        "amount": 70,
+        "unit": "g",
+        "name": "farina 00"
+      },
+      {
+        "amount": 100,
+        "unit": "ml",
+        "name": "acqua frizzante molto fredda"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "sale, pepe e olio per friggere"
+      }
+    ],
+    "steps": [
+      "Apri delicatamente i fiori, rimuovi il pistillo, sciacquali se necessario e asciugali senza romperli.",
+      "Mescola il Philadelphia con i pomodori secchi ben scolati e tritati e un pizzico di pepe.",
+      "Farcisci ogni fiore con un cucchiaino di ripieno e richiudi delicatamente i petali attorcigliandoli appena.",
+      "Mescola la farina con l’acqua frizzante fredda fino a ottenere una pastella liscia. Immergi i fiori uno alla volta.",
+      "Friggi pochi pezzi per volta in olio a 170–175 °C per 2–3 minuti, girandoli, finché croccanti. Scola su carta da cucina, sala leggermente e servi."
+    ],
+    "ahead": "",
+    "tips": [
+      "Evita di riempire troppo i fiori, per non far fuoriuscire il ripieno.",
+      "La pastella fredda e l’olio alla giusta temperatura aiutano a ottenere una frittura leggera e croccante."
+    ],
+    "createdAt": "2026-12-19T00:45:10Z"
+  },
+  {
+    "id": "tortino-nocciolata-dark",
+    "title": "Tortino al cioccolato con cuore caldo di Nocciolata Dark",
+    "description": "Due tortini al cacao con il cuore morbido e caldo di Nocciolata Dark, pensati per una cena romantica.",
+    "category": "Dessert",
+    "diet": "Vegana",
+    "glutenFree": false,
+    "difficulty": "Media",
+    "servings": 2,
+    "prep": 13,
+    "cook": 12,
+    "rest": 0,
+    "image": "assets/tortino-nocciolata-dark.webp",
+    "ingredients": [
+      {
+        "amount": 65,
+        "unit": "g",
+        "name": "farina 00"
+      },
+      {
+        "amount": 15,
+        "unit": "g",
+        "name": "cacao amaro"
+      },
+      {
+        "amount": 30,
+        "unit": "g",
+        "name": "zucchero"
+      },
+      {
+        "amount": 90,
+        "unit": "ml",
+        "name": "latte vegetale non zuccherato"
+      },
+      {
+        "amount": 20,
+        "unit": "g",
+        "name": "olio di semi"
+      },
+      {
+        "amount": 30,
+        "unit": "g",
+        "name": "Nocciolata Bio La Dark Rigoni di Asiago"
+      },
+      {
+        "amount": 3,
+        "unit": "g",
+        "name": "lievito per dolci"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "olio e cacao per gli stampini"
+      }
+    ],
+    "steps": [
+      "Preriscalda il forno statico a 190 °C. Ungi due stampini da forno e spolverali con cacao.",
+      "Mescola farina, cacao, zucchero e lievito. Aggiungi latte vegetale e olio e mescola fino a ottenere un impasto liscio.",
+      "Distribuisci metà impasto negli stampini. Metti al centro di ciascuno 15 g di Nocciolata Dark, lasciando un bordo di impasto, e copri con il resto.",
+      "Cuoci per circa 12 minuti, prolungando leggermente se necessario: la parte di torta deve essere cotta e stabile, il cuore morbido deriva dalla crema e non dall’impasto crudo.",
+      "Lascia riposare 1–2 minuti, sforma con cautela oppure servi direttamente negli stampini."
+    ],
+    "ahead": "",
+    "tips": [
+      "Per facilitare la farcitura, se hai tempo rassoda due mucchietti di Nocciolata in freezer per 20 minuti prima di inserirli.",
+      "Il tempo varia con forma e dimensioni degli stampini: controlla la cottura dell’impasto attorno al ripieno."
+    ],
+    "createdAt": "2026-12-19T00:45:11Z"
+  },
+  {
+    "id": "cheesecake-lotus-vegana",
+    "title": "Cheesecake vegana ai biscotti Lotus",
+    "description": "Due cheesecake al bicchiere con base di biscotti Lotus alla cannella e crema morbida al caramello.",
+    "category": "Dessert",
+    "diet": "Vegana",
+    "glutenFree": false,
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 20,
+    "cook": 5,
+    "rest": 240,
+    "image": "assets/cheesecake-lotus-vegana.webp",
+    "ingredients": [
+      {
+        "amount": 90,
+        "unit": "g",
+        "name": "biscotti Lotus Biscoff vegani"
+      },
+      {
+        "amount": 30,
+        "unit": "g",
+        "name": "burro vegetale"
+      },
+      {
+        "amount": 150,
+        "unit": "g",
+        "name": "Philadelphia vegetale"
+      },
+      {
+        "amount": 100,
+        "unit": "ml",
+        "name": "panna vegetale da montare, fredda"
+      },
+      {
+        "amount": 40,
+        "unit": "g",
+        "name": "crema spalmabile Lotus Biscoff vegana"
+      },
+      {
+        "amount": 10,
+        "unit": "g",
+        "name": "zucchero a velo (facoltativo)"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "granella di biscotti Lotus per decorare"
+      }
+    ],
+    "steps": [
+      "Trita i biscotti finemente. Sciogli dolcemente il burro vegetale e mescolalo alle briciole.",
+      "Distribuisci il composto sul fondo di due bicchieri pressandolo delicatamente; riponi in frigorifero mentre prepari la crema.",
+      "Lavora il Philadelphia con la crema Lotus fino a ottenere un composto uniforme. Monta la panna fredda e incorporala delicatamente. Assaggia prima di aggiungere lo zucchero.",
+      "Distribuisci la crema sopra le basi. Fai rassodare in frigorifero per almeno 4 ore.",
+      "Prima di servire aggiungi granella di biscotti e, se vuoi, un filo di crema Lotus leggermente intiepidita."
+    ],
+    "ahead": "Preparale il giorno precedente e conservale coperte in frigorifero; decora al momento.",
+    "tips": [
+      "Usa panna specifica da montare, non quella da cucina.",
+      "Il formato al bicchiere non richiede gelificanti e permette di mantenere la crema morbida."
+    ],
+    "createdAt": "2026-12-19T00:45:12Z"
+  },
+  {
+    "id": "tiramisu-vegano-caffe",
+    "title": "Tiramisù vegano al caffè e cioccolato fondente",
+    "description": "Strati di biscotti vegani imbevuti nel caffè, crema vellutata e cacao amaro.",
+    "category": "Dessert",
+    "diet": "Vegana",
+    "glutenFree": false,
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 25,
+    "cook": 5,
+    "rest": 120,
+    "image": "assets/tiramisu-vegano-caffe.webp",
+    "ingredients": [
+      {
+        "amount": 120,
+        "unit": "g",
+        "name": "biscotti secchi o savoiardi vegani"
+      },
+      {
+        "amount": 150,
+        "unit": "g",
+        "name": "Philadelphia vegetale oppure mascarpone vegetale"
+      },
+      {
+        "amount": 150,
+        "unit": "ml",
+        "name": "panna vegetale da montare fredda"
+      },
+      {
+        "amount": 20,
+        "unit": "g",
+        "name": "zucchero a velo"
+      },
+      {
+        "amount": 120,
+        "unit": "ml",
+        "name": "caffè freddo non zuccherato"
+      },
+      {
+        "amount": 20,
+        "unit": "g",
+        "name": "cioccolato fondente vegano"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "cacao amaro"
+      }
+    ],
+    "steps": [
+      "Prepara il caffè e lascialo raffreddare completamente.",
+      "Lavora il formaggio vegetale con lo zucchero a velo fino a renderlo liscio (riduci lo zucchero se la panna è già dolce).",
+      "Monta la panna ben fredda e incorporala delicatamente al formaggio con una spatola.",
+      "Immergi velocemente i biscotti nel caffè e alternali in due bicchieri con strati di crema e poco cioccolato fondente tritato. Termina con uno strato di crema.",
+      "Copri e riponi in frigorifero per almeno 2 ore. Poco prima di servire spolvera con cacao amaro e cioccolato rimasto."
+    ],
+    "ahead": "Preparalo il giorno prima e tienilo coperto in frigorifero. Aggiungi il cacao poco prima di servire.",
+    "tips": [
+      "Assaggia la crema e regola la dolcezza; scegli un formaggio vegetale dal gusto delicato.",
+      "Non inzuppare troppo i biscotti, per mantenere gli strati ben definiti."
+    ],
+    "createdAt": "2026-12-19T00:45:13Z"
   }
 ];

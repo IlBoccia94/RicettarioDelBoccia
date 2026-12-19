@@ -1,4 +1,4 @@
-const VERSION = '11';
+const VERSION = '12';
 const CACHE = 'boccia-ricettario-v'+VERSION;
 const scope = new URL(self.registration.scope);
 const url = path => new URL(path,scope).href;
@@ -18,6 +18,20 @@ const SHELL = [
   'assets/sfogliatine-pere-nocciolata.webp',
   'assets/mousse-fondente-arancia.webp',
   'assets/crocchette-patate-pomodori-secchi.webp','assets/risotto-zucca-porri-nocciole.webp',
+  'assets/pasta-pistacchi-pomodori-secchi.webp',
+  'assets/lasagne-ragu-lenticchie.webp',
+  'assets/pasta-cipolle-caramellate.webp',
+  'assets/gnocchi-zafferano-limone-mandorle.webp',
+  'assets/parmigiana-melanzane-vegana.webp',
+  'assets/tofu-arancia-sesamo.webp',
+  'assets/crepes-spinaci-crema-vegetale.webp',
+  'assets/wellington-lenticchie-funghi.webp',
+  'assets/arancini-zafferano-mozzarella.webp',
+  'assets/crostini-pere-ricotta-balsamico.webp',
+  'assets/fiori-zucca-fritti-ripieni.webp',
+  'assets/tortino-nocciolata-dark.webp',
+  'assets/cheesecake-lotus-vegana.webp',
+  'assets/tiramisu-vegano-caffe.webp',
   'assets/icon-192.png','assets/icon-512.png','assets/icon-maskable.png'
 ];
 self.addEventListener('install', event => {
