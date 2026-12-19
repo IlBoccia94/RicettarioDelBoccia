@@ -158,8 +158,10 @@ function clearGlutenFree(){ $('edit-gluten-free').checked=false; }
 function addIngredient(i={amount:null,unit:'',name:''}){
   const row=document.createElement('div');row.className='ingredient-row';row.innerHTML='<input aria-label="Quantità" type="number" min="0" step="any" placeholder="q.b." value="'+safeText(i.amount??'')+'"><input aria-label="Quantità massima (facoltativa)" type="number" min="0" step="any" placeholder="max" value="'+safeText(i.amountMax??'')+'"><input aria-label="Unità" placeholder="g / ml" value="'+safeText(i.unit)+'"><input aria-label="Nome ingrediente" placeholder="Ingrediente" value="'+safeText(i.name)+'" required><button type="button" class="icon-button" aria-label="Rimuovi ingrediente">×</button>';row.querySelector('input[aria-label="Nome ingrediente"]').oninput=clearGlutenFree;row.querySelector('button').onclick=()=>{clearGlutenFree();if($('ingredient-editor').children.length>1)row.remove();else row.querySelectorAll('input').forEach(x=>x.value='');};$('ingredient-editor').append(row);
 }
-function openEditor(r=null){
-  editingId=r?.id||null;$('recipe-form').reset();$('editor-title').textContent=r?'Modifica ricetta':'Nuova ricetta';$('form-error').textContent='';
+let importEditorCallback=null;
+function openEditor(r=null,onImportEdit=null){
+  importEditorCallback=onImportEdit;
+  editingId=r?.id||null;$('recipe-form').reset();$('editor-title').textContent=onImportEdit?'Verifica ricetta importata':r?'Modifica ricetta':'Nuova ricetta';$('form-error').textContent='';
   const values={title:r?.title||'',description:r?.description||'',diet:r?.diet||'Vegana',difficulty:r?.difficulty||'Facile',servings:r?.servings??2,'servings-max':r?.servingsMax??'','serving-label':r?.servingLabel??'',prep:r?.prep??20,cook:r?.cook??0,'cook-max':r?.cookMax??'',rest:r?.rest??0,'rest-max':r?.restMax??'',image:r?.image||'',steps:r?.steps.join('\n')||'',ahead:r?.ahead||'',tips:r?.tips.join('\n')||''};Object.entries(values).forEach(([key,value])=>$('edit-'+key).value=value);
   checkboxes($('edit-category'),CATEGORIES,r?tools.categories(r):['Primo']);
   $('edit-gluten-free').checked=r?.glutenFree===true;$('ingredient-editor').replaceChildren();(r?.ingredients||[{}]).forEach(i=>addIngredient(i));$('editor').showModal();$('edit-title').focus();
@@ -173,6 +175,7 @@ $('recipe-form').onsubmit=e=>{
   const primary=categories.includes(old?.category)?old.category:categories[0];
   const r={id:old?.id||('ricetta-'+(crypto.randomUUID?.()||Date.now().toString(36))),title:get('title'),description:get('description'),category:primary,categories:[primary,...categories.filter(c=>c!==primary)],diet:get('diet'),glutenFree:$('edit-gluten-free').checked,difficulty:get('difficulty'),servings:Number(get('servings')),...(get('servings-max')?{servingsMax:Number(get('servings-max'))}:{}),...(get('serving-label')?{servingLabel:get('serving-label')}:{}),prep:Number(get('prep')),cook:Number(get('cook')),...(get('cook-max')?{cookMax:Number(get('cook-max'))}:{}),rest:Number(get('rest')),...(get('rest-max')?{restMax:Number(get('rest-max'))}:{}),image:get('image'),ingredients,steps:lineList('edit-steps'),ahead:get('ahead'),tips:lineList('edit-tips'),createdAt:old?.createdAt||new Date().toISOString()};
   if(!isRecipe(r)|| (r.image&&!imageSource(r))){$('form-error').textContent='Controlla i campi obbligatori, i valori minimi e massimi (il massimo non può essere inferiore al minimo), e l’eventuale URL della foto (HTTPS).';return;}
+  if(importEditorCallback){const done=importEditorCallback;importEditorCallback=null;done(r);$('editor').close();return;}
   state.overrides=[...state.overrides.filter(x=>x.id!==r.id),r];state.removed=state.removed.filter(id=>id!==r.id);if(old&&JSON.stringify([old.ingredients,old.steps])!==JSON.stringify([r.ingredients,r.steps]))delete state.checks[r.id];const ok=save();$('editor').close();selectedId=null;location.hash='ricetta/'+r.id;openRoute();if(ok)toast('Ricetta salvata. Sincronizzazione in corso se online.');
 };
 $('close-editor').onclick=$('cancel-editor').onclick=()=>$('editor').close();$('add-ingredient').onclick=()=>{clearGlutenFree();addIngredient();};['edit-steps','edit-tips','edit-ahead'].forEach(id=>$(id).oninput=clearGlutenFree);$('new-recipe').onclick=()=>openEditor();$('nav-all').onclick=()=>catalog(false);$('nav-favorites').onclick=()=>catalog(true);$('reset-filters').onclick=resetFilters;$('empty-reset').onclick=()=>catalog(false);
@@ -199,7 +202,7 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
     const wasControlled=hadController;hadController=Boolean(navigator.serviceWorker.controller);
     if(wasControlled&&!reloading){
-      if(!selectedId&&!$('editor').open&&$('workspace').hidden&&$('cooking').hidden){reloading=true;location.reload();}
+      if(!selectedId&&!$('editor').open&&!$('recipe-importer').open&&$('workspace').hidden&&$('cooking').hidden){reloading=true;location.reload();}
       else toast('Aggiornamento disponibile: torna alle ricette e premi Aggiorna.');
     }
   });

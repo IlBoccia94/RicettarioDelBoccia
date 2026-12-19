@@ -100,9 +100,9 @@ const quickCount=seed.filter(r=>r.prep+(r.cookMax??r.cook)+(r.restMax??r.rest)<=
  await page.locator('#ingredient-editor input').nth(2).fill('g');
  await page.locator('#ingredient-editor input').nth(3).fill('farina');
  await page.locator('#edit-steps').fill('Impastare');
- await page.locator('button[type=submit]').click();
+ await page.locator('#recipe-form button[type=submit]').click();
  await page.locator('#detail h1').waitFor();assert.equal(await page.locator('#detail h1').textContent(),'Test ricetta');
- await page.locator('#edit-recipe').click();await page.locator('#edit-title').fill('Test modificata');await page.locator('button[type=submit]').click();assert.equal(await page.locator('#detail h1').textContent(),'Test modificata');
+ await page.locator('#edit-recipe').click();await page.locator('#edit-title').fill('Test modificata');await page.locator('#recipe-form button[type=submit]').click();assert.equal(await page.locator('#detail h1').textContent(),'Test modificata');
  await page.locator('#nav-all').click();assert.equal(await page.locator('.recipe-card').count(),seed.length+1);
  const downloadPromise=page.waitForEvent('download');await page.locator('#export-data').click();const download=await downloadPromise;assert.equal(download.suggestedFilename(),'ricettario-boccia.json');
  await page.evaluate(()=>navigator.serviceWorker.ready);

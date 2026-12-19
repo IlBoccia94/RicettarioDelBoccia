@@ -9,15 +9,17 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
-  <link rel="stylesheet" href="styles.css?v=25">
-  <script defer src="planner.js?v=25"></script>
-  <script defer src="catalog-cache.js?v=25"></script>
-  <script defer src="app.js?v=25"></script>
-  <script defer src="timer-alarm.js?v=25"></script>
-  <script defer src="workspace.js?v=25"></script>
-  <script defer src="sync-core.js?v=25"></script>
-  <script defer src="sync-config.js?v=25"></script>
-  <script defer src="sync.js?v=25"></script>
+  <link rel="stylesheet" href="styles.css?v=26">
+  <script defer src="planner.js?v=26"></script>
+  <script defer src="catalog-cache.js?v=26"></script>
+  <script defer src="app.js?v=26"></script>
+  <script defer src="timer-alarm.js?v=26"></script>
+  <script defer src="workspace.js?v=26"></script>
+  <script defer src="sync-core.js?v=26"></script>
+  <script defer src="sync-config.js?v=26"></script>
+  <script defer src="sync.js?v=26"></script>
+  <script defer src="importer-core.js?v=26"></script>
+  <script defer src="recipe-import.js?v=26"></script>
 </head>
 <body>
   <header class="topbar" inert>
@@ -30,7 +32,7 @@
   <main id="main">
     <div class="sync-strip"><span id="sync-status" class="sync-status" role="status"><span class="sync-dot"></span><span id="sync-message">Avvio sincronizzazione…</span></span><button class="text-button" type="button" id="sync-now">Sincronizza ora</button><button class="button subtle" type="button" id="sync-resolve" hidden>Risolvi conflitto</button></div>
     <section id="catalog" inert>
-      <div class="heading"><div><p class="eyebrow">LA TUA COLLEZIONE</p><h1>In cucina, <em>con Boccia.</em></h1><p class="intro">Le ricette da provare, da ricordare e da rifare.</p></div><div class="catalog-actions"><button class="button subtle" id="install" hidden>Installa app</button><button class="button subtle" id="refresh-app">↻ Aggiorna</button><button class="button subtle" id="export-data">Esporta</button><button class="button subtle" id="import-data">Importa</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div>
+      <div class="heading"><div><p class="eyebrow">LA TUA COLLEZIONE</p><h1>In cucina, <em>con Boccia.</em></h1><p class="intro">Le ricette da provare, da ricordare e da rifare.</p></div><div class="catalog-actions"><button class="button subtle" id="install" hidden>Installa app</button><button class="button subtle" id="refresh-app">↻ Aggiorna</button><button class="button subtle" id="export-data">Esporta</button><button class="button subtle" id="import-data">Importa backup</button><button class="button primary" id="import-recipes">Importa ricette</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div>
       <div class="filter-panel">
         <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Cerca ricetta o ingrediente..." aria-label="Cerca ricetta o ingrediente"></label>
         <div class="filters">
@@ -50,6 +52,29 @@
     <section id="cooking" hidden></section>
   </main>
   <footer><span>Il Ricettario del Boccia</span><span>Le tue ricette, anche offline.</span></footer>
+  <dialog id="recipe-importer" aria-labelledby="importer-title">
+    <div class="import-shell">
+      <div class="dialog-head"><h2 id="importer-title">Importa ricette</h2><button class="icon-button" type="button" id="close-importer" aria-label="Chiudi importazione">×</button></div>
+      <p class="import-intro">Da un documento, una foto o una pagina web. Controlla le bozze prima di aggiungerle al ricettario.</p>
+      <div class="import-tabs" role="group" aria-label="Origine della ricetta">
+        <button class="button subtle" data-import-mode="pdf" aria-pressed="true">PDF</button><button class="button subtle" data-import-mode="photo" aria-pressed="false">Foto</button><button class="button subtle" data-import-mode="url" aria-pressed="false">Link</button><button class="button subtle" data-import-mode="text" aria-pressed="false">Testo</button>
+      </div>
+      <div id="import-pdf-panel"><label>Documento PDF<input id="import-pdf" type="file" accept=".pdf,application/pdf"></label><small>Fino a 60 pagine e 25 MB per documento. Per documenti più grandi, dividi il PDF.</small></div>
+      <div id="import-photo-panel" hidden><label>Foto della ricetta<input id="import-photos" type="file" accept="image/*" multiple></label><label>Oppure scatta una foto<input id="import-camera" type="file" accept="image/*" capture="environment"></label><small>Puoi scegliere fino a 10 immagini, nell'ordine delle pagine.</small></div>
+      <div id="import-url-panel" hidden><label>Link pubblico della ricetta<input id="import-url" type="url" placeholder="https://…" autocomplete="off"></label><small>Alcuni siti bloccano la lettura automatica. In alternativa incolla il testo.</small></div>
+      <div id="import-text-panel" hidden><label>Testo della ricetta o di più ricette<textarea id="import-text" rows="8" placeholder="Titolo&#10;Ingredienti&#10;…&#10;Procedimento&#10;…"></textarea></label></div>
+      <details class="import-settings"><summary>Interpretazione intelligente (Gemini, quota gratuita)</summary>
+        <label class="import-check"><input id="import-ai" type="checkbox"> Usa Gemini per migliorare il riconoscimento</label>
+        <label class="import-check"><input id="import-ai-vision" type="checkbox"> Analizza direttamente PDF e foto con Gemini (utile per scansioni, manoscritti o impaginazioni complesse; max 6 MB di file)</label>
+        <label>Codice importazione condiviso<input type="password" id="import-code" maxlength="128" autocomplete="off"></label>
+        <small>Il testo estratto o il link sarà inviato a Google solo se abiliti Gemini; attivando la lettura diretta invierai anche i file. Non usare contenuti riservati. Il codice non viene salvato. Nessun servizio a pagamento attivato. In modalità senza AI si usano regole locali; i siti supportati possono essere letti tramite la funzione protetta dal codice.</small>
+      </details>
+      <div class="import-toolbar"><button class="button primary" type="button" id="analyze-import">Analizza ricette</button><button class="button subtle" type="button" id="cancel-analysis" hidden>Interrompi</button></div>
+      <p id="import-progress" role="status" aria-live="polite"></p><div id="import-error" class="error" role="alert"></div>
+      <details id="import-extracted-panel" hidden><summary>Testo estratto (modificabile)</summary><textarea id="import-extracted" rows="9" aria-label="Testo estratto"></textarea><button type="button" class="button subtle" id="reanalyze-import">Rielabora testo</button></details>
+      <section id="import-review" hidden><div class="import-review-head"><h3 id="import-result-count">Ricette trovate</h3><button class="text-button" type="button" id="import-select-all">Seleziona tutte</button></div><p class="import-help">Apri le anteprime, controlla allergeni, tempi e quantità. Il senza glutine va confermato nella scheda della singola ricetta.</p><div id="import-results"></div><label class="import-check import-confirm"><input id="import-confirmed" type="checkbox"> Ho verificato le ricette selezionate.</label><div class="dialog-actions"><button class="button primary" id="save-import" type="button" disabled>Salva selezionate</button></div></section>
+    </div>
+  </dialog>
   <dialog id="editor">
     <form id="recipe-form">
       <div class="dialog-head"><h2 id="editor-title">Nuova ricetta</h2><button class="icon-button" type="button" id="close-editor" aria-label="Chiudi">×</button></div>
