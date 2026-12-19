@@ -3414,5 +3414,180 @@ window.RECIPE_SEED = [
     ],
     "createdAt": "2026-12-19T01:06:27Z",
     "cookMax": 22
+  },
+  {
+    "id": "mozzarella-vegana-bocconcini",
+    "title": "Mozzarella vegana fatta in casa – bocconcini filanti",
+    "description": "Bocconcini di anacardi e yogurt vegetale, cremosi, compatti a freddo e pensati per fondere in cottura. Ricetta di Sam Turnbull, adattata a circa sei bocconcini, da usare in caprese, pizza e ripieni.",
+    "category": "Altro",
+    "diet": "Vegana",
+    "glutenFree": true,
+    "difficulty": "Media",
+    "servings": 6,
+    "prep": 15,
+    "cook": 5,
+    "rest": 15,
+    "image": "assets/mozzarella-vegana-bocconcini.webp",
+    "ingredients": [
+      {
+        "amount": 70,
+        "unit": "g",
+        "name": "anacardi crudi non salati"
+      },
+      {
+        "amount": 120,
+        "unit": "g",
+        "name": "yogurt di soia bianco non zuccherato e senza glutine"
+      },
+      {
+        "amount": 120,
+        "unit": "ml",
+        "name": "acqua per la base"
+      },
+      {
+        "amount": 40,
+        "unit": "ml",
+        "name": "olio di cocco raffinato, non vergine"
+      },
+      {
+        "amount": 1.5,
+        "unit": "cucchiai",
+        "name": "amido di tapioca senza glutine (circa 12 g)"
+      },
+      {
+        "amount": 0.5,
+        "unit": "cucchiaio",
+        "name": "lievito alimentare in fiocchi senza glutine"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaino",
+        "name": "carragenina kappa alimentare senza glutine (ometti nella variante agar)"
+      },
+      {
+        "amount": 1.5,
+        "unit": "cucchiaini",
+        "name": "agar agar in polvere senza glutine (solo in alternativa alla carragenina)"
+      },
+      {
+        "amount": 0.25,
+        "unit": "cucchiaino",
+        "name": "sale per la base"
+      },
+      {
+        "amount": 500,
+        "unit": "ml",
+        "name": "acqua fredda per la salamoia"
+      },
+      {
+        "amount": 1,
+        "unit": "cucchiaio",
+        "name": "sale per la salamoia"
+      },
+      {
+        "amount": 0.5,
+        "unit": "cucchiaino",
+        "name": "acido citrico alimentare (facoltativo, per la salamoia)"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "ghiaccio per la salamoia"
+      }
+    ],
+    "steps": [
+      "Ammorbidisci gli anacardi: mettili in un pentolino coperti d’acqua, lessali per circa 10 minuti, poi scolali e sciacquali. Se hai un frullatore molto potente puoi anche omettere il passaggio, secondo la ricetta originale.",
+      "Prepara la base. Frulla gli anacardi con lo yogurt, 120 ml d’acqua, l’olio di cocco precedentemente fuso, la tapioca, il lievito alimentare, la carragenina kappa e il sale. Lavora per almeno 1–2 minuti, raschiando le pareti del frullatore se necessario, fino a ottenere una crema completamente liscia. Se usi l’agar agar, leggine prima le indicazioni nel passaggio successivo.",
+      "Variante con agar agar: non aggiungere carragenina. Frulla la base con soltanto metà dell’acqua prevista (60 ml per la dose originale di sei bocconcini). In un pentolino sciogli nell’altra metà l’agar in polvere, porta a pieno bollore mescolando per 1–2 minuti, finché forma un gel fluido, quindi incorpora la base frullata. Procedi con la cottura mescolando continuamente. Le due alternative non vanno utilizzate insieme.",
+      "Prepara la salamoia prima di scaldare il composto: in una ciotola sciogli il sale (e l’eventuale acido citrico) nei 500 ml d’acqua fredda e aggiungi abbondante ghiaccio. Tienila vicino ai fornelli, insieme a un porzionatore da gelato o due cucchiai leggermente unti.",
+      "Scalda il composto in un pentolino a fuoco medio, mescolando ininterrottamente con una spatola e staccando il fondo. Dopo pochi minuti si addenserà: la consistenza deve diventare lucida, collosa ed elastica. Continua a mescolare per 1–2 minuti dopo che ha iniziato a filare; se si colora troppo, riduci la fiamma. Il tempo dipende dal fornello.",
+      "Togli dal fuoco e, lavorando subito con il porzionatore, preleva sei quantità simili di composto caldo direttamente nella salamoia ghiacciata. Non maneggiare la crema calda con le mani. Lascia rassodare almeno 15 minuti, finché i bocconcini sono freddi e compatti al tatto.",
+      "Servili ben scolati, tagliati a fette in una caprese oppure a pezzetti nelle ricette da cuocere. Per un ripieno filante prova a scaldarne un piccolo pezzo: il comportamento in cottura dipende dagli ingredienti e dalla consistenza raggiunta."
+    ],
+    "ahead": "Conservali immersi nella salamoia in un contenitore chiuso in frigorifero. Puoi prepararli il giorno precedente: scolali e tamponali delicatamente prima di usarli sulla pizza o dentro un ripieno.",
+    "tips": [
+      "La tapioca crea l’elasticità: non sostituirla con fecola o amido di mais se vuoi un effetto filante. La carragenina kappa alimentare è la variante preferita dall’autrice; l’agar è un’alternativa ma può cambiare la consistenza e la fusione.",
+      "L’olio di cocco raffinato ha sapore più neutro di quello vergine. Usa anacardi semplici e controlla ingredienti e possibili contaminazioni dei prodotti confezionati, in particolare se devi evitare pinoli o glutine.",
+      "Per sei bocconcini le quantità sono la metà di quelle della fonte; le misure metriche sono indicative. Fonte: Sam Turnbull, It Doesn’t Taste Like Chicken – Vegan Bocconcini (Homemade Mozzarella Balls), https://itdoesnttastelikechicken.com/vegan-bocconcini-homemade-mozzarella-balls/"
+    ],
+    "createdAt": "2026-12-19T01:14:22Z",
+    "servingLabel": "bocconcini",
+    "cookMax": 10
+  },
+  {
+    "id": "hummus-ceci-tahina",
+    "title": "Hummus di ceci fatto in casa",
+    "description": "Crema di ceci e tahina, vellutata e saporita, con limone, aglio e olio extravergine di oliva. Ottima da spalmare o da servire con verdure croccanti e pane.",
+    "category": "Antipasto",
+    "diet": "Vegana",
+    "glutenFree": true,
+    "difficulty": "Facile",
+    "servings": 2,
+    "prep": 15,
+    "cook": 0,
+    "rest": 0,
+    "image": "assets/hummus-ceci-tahina.webp",
+    "ingredients": [
+      {
+        "amount": 240,
+        "unit": "g",
+        "name": "ceci già cotti e scolati, senza glutine"
+      },
+      {
+        "amount": 40,
+        "unit": "g",
+        "name": "tahina pura di sesamo senza glutine"
+      },
+      {
+        "amount": 25,
+        "unit": "ml",
+        "name": "succo di limone"
+      },
+      {
+        "amount": 1,
+        "unit": "spicchio",
+        "name": "aglio (piccolo)"
+      },
+      {
+        "amount": 20,
+        "unit": "ml",
+        "name": "olio extravergine di oliva"
+      },
+      {
+        "amount": 30,
+        "unit": "ml",
+        "name": "acqua molto fredda",
+        "amountMax": 60
+      },
+      {
+        "amount": 0.5,
+        "unit": "cucchiaino",
+        "name": "cumino in polvere senza glutine (facoltativo)"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "sale"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "prezzemolo fresco e qualche cecio intero per decorare"
+      }
+    ],
+    "steps": [
+      "Scola e sciacqua molto bene i ceci. Se sono particolarmente sodi, per una crema ancora più vellutata puoi farli sobbollire in acqua per altri 10–15 minuti, finché molto teneri; scolali bene. Tieni da parte qualche cecio per decorare. Non è indispensabile togliere tutte le pellicine se frulli a sufficienza.",
+      "Metti nel mixer la tahina e il succo di limone. Frulla per circa 30–60 secondi, poi raschia le pareti e frulla di nuovo: la tahina diventerà chiara e cremosa.",
+      "Unisci i ceci, l’aglio (inizia con mezzo spicchio se preferisci un gusto delicato), metà dell’olio EVO, il cumino facoltativo e un pizzico di sale. Frulla per uno o due minuti, fino a ottenere una crema omogenea.",
+      "Mentre frulli, aggiungi gradualmente l’acqua molto fredda, un cucchiaio alla volta, fino alla consistenza che preferisci. Non versarla tutta subito; potrebbe non servirne tutta. Continua a frullare finché l’hummus sarà liscio e vellutato. Assaggia e correggi con limone o sale se necessario.",
+      "Distribuisci l’hummus in una ciotola larga: crea un solco a spirale con il dorso di un cucchiaio, versa l’olio rimasto al centro e completa con i ceci tenuti da parte, prezzemolo tritato e, se gradito, un pizzico di cumino. Servi con bastoncini di verdure, pane o pita. Per mantenere la ricetta senza glutine, scegli pane o pita senza glutine."
+    ],
+    "ahead": "Puoi prepararlo il giorno prima e conservarlo coperto in frigorifero. Mescolalo prima di servirlo; se si è addensato, aggiungi un cucchiaio d’acqua fredda e regola il sale. Aggiungi olio e decorazioni al momento.",
+    "tips": [
+      "La tahina è crema di semi di sesamo: scegli quella composta da sesamo puro, agitala prima di misurarla e verifica l’assenza di pinoli negli ingredienti e gli eventuali contatti crociati.",
+      "L’acqua fredda aggiunta poco per volta e una frullatura prolungata danno una consistenza più soffice.",
+      "Per il filtro senza glutine controlla ceci, tahina, cumino e qualsiasi prodotto trasformato; evita contaminazioni e accompagna con verdure o pane senza glutine."
+    ],
+    "createdAt": "2026-12-19T01:14:23Z"
   }
 ];

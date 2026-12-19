@@ -1,4 +1,4 @@
-const VERSION = '18';
+const VERSION = '19';
 const CACHE = 'boccia-ricettario-v'+VERSION;
 const scope = new URL(self.registration.scope);
 const url = path => new URL(path,scope).href;
@@ -43,6 +43,8 @@ const SHELL = [
   'assets/medaglioni-polenta-fonduta.webp',
   'assets/cordon-bleu-seitan.webp',
   'assets/bombette-pizza-filanti.webp',
+  'assets/mozzarella-vegana-bocconcini.webp',
+  'assets/hummus-ceci-tahina.webp',
   'assets/icon-192.png','assets/icon-512.png','assets/icon-maskable.png'
 ];
 self.addEventListener('install', event => {
