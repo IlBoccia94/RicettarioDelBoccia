@@ -9,17 +9,17 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
-  <link rel="stylesheet" href="styles.css?v=21">
-  <script defer src="recipes.js?v=21"></script>
-  <script defer src="planner.js?v=21"></script>
-  <script defer src="app.js?v=21"></script>
-  <script defer src="workspace.js?v=21"></script>
-  <script defer src="sync-core.js?v=21"></script>
-  <script defer src="sync-config.js?v=21"></script>
-  <script defer src="sync.js?v=21"></script>
+  <link rel="stylesheet" href="styles.css?v=22">
+  <script defer src="planner.js?v=22"></script>
+  <script defer src="catalog-cache.js?v=22"></script>
+  <script defer src="app.js?v=22"></script>
+  <script defer src="workspace.js?v=22"></script>
+  <script defer src="sync-core.js?v=22"></script>
+  <script defer src="sync-config.js?v=22"></script>
+  <script defer src="sync.js?v=22"></script>
 </head>
 <body>
-  <header class="topbar">
+  <header class="topbar" inert>
     <div class="top-inner">
       <a class="brand" href="#" aria-label="Ricettario del Boccia, tutte le ricette"><span class="logo">B<span>✳</span></span><span>Il Ricettario<small>DEL BOCCIA</small></span></a>
       <nav aria-label="Navigazione principale"><button class="nav-button active" id="nav-all">Ricette</button><button class="nav-button" id="nav-favorites">♡ Preferiti</button><button class="nav-button" id="nav-menus">Menu</button><button class="nav-button" id="nav-shopping">Spesa</button></nav>
@@ -28,7 +28,7 @@
   </header>
   <main id="main">
     <div class="sync-strip"><span id="sync-status" class="sync-status" role="status"><span class="sync-dot"></span><span id="sync-message">Avvio sincronizzazione…</span></span><button class="text-button" type="button" id="sync-now">Sincronizza ora</button><button class="button subtle" type="button" id="sync-resolve" hidden>Risolvi conflitto</button></div>
-    <section id="catalog">
+    <section id="catalog" inert>
       <div class="heading"><div><p class="eyebrow">LA TUA COLLEZIONE</p><h1>In cucina, <em>con Boccia.</em></h1><p class="intro">Le ricette da provare, da ricordare e da rifare.</p></div><div class="catalog-actions"><button class="button subtle" id="install" hidden>Installa app</button><button class="button subtle" id="refresh-app">↻ Aggiorna</button><button class="button subtle" id="export-data">Esporta</button><button class="button subtle" id="import-data">Importa</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div>
       <div class="filter-panel">
         <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Cerca ricetta o ingrediente..." aria-label="Cerca ricetta o ingrediente"></label>

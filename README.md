@@ -1,8 +1,8 @@
 # Il Ricettario del Boccia
 
-Un ricettario personale in italiano, responsive e installabile come **PWA**. Le ricette iniziali sono la millefoglie vegana di patate e funghi e i tartufini vegani alla Nocciolata Dark, con foto illustrative.
+PWA personale in italiano, con catalogo condiviso, ricerca, filtri multipli, preferiti, menu, lista della spesa, modalità cucina e timer.
 
-## Avvio
+## Avvio e pubblicazione
 
 Non serve alcun framework né build. Dalla radice del progetto:
 
@@ -10,52 +10,50 @@ Non serve alcun framework né build. Dalla radice del progetto:
 python3 -m http.server 8080
 ```
 
-Aprire http://localhost:8080. Si può anche aprire index.html direttamente, ma l'installazione e l'uso offline tramite service worker richiedono HTTPS o localhost.
+Aprire http://localhost:8080. HTTPS o localhost sono necessari per installare la PWA e usare il service worker. GitHub Pages pubblica il ramo main, cartella root. Per distribuire una modifica all'interfaccia, incrementare la VERSION in sw.js e aggiornare i parametri v in index.html. Per modificare o aggiungere ricette **non occorre più un commit**.
 
-## GitHub Pages
+## Dati e sincronizzazione — versione 22
 
-In Settings → Pages, selezionare **Deploy from a branch**, ramo **main**, cartella **/ (root)**, quindi salvare. Attendere la pubblicazione. Su Android/Chrome, usare “Installa app” o il menu del browser; su iOS, Safari → Condividi → Aggiungi alla schermata Home. Il sito è predisposto per un sottopercorso GitHub Pages.
+Supabase è l'unica fonte autorevole. L'app non carica più alcun catalogo JavaScript iniziale. Le 47 ricette (incluse le personalizzazioni già sincronizzate), preferiti, menu e lista della spesa sono stati migrati nel progetto Club42-Quiz. Tutte le tabelle sono isolate per prefisso ricettario_:
 
-## Funzioni
+| Tabella | Contenuto |
+|---|---|
+| ricettario_recipes | Ricette e metadati, ingredienti, procedimento e consigli JSONB; percorso foto |
+| ricettario_recipe_ids | Identità stabili e tombstone per le ricette eliminate |
+| ricettario_categories | Tipologie |
+| ricettario_recipe_categories | Relazione molti-a-molti ordinata |
+| ricettario_favorites | Preferiti |
+| ricettario_menus / ricettario_menu_recipes | Menu, ricette ordinate, porzioni |
+| ricettario_shopping_entries / ricettario_shopping_manual / ricettario_shopping_checks | Spesa, voci manuali e spunte |
+| ricettario_catalog_meta | Revisione incrementale e ultimo aggiornamento |
 
-- Ricerca per nome, ingredienti e indicazione senza glutine; filtri per categoria, alimentazione (compreso Senza glutine), difficoltà e tempo totale; ordinamento.
-- Schede con preparazione, cottura, riposo, porzioni, ingredienti, passaggi, consigli e preparazione anticipata.
-- Quantità ricalcolate al variare delle porzioni, checklist, preferiti, stampa.
-- Creazione, modifica, eliminazione delle ricette e import/export JSON.
-- Installazione PWA (browser compatibile), offline dopo la prima apertura online e l'attivazione del service worker.
+Le RPC ricettario_get_catalog e ricettario_apply_catalog leggono/scrivono una rappresentazione del catalogo, in SQL con security invoker. La scrittura è atomica con controllo della revisione; le modifiche dirette alle tabelle incrementano la revisione tramite trigger. Il merge a tre vie conserva le modifiche indipendenti e chiede una scelta per quelle incompatibili sulla stessa voce. Polling ogni 10 secondi quando l'app è visibile, oltre a riapertura, ritorno online e salvataggio.
 
-**Persistenza:** preferiti, checklist e ricette aggiunte/modificate dall'interfaccia sono salvati in localStorage sul singolo browser/dispositivo, non nel repository. Esportare un backup prima di cancellare i dati del browser o cambiare dispositivo. I backup preservano ricette e preferiti; i progressi della checklist sono locali. Le foto HTTPS esterne possono richiedere connessione; gli asset incorporati sono disponibili offline.
+**Offline:** dopo il primo download online, IndexedDB conserva il catalogo completo, la baseline di sincronizzazione, i dati locali e le modifiche ancora da inviare. Un journal locale protegge le scritture prima del commit IndexedDB (o funziona da fallback se IndexedDB non è disponibile). Il service worker conserva HTML, CSS, JS e le 47 immagini originali. Foto esterne potrebbero richiedere rete. Timer e checklist di cucina rimangono personali. Se il browser cancella i propri dati, le modifiche non ancora inviate possono andare perdute; esportare un backup quando necessario.
 
-## Aggiungere ricette condivise
+**Accesso diretto:** per scelta del proprietario, non c'è autenticazione. Chiunque raggiunga l'endpoint del ricettario può leggere e modificare i suoi dati. La chiave nel client è esclusivamente publishable. Non usare dati sensibili. Nessuna autorizzazione o tabella Quiz è stata cambiata.
 
-Modificare l'array `window.RECIPE_SEED` in `recipes.js` tramite commit. Ogni ricetta ha ID stabile, titolo, descrizione, categoria, alimentazione, difficoltà, porzioni, tempi in minuti, foto, ingredienti strutturati, procedimento e note. Gli ingredienti con amount null sono "q.b.". Per gli intervalli si può impostare amountMax (opzionale); servingsMax, cookMax e restMax permettono di indicare rese e tempi di cottura e riposo variabili, servingLabel personalizza l’unità delle porzioni. Le modifiche locali a una ricetta prevalgono sulla versione del repository sul dispositivo.
+## Migrazione storica
 
-Per distribuire una nuova versione, incrementare VERSION in `sw.js` e usare lo stesso numero nei parametri v di styles.css, recipes.js e app.js in `index.html`. I file vengono rivalidati quando online e conservati per l’uso offline; il pulsante Aggiorna controlla una nuova versione senza cancellare i dati locali.
+- supabase/ricettario-shared.sql: schema v21 storico.
+- supabase/ricettario-relational.sql: schema relazionale v22.
+- supabase/ricettario-cutover.sql: migrazione atomica e verificata delle ricette originali e delle variazioni condivise; contiene il seed congelato solo come materiale di migrazione/backup, non è caricato dall'app. Non rieseguire sul database già migrato.
+- ricettario_shared_state è conservata come copia storica in sola lettura per anon. ricettario_legacy_seed permette ai dispositivi v21 di migrare eventuali personalizzazioni locali non ancora condivise. La vecchia chiave localStorage non viene sovrascritta. Aggiornare le installazioni v21 prima di apportare nuove modifiche.
 
-Il campo opzionale booleano `glutenFree` identifica ricette senza glutine, indipendentemente da `diet`. La spunta è disponibile nell’editor ed è inclusa nei backup JSON. Le vecchie ricette locali mantengono le proprie modifiche: l’indicazione viene ereditata dal catalogo solo se ingredienti e istruzioni coincidono con una versione verificata. Per persone celiache servono prodotti trasformati con dicitura senza glutine e precauzioni contro contaminazioni, anche quando una ricetta è contrassegnata.
+## Funzionamento
 
-## Versione 20 — menu, spesa e modalità cucina
+Le ricette hanno ID stabili, titoli, più categorie, alimentazione, difficoltà, porzioni, tempi in minuti, foto, ingredienti strutturati, procedimento e note. Gli ingredienti con amount null sono q.b.; amountMax, servingsMax, cookMax e restMax permettono intervalli. glutenFree è una proprietà indipendente. Per celiaci verificare prodotti e contaminazioni.
 
-- Ogni ricetta può appartenere a più tipologie; le 47 ricette iniziali sono state revisionate. Il nuovo filtro **Preparazione di base** identifica hummus e mozzarella vegana. Le tipologie, l'alimentazione, la difficoltà e il tempo sono multiselezione. Nello stesso gruppo le scelte si sommano (OR); fra gruppi si combinano (AND). «Senza glutine» è un requisito aggiuntivo indipendente. I tempi sono fasce non sovrapposte.
-- La spesa aggrega ingredienti con lo stesso nome e unità compatibili, ridimensiona le quantità in base alle porzioni, conserva gli intervalli e separa ingredienti diversi. Le ricette già aggiunte vengono aggiornate, non duplicate. Sono disponibili voci manuali, spunte e copia delle voci mancanti. I reparti sono indicativi.
-- I menu hanno un nome, ricette ordinate, quantità e orario indicativo del servizio. La cronologia calcola quando cominciare ogni ricetta dal suo tempo totale: non pianifica automaticamente attrezzature o sovrapposizioni.
-- La modalità cucina offre un passaggio alla volta, checklist persistente, ingredienti citati (indicativi), elenco completo, preparazione con schermo acceso quando supportato e un timer regolabile. Il timer usa un orario di scadenza, ma l'avviso non è garantito quando l'app è chiusa o sospesa.
-- Menu e spesa vengono salvati in memoria locale e inclusi nei backup JSON. I vecchi backup rimangono importabili; le categorie legacy sono migrate senza sovrascrivere le scelte esplicite. I dati personali non sono sincronizzati automaticamente fra dispositivi.
+Le tipologie e i filtri nello stesso gruppo si sommano (OR); fra gruppi si combinano (AND). Senza glutine è un requisito aggiuntivo. La spesa aggrega ingredienti e unità compatibili. I menu calcolano l'orario indicativo di inizio preparazione, senza pianificare attrezzature. La modalità cucina offre checklist e timer con scadenza, ma l'avviso non è garantito a PWA sospesa o chiusa.
 
-Test: `node tests/gluten-free.cjs`, `node tests/planner.cjs`; per lo smoke test Playwright, avviare un server statico sulla porta 8765 e usare `node tests/smoke.cjs`.
+## Test
 
-## Versione 21 — sincronizzazione Supabase (predisposizione)
+```bash
+node tests/gluten-free.cjs
+node tests/planner.cjs
+node tests/sync.cjs
+# smoke browser, con backend simulato e server statico sulla porta 8765
+node tests/smoke.cjs
+```
 
-La raccolta condivisa sincronizza modifiche/aggiunte/eliminazioni delle ricette, preferiti, menu e lista della spesa. Non sono sincronizzati i timer e le checklist della modalità cucina, che rimangono personali. Il catalogo iniziale continua ad essere distribuito da GitHub Pages; solo personalizzazioni e dati dell'utente risiedono sul database.
-
-L'applicazione è deliberatamente ad accesso diretto: nessun account o link privato. Chiunque raggiunga il sito e il suo endpoint può leggere e aggiornare questa raccolta. Non inserire dati riservati. Il client usa esclusivamente una chiave Supabase pubblicabile. Non inserire mai chiavi secret/service_role nel codice.
-
-### Attivazione (prima della pubblicazione)
-
-1. Nel progetto Supabase Club42-Quiz applicare `supabase/ricettario-shared.sql` dal SQL Editor o mediante una migrazione. Non eseguire su altri progetti. La migrazione crea esclusivamente oggetti con prefisso ricettario e assegna ad anon SELECT/UPDATE della sola riga del ricettario, senza modificare altre tabelle, ruoli o impostazioni globali.
-2. Verificare che anon possa leggere e aggiornare solo il payload della riga, che INSERT/DELETE non siano consentiti e che l'aggiornamento incrementi la revisione. Verificare i permessi e il Data API prima di pubblicare.
-3. Controllare che il file `sync-config.js` contenga l'URL del progetto approvato e la sola chiave publishable, quindi pubblicare la PWA.
-
-L'app controlla le modifiche ogni 10 secondi quando è attiva, e sincronizza anche al ritorno online. La prima connessione unisce i dati già presenti nel dispositivo senza sostituire automaticamente le personalizzazioni. Il merge a tre vie e la revisione incrementale (optimistic locking) evitano la perdita delle modifiche indipendenti. Se la stessa voce viene modificata in modo incompatibile da due dispositivi, l'app presenta le due opzioni e attende la scelta dell'utente. Il salvataggio locale e il backup funzionano anche senza connessione.
-
-Test di logica e simulazione a due client: `node tests/sync.cjs`. La migrazione e i test REST sul database reale devono essere verificati prima del deploy in produzione.
+Il fixture dei test deriva dalla migrazione SQL congelata, non dal catalogo runtime. I test browser non scrivono nel database di produzione.

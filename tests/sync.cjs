@@ -1,8 +1,8 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 const x={window:{},Intl};vm.createContext(x);
-for(const f of ['planner.js','recipes.js','sync-core.js'])vm.runInContext(read(f),x);
-const core=x.window.SyncCore,seed=x.window.RECIPE_SEED;
+for(const f of ['planner.js','sync-core.js'])vm.runInContext(read(f),x);
+const core=x.window.SyncCore,seed=require("./fixture.cjs");
 const plain=v=>JSON.parse(JSON.stringify(v));
 const A=plain(seed[0]),B=plain(seed[1]);
 const base=core.empty();
@@ -24,33 +24,34 @@ assert.equal(core.merge(base,snap([],[],{shopping:{entries:[{recipeId:A.id,porti
 // Run the browser sync controller against a mock CAS backend, two independent devices.
 const backend={revision:0,payload:plain(base),patchRace:null,requests:0};
 function device(initial){
-  const elements=new Map();const $=id=>{if(!elements.has(id))elements.set(id,{hidden:true,open:false,dataset:{},textContent:'',disabled:false,close(){this.open=false;},showModal(){this.open=true;},contains(){return false;}});return elements.get(id);};
+  const elements=new Map();const $=id=>{if(!elements.has(id))elements.set(id,{hidden:true,open:false,dataset:{},textContent:'',disabled:false,close(){this.open=false;},showModal(){this.open=true;},contains(){return false;},removeAttribute(){}});return elements.get(id);};
   $('catalog').hidden=false;
-  const state={...plain(initial),checks:{},syncBase:null};
-  const document={visibilityState:'hidden',activeElement:null,addEventListener(){}};
-  const window={SyncCore:core,RICETTARIO_SYNC_CONFIG:{url:'https://mock.invalid',publishableKey:'mock'},addEventListener(){}};
-  const nav={onLine:true};
+  const state={...plain(initial),catalogReady:true,checks:{},syncBase:null};
+  const document={visibilityState:'hidden',activeElement:null,addEventListener(){},querySelector(){return null;}};
+  const window={CatalogCache:{load:async()=>state},SyncCore:core,RICETTARIO_SYNC_CONFIG:{url:'https://mock.invalid',publishableKey:'mock'},addEventListener(){}};
+  const nav={onLine:false};
   const ctx={window,document,navigator:nav,$,state,tools:x.window.RecipeTools,isRecipe:r=>!!r&&r.title&&r.id,STORAGE_KEY:'test',
-    selectedId:null,recipes:()=>[],renderCatalog(){},renderDetail(){},catalog(){},save(){return true;},safeText:s=>String(s),
+    hydrate:x=>x,openRoute(){},selectedId:null,recipes:()=>[],renderCatalog(){},renderDetail(){},catalog(){},save(){return true;},safeText:s=>String(s),
     setTimeout:()=>0,clearTimeout(){},setInterval(){},AbortController,console,
     fetch:async(url,options)=>{
       backend.requests++;
       if(!nav.onLine)throw Error('offline');
-      const current=()=>[{revision:backend.revision,payload:plain(backend.payload)}];
+      const current=()=>({revision:backend.revision,payload:plain(backend.payload)});
       let rows;
-      if(options.method==='PATCH'){
+      if(url.endsWith('ricettario_apply_catalog')){
         if(backend.patchRace){backend.patchRace();backend.patchRace=null;}
-        const expected=Number(url.match(/revision=eq\.(\d+)/)[1]);
-        if(expected!==backend.revision)rows=[];
+        const expected=JSON.parse(options.body).expected_revision;
+        if(expected!==backend.revision)rows=null;
         else{backend.payload=JSON.parse(options.body).payload;backend.revision++;rows=current();}
       } else rows=current();
       return {ok:true,json:async()=>rows};
     }};
-  vm.createContext(ctx);vm.runInContext(read('sync.js'),ctx);document.visibilityState='visible';
-  return {state,nav,$,run:()=>window.RecipeSync.run(true)};
+  vm.createContext(ctx);vm.runInContext(read('sync.js'),ctx);
+  return {state,nav,$,run:async()=>{await new Promise(r=>setImmediate(r));document.visibilityState='visible';await window.RecipeSync.run(true);await new Promise(r=>setImmediate(r));}};
 }
 (async()=>{
   const d1=device(snap([A],[A.id])),d2=device(base);
+  await new Promise(r=>setImmediate(r));d1.nav.onLine=true;d2.nav.onLine=true;
   await d1.run();assert.equal(backend.payload.overrides.length,1);
   await d2.run();assert.equal(d2.state.overrides[0].title,A.title);assert.deepEqual(plain(d2.state.favorites),[A.id]);
   d1.nav.onLine=false;d1.state.overrides.push(B);await d1.run();assert.equal(d1.$('sync-status').dataset.state,'offline');assert.equal(backend.payload.overrides.length,1);

@@ -1,10 +1,11 @@
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.join(__dirname,'..'),read=name=>fs.readFileSync(path.join(root,name),'utf8');
 const ctx={window:{},localStorage:{getItem:()=>null},Intl,console};vm.createContext(ctx);
-vm.runInContext(read('recipes.js'),ctx);
+ctx.fixture=require('./fixture.cjs');
 vm.runInContext(read('planner.js'),ctx);
 vm.runInContext(read('app.js').split('const FILTERS=')[0],ctx);
 const evaluate=source=>vm.runInContext(source,ctx);
+evaluate('seed=fixture;state.overrides=fixture');
 assert(evaluate('seed.every(isRecipe)'));
 assert.equal(evaluate('seed.length'),47);
 assert.equal(evaluate("recipes().filter(r=>matchesDiet(r,'Senza glutine')).length"),13);
@@ -35,37 +36,24 @@ const olive=JSON.parse(evaluate("JSON.stringify(seed.find(r=>r.id==='olive-crocc
 const oldOlive={...olive,category:'Antipasto',description:'Nota personalizzata'};delete oldOlive.categories;
 const other=JSON.parse(evaluate('JSON.stringify(seed[0])'));
 const legacy={overrides:[oldOlive,other],removed:['tartufini-vegani-nocciolata-dark'],favorites:[olive.id],checks:{[olive.id]:{ingredients:[0],steps:[1]}}};
-function launchWithStorage(initial){
- let raw=JSON.stringify(initial);
- const local={window:{},localStorage:{getItem:()=>raw,setItem:(key,value)=>{raw=value;}},Intl,console};vm.createContext(local);
- vm.runInContext(read('recipes.js'),local);
- vm.runInContext(read('planner.js'),local);
- vm.runInContext(read('app.js').split('const FILTERS=')[0],local);
- return {evaluate:source=>vm.runInContext(source,local),stored:()=>JSON.parse(raw)};
+const migrated=migratedLegacy(legacy);
+function migratedLegacy(input){
+ const raw=JSON.stringify(input),local={window:{},localStorage:{getItem:()=>raw},Intl,console,fixture:require('./fixture.cjs')};vm.createContext(local);
+ vm.runInContext(read('planner.js'),local);vm.runInContext(read('app.js').split('const FILTERS=')[0],local);
+ const ev=source=>vm.runInContext(source,local);
+ ev('seed=fixture;state=hydrate(legacyData);state.overrides=migrateCatalogRecipes(state.overrides,legacyData.catalogMigration)');
+ return {evaluate:ev,stored:()=>JSON.parse(ev('JSON.stringify(state)'))};
 }
-const migrated=launchWithStorage(legacy),saved=migrated.stored();
+const saved=migrated.stored();
 assert.equal(migrated.evaluate("recipes().find(r=>r.id==='olive-croccanti-panatura-vegana').category"),'Snack');
-assert.equal(saved.catalogMigration,2);
-assert.deepEqual(saved.overrides,[{...oldOlive,category:'Snack',categories:['Snack']},other]);
 assert.deepEqual(saved.removed,legacy.removed);assert.deepEqual(saved.favorites,legacy.favorites);assert.deepEqual(saved.checks,legacy.checks);
-const updatedAgain=launchWithStorage({...saved,overrides:[oldOlive,other]});
+const updatedAgain=migratedLegacy({...saved,overrides:[oldOlive,other]});
 assert.equal(updatedAgain.evaluate("recipes().find(r=>r.id==='olive-croccanti-panatura-vegana').category"),'Antipasto');
 assert.equal(migrated.evaluate("migrateCatalogRecipes([{id:'olive-croccanti-panatura-vegana',category:'Antipasto'}],undefined)[0].category"),'Snack');
 assert.equal(migrated.evaluate("migrateCatalogRecipes([{id:'olive-croccanti-panatura-vegana',category:'Antipasto'}],1)[0].category"),'Antipasto');
-const before={window:{}};vm.createContext(before);
-if(process.env.LEGACY_SEED){
- vm.runInContext(fs.readFileSync(process.env.LEGACY_SEED,'utf8'),before);
- const original=JSON.stringify(before.window.RECIPE_SEED);
- evaluate("state.overrides="+original);
- assert.equal(evaluate("recipes().filter(r=>matchesDiet(r,'Senza glutine')).length"),13);
- assert(evaluate("recipes().find(r=>r.id==='tacos-lenticchie-avocado').ingredients[0].name.includes('mais')"));
- assert(evaluate("state.overrides.find(r=>r.id==='tacos-lenticchie-avocado').ingredients[0].name==='tortillas piccole vegane'"));
- evaluate("state.overrides.find(r=>r.id==='tacos-lenticchie-avocado').ingredients[0].name='tortillas di frumento'");
- assert(!evaluate("matchesDiet(recipes().find(r=>r.id==='tacos-lenticchie-avocado'),'Senza glutine')"));
- assert.equal(evaluate("recipes().find(r=>r.id==='tacos-lenticchie-avocado').ingredients[0].name"),'tortillas di frumento');
-}
 evaluate("state.overrides=[]");
 const rs=JSON.parse(evaluate('JSON.stringify(seed)'));
 for(const r of rs){assert(fs.existsSync(path.join(root,r.image))); assert(read('sw.js').includes(r.image));}
-const html=read('index.html'); assert(html.includes('id="edit-gluten-free"')); assert(html.includes('recipes.js?v=21')); assert(read('sw.js').includes("VERSION = '21'"));
+const html=read('index.html'); assert(html.includes('id="edit-gluten-free"')); assert(!html.includes('recipes.js')); assert(read('sw.js').includes("VERSION = '22'"));
+if(process.env.DB_CATALOG){const db=JSON.parse(fs.readFileSync(process.env.DB_CATALOG,'utf8'));ctx.dbRecipes=db.payload.overrides;assert(evaluate('dbRecipes.every(isRecipe)'));assert.equal(db.payload.overrides.length,47);assert.equal(db.payload.overrides.filter(r=>r.glutenFree===true).length,13);}
 console.log('PASS: schema, 47 ricette, 13 senza glutine, filtro e ricerca, categorie, compatibilità legacy, asset e cache.');

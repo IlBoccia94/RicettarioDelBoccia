@@ -122,5 +122,5 @@
   window.Workspace={route,releaseWake,addShopping,pickMenu,startCooking};
   $('nav-menus').onclick=()=>go('#menu');$('nav-shopping').onclick=()=>go('#spesa');
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){timerTick();requestWake();}});
-  setInterval(timerTick,1000);timerTick();openRoute();
+  setInterval(timerTick,1000);timerTick();
 })();

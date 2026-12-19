@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const ctx={window:{},Intl,console};vm.createContext(ctx);
-for(const f of ['planner.js','recipes.js'])vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'..',f),'utf8'),ctx);
-const T=ctx.window.RecipeTools,seed=ctx.window.RECIPE_SEED;
+for(const f of ['planner.js'])vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'..',f),'utf8'),ctx);
+const T=ctx.window.RecipeTools,seed=require("./fixture.cjs");
 const plain=x=>JSON.parse(JSON.stringify(x));
 assert.equal(seed.length,47);
 assert.equal(seed.filter(r=>r.categories.length>1).length,26);

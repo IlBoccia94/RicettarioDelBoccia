@@ -2,9 +2,43 @@
 (function(){
   const core=window.SyncCore, config=window.RICETTARIO_SYNC_CONFIG;
   const empty=core.empty;
+  function enableCatalog(){
+    document.querySelector('.topbar')?.removeAttribute('inert');
+    $('catalog').removeAttribute('inert');
+    openRoute();
+  }
+  function legacySnapshot(original,delta,migration){
+    // Historical seed comes from the frozen Supabase migration backup only.
+    seed=original;
+    const merged=new Map(original.map(r=>[r.id,r]));
+    const valid=(delta?.overrides||[]).filter(isRecipe);
+    for(const r of migrateCatalogRecipes(valid,migration)){
+      const normalized=withDietMetadata(r,merged.get(r.id));
+      merged.set(r.id,{...normalized,categories:normalized.categories||[normalized.category]});
+    }
+    seed=[];
+    return core.snapshot({...delta,overrides:[...merged.values()]});
+  }
+  async function initialize(remote){
+    if(state.catalogReady)return;
+    if(legacyData){
+      const records=await request('GET','ricettario_legacy_seed?id=eq.1&select=recipes');
+      const original=records[0]?.recipes;
+      if(!Array.isArray(original)||!original.every(isRecipe))throw Error('Backup di migrazione non disponibile');
+      const old=hydrate(legacyData);
+      const local=legacySnapshot(original,old,legacyData.catalogMigration);
+      const base=legacySnapshot(original,old.syncBase||empty(),legacyData.catalogMigration);
+      state.catalogReady=true;
+      applySnapshot(local,base);
+      state.checks=old.checks;state.timer=old.timer;save(false);
+    }else{
+      state.catalogReady=true;applySnapshot(remote,remote);
+    }
+    enableCatalog();
+  }
   const getLocal=()=>core.snapshot(state);
-  const endpoint=config?.url?.replace(/\/$/,'')+'/rest/v1/ricettario_shared_state';
-  let running=false,timer=null,conflict=null,requested=false,lastObserved=getLocal(),lastPoll=0,nextChoice=null;
+  const endpoint=config?.url?.replace(/\/$/,'')+'/rest/v1/';
+  let initialized=false, running=false,timer=null,conflict=null,requested=false,lastObserved=getLocal(),lastPoll=0,nextChoice=null;
   const errorMessage=e=>e?.name==='AbortError'?'Tempo di risposta superato':e?.message||'Connessione non disponibile';
   function status(mode,message){
     $('sync-status').dataset.state=mode;$('sync-message').textContent=message;
@@ -55,13 +89,12 @@
         if(res.status===429)throw Error('Troppe richieste: riproverò più tardi');
         throw Error('Errore database '+res.status);
       }
-      const result=await res.json();if(!Array.isArray(result))throw Error('Risposta del database non valida');
-      return result;
+      return await res.json();
     }finally{clearTimeout(timeout);}
   }
-  function rowData(rows){
-    if(rows.length!==1||!Number.isSafeInteger(rows[0]?.revision)||rows[0].revision<0)throw Error('Raccolta condivisa non disponibile');
-    return {snapshot:validate(rows[0].payload),revision:rows[0].revision};
+  function rowData(row){
+    if(!Number.isSafeInteger(row?.revision)||row.revision<0)throw Error('Raccolta condivisa non disponibile');
+    return {snapshot:validate(row.payload),revision:row.revision};
   }
   function names(items){
     return items.map(x=>{
@@ -81,16 +114,18 @@
   }
   async function run(force=false){
     requested=false;
+    if(!initialized)return;
     if(running){requested=true;return;}
     if(!config?.publishableKey||!config?.url){status('error','Sincronizzazione non configurata');return;}
-    if(!navigator.onLine){status('offline','Offline · modifiche salvate qui');return;}
+    if(!navigator.onLine){status('offline',state.catalogReady?'Offline · modifiche salvate qui':'Prima apertura: collegati a Internet per scaricare il ricettario');return;}
     if(document.visibilityState==='hidden'&&!force)return;
     if(busy()){status('pending','Sincronizzazione in attesa');return;}
     if(conflict&&!force)return;
     running=true;status('working','Sincronizzazione…');lastPoll=Date.now();
     try{
       for(let attempt=0;attempt<3;attempt++){
-        const remote=rowData(await request('GET','?id=eq.1&select=payload,revision,updated_at'));
+        const remote=rowData(await request('POST','rpc/ricettario_get_catalog',{}));
+        if(!state.catalogReady)await initialize(remote.snapshot);
         if(busy())return status('pending','Sincronizzazione in attesa');
         const base=baseline(),local=getLocal();
         let merged=core.merge(base,local,remote.snapshot);
@@ -104,8 +139,8 @@
         }
         const sent=merged.snapshot;
         // A conditional update implements optimistic locking; a stale revision writes zero rows.
-        const pushed=await request('PATCH','?id=eq.1&revision=eq.'+remote.revision+'&select=payload,revision,updated_at',{payload:sent});
-        if(!pushed.length)continue;
+        const pushed=await request('POST','rpc/ricettario_apply_catalog',{expected_revision:remote.revision,payload:sent});
+        if(!pushed)continue;
         const accepted=rowData(pushed);
         // Keep edits made in this tab while the upload was in flight. They will be uploaded next.
         const after=getLocal(),reconciled=core.merge(local,after,accepted.snapshot);
@@ -133,7 +168,7 @@
   }
   function schedule(){
     const local=getLocal();if(core.equal(local,lastObserved))return;lastObserved=local;
-    if(!navigator.onLine){status('offline','Offline · modifiche salvate qui');return;}
+    if(!navigator.onLine){status('offline',state.catalogReady?'Offline · modifiche salvate qui':'Prima apertura: collegati a Internet per scaricare il ricettario');return;}
     if(conflict)return;
     status('pending','Modifiche in attesa');clearTimeout(timer);timer=setTimeout(()=>run(),350);
   }
@@ -148,7 +183,7 @@
   // A second tab can update the same browser storage. Reload its shared state rather than
   // writing an old snapshot over it. Do not disturb an open editor.
   window.addEventListener('storage',e=>{
-    if(e.key!==STORAGE_KEY||!e.newValue||running||busy())return;
+    if(e.key!==STORAGE_KEY||!e.newValue||!state.catalogReady||running||busy())return;
     try{
       const incoming=JSON.parse(e.newValue),shared=validate(core.snapshot(incoming));
       const b=baseline(),l=getLocal(),merged=core.merge(b,l,shared);
@@ -158,5 +193,13 @@
   });
   setInterval(()=>{if(document.visibilityState==='visible'&&!busy())run();},10000);
   window.RecipeSync={schedule,run};
-  run();
+  (async()=>{
+    const cached=await window.CatalogCache.load();
+    if(cached?.catalogReady){
+      try{validate(core.snapshot(cached));if(cached.syncBase)validate(cached.syncBase);Object.assign(state,hydrate(cached));lastObserved=getLocal();enableCatalog();}
+      catch{status('error','Cache non valida: ricaricamento dal database');}
+    }
+    initialized=true;
+    run(true);
+  })();
 })();

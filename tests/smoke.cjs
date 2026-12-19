@@ -1,13 +1,23 @@
 const { chromium }=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
-const seedContext={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../recipes.js'),'utf8'),seedContext);
-const seed=seedContext.window.RECIPE_SEED;
+const seed=require('./fixture.cjs');
 const searchCount=seed.filter(r=>[r.title,r.description,...r.categories,r.diet,...r.ingredients.map(i=>i.name)].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes('aglio')).length;
 const quickCount=seed.filter(r=>r.prep+(r.cookMax??r.cook)+(r.restMax??r.rest)<=60).length;
 (async()=>{
  const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),headless:true,args:['--no-sandbox']});
  const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow'});
+ // Never mutate production: emulate the relational RPC transport in browser tests.
+ const backend={revision:0,payload:{version:1,overrides:seed,removed:[],favorites:[],menus:[],shopping:{entries:[],manual:[],checked:{}}}};
+ await context.route('https://*.supabase.co/rest/v1/**',async route=>{
+   const request=route.request(),url=request.url();
+   let data=backend;
+   if(url.includes('ricettario_apply_catalog')){
+     const body=request.postDataJSON();
+     if(body.expected_revision!==backend.revision)data=null;else{backend.payload=body.payload;backend.revision++;}
+   }else if(url.includes('ricettario_legacy_seed'))data=[{recipes:seed}];
+   await route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(data)});
+ });
  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:8765/');
  const choose=async(id,value)=>{const group=page.locator('#'+id);if(!await group.evaluate(e=>e.open))await group.locator('summary').click();await group.locator('input[value="'+value+'"]').check();await group.locator('summary').click();};
@@ -47,7 +57,7 @@ const quickCount=seed.filter(r=>r.prep+(r.cookMax??r.cook)+(r.restMax??r.rest)<=
  await page.locator('#portion-plus').click();assert.match(await page.locator('[data-qty="0"]').textContent(),/750/);
  await page.locator('[data-check="ingredients"]').first().check();
  await page.locator('[data-check="steps"]').first().check();assert.match(await page.locator('#step-progress').textContent(),/1 \/ 6/);
- await page.reload();assert.equal(await page.locator('[data-check="ingredients"]').first().isChecked(),true);
+ await page.reload();await page.locator('[data-check="ingredients"]').first().waitFor();assert.equal(await page.locator('[data-check="ingredients"]').first().isChecked(),true);
  await page.locator('#reset-checks').click();assert.equal(await page.locator('[data-check="ingredients"]').first().isChecked(),false);
  await page.screenshot({path:'/tmp/ricettario-mobile-detail.png',fullPage:true});
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
@@ -65,7 +75,7 @@ const quickCount=seed.filter(r=>r.prep+(r.cookMax??r.cook)+(r.restMax??r.rest)<=
  assert.equal(await page.locator('.planner-entry').count(),1);
  assert.ok(await page.locator('.shop-item').count()>0);
  await page.locator('[data-shop-key]').first().check();
- await page.reload();assert.equal(await page.locator('[data-shop-key]').first().isChecked(),true);
+ await page.reload();await page.locator('[data-shop-key]').first().waitFor();assert.equal(await page.locator('[data-shop-key]').first().isChecked(),true);
  await page.locator('#manual-name').fill('Mele');await page.locator('#manual-quantity').fill('2');await page.locator('#manual-form button').click();
  assert.equal(await page.getByText('Mele',{exact:true}).count(),1);
  await page.locator('#nav-menus').click();await page.locator('#new-menu-name').fill('Cena test');await page.locator('#create-menu button').click();
