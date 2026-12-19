@@ -61,3 +61,7 @@ Il fixture dei test deriva dalla migrazione SQL congelata, non dal catalogo runt
 ## Versione 23
 
 L'orario del servizio si conferma con Salva orario. I polling senza differenze mantengono le referenze dei menu e non sostituiscono le bozze dei campi.
+
+## Versione 24
+
+La modalità cucina mantiene il Wake Lock già presente; il timer usa un allarme Web Audio generato in locale, con tre note ripetute fino al pulsante Ferma allarme. Si abilita il contesto audio dal gesto Avvia timer. Il suono dipende dal volume multimediale e dal supporto del browser; in caso di blocco audio compare Attiva suono. La PWA sospesa o chiusa non può garantire un allarme in background.

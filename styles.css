@@ -31,3 +31,6 @@
 #sync-conflict{width:min(600px,calc(100vw - 24px));padding:20px}#sync-conflict p{font-size:14px;color:var(--muted)}#sync-conflict-list{max-height:300px;overflow:auto;margin:15px 0}.conflict-item{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.conflict-item small{display:block;color:var(--muted);font-size:12px;margin-top:3px}#sync-conflict .dialog-actions{flex-wrap:wrap}
 @media(max-width:600px){.sync-strip{justify-content:space-between;margin:-9px 0 12px;gap:4px}.sync-status{flex:1;min-width:0}.sync-strip .button{white-space:normal}}
 @media print{.sync-strip{display:none!important}}
+
+#timer-banner .timer-actions{display:flex;flex-direction:column;gap:6px;flex-shrink:0}#timer-banner .timer-actions .button{white-space:nowrap}#timer-banner #timer-sound-status{white-space:normal;margin-top:3px}#timer-banner.timer-finished #timer-count{font-size:clamp(17px,5vw,24px)}
+body:has(#timer-banner.timer-finished:not([hidden])) main{padding-bottom:150px}body:has(#timer-banner.timer-finished:not([hidden])) .cook-bottom{bottom:116px}

@@ -1,6 +1,6 @@
 'use strict';
 (function(){
-  const view=$('workspace'),cooking=$('cooking');
+  const view=$('workspace'),cooking=$('cooking'),alarm=window.createTimerAlarm();
   let activeMenu=null,pendingRecipe=null,step=0,wake=null,wakeRequest=false,cookingActive=false;
   const uid=prefix=>prefix+'-'+(crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2));
   const find=id=>recipes().find(r=>r.id===id);
@@ -93,17 +93,31 @@
   const clock=seconds=>String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
   function timerTick(){
     const banner=$('timer-banner'),timer=state.timer;
-    if(!timer){banner.hidden=true;return;}
-    const remain=Math.max(0,Math.ceil((timer.deadline-Date.now())/1000));
-    if(remain===0&&!timer.finished){timer.finished=true;save();toast('Timer terminato: '+timer.label);if(navigator.vibrate)navigator.vibrate([200,100,200]);}
-    banner.hidden=false;banner.classList.toggle('timer-finished',remain===0);
-    if(!banner.querySelector('#timer-count'))banner.innerHTML='<div><small id="timer-label"></small><strong id="timer-count"></strong></div><button class="button subtle" id="timer-stop">Annulla</button>';
-    $('timer-label').textContent=timer.label;$('timer-count').textContent=remain?clock(remain):'Tempo scaduto!';$('timer-stop').textContent=remain?'Annulla':'Chiudi';$('timer-stop').onclick=()=>{state.timer=null;save();timerTick();};
+    if(!timer){alarm.stop();banner.hidden=true;return;}
+    const remain=Math.max(0,Math.ceil((timer.deadline-Date.now())/1000)),expired=remain===0;
+    if(expired&&!timer.finished){timer.finished=true;save();toast('Timer terminato: '+timer.label);if(navigator.vibrate)navigator.vibrate([200,100,200]);}
+    const ringing=expired&&alarm.start();
+    if(!expired)alarm.stop();
+    banner.hidden=false;banner.classList.toggle('timer-finished',expired);
+    if(!banner.querySelector('#timer-count'))banner.innerHTML='<div><small id="timer-label"></small><strong id="timer-count"></strong><small id="timer-sound-status" hidden></small></div><div class="timer-actions"><button class="button subtle" id="timer-enable-sound" type="button" hidden>Attiva suono</button><button class="button subtle" id="timer-stop" type="button">Ferma timer</button></div>';
+    $('timer-label').textContent=timer.label;$('timer-count').textContent=expired?'Tempo scaduto!':clock(remain);
+    const soundStatus=$('timer-sound-status'),enable=$('timer-enable-sound');
+    soundStatus.hidden=!expired;
+    soundStatus.textContent=ringing?'Allarme sonoro attivo':alarm.supported()?'Suono in attesa di attivazione':'Suono non supportato dal browser';
+    enable.hidden=!expired||ringing||!alarm.supported();
+    enable.onclick=()=>{alarm.unlock().then(()=>timerTick());};
+    $('timer-stop').textContent=expired?'Ferma allarme':'Ferma timer';
+    $('timer-stop').onclick=()=>{alarm.stop();if(navigator.vibrate)navigator.vibrate(0);state.timer=null;save();timerTick();};
   }
   function startTimer(seconds,label){
     if(!Number.isInteger(seconds)||seconds<1||seconds>86400){toast('Inserisci una durata tra 1 secondo e 24 ore.');return;}
     if(state.timer&&state.timer.deadline>Date.now()&&!confirm('Sostituire il timer già in corso?'))return;
+    alarm.stop();if(navigator.vibrate)navigator.vibrate(0);
+    // Unlock the audio context from the actual timer-start gesture; the sound
+    // itself only starts once the timer reaches zero.
+    const unlocked=alarm.unlock();
     state.timer={deadline:Date.now()+seconds*1000,label};save();timerTick();
+    unlocked.then(()=>timerTick());
   }
   function startCooking(r,portions){currentPortions=portions;selectedId=r.id;step=0;go('#cucina/'+r.id);}
   function renderCooking(r){
@@ -111,7 +125,7 @@
     step=Math.max(0,Math.min(r.steps.length-1,step));
     const checks=checkData(r),done=checks.steps.includes(step),suggested=tools.stepTimers(r.steps[step]),ingredients=tools.stepIngredients(r,r.steps[step]);
     const ingredientList=arr=>'<ul class="cook-ingredients">'+arr.map(i=>'<li><b>'+quantity(i,r)+'</b> '+esc(i.name)+'</li>').join('')+'</ul>';
-    cooking.innerHTML='<div class="cook-top"><a class="back" href="#ricetta/'+esc(r.id)+'">← Esci dalla modalità cucina</a><small id="wake-status"></small></div><div class="cook-title"><h2>'+esc(r.title)+'</h2><span class="progress">'+esc(yieldText(r,currentPortions))+'</span></div><progress class="bar" max="'+r.steps.length+'" value="'+checks.steps.filter(n=>Number.isInteger(n)&&n>=0&&n<r.steps.length).length+'"></progress><div class="cook-step panel"><div class="cook-step-head"><span class="eyebrow">PASSAGGIO '+(step+1)+' DI '+r.steps.length+'</span><span class="progress">'+(done?'✓ Completato':'Da completare')+'</span></div><p class="cook-instruction">'+esc(r.steps[step])+'</p>'+(ingredients.length?'<h3>Ingredienti citati (indicativi)</h3>'+ingredientList(ingredients):'')+'<details class="cook-all"><summary>Tutti gli ingredienti</summary>'+ingredientList(r.ingredients)+'</details><div class="cook-timers"><h3>Timer</h3><div class="workspace-actions">'+suggested.map(n=>'<button class="button subtle" data-seconds="'+n+'">◷ '+(n%60===0?minutes(n/60):n+' sec')+'</button>').join('')+'</div><form id="custom-timer" class="inline-form"><label>Minuti<input type="number" id="timer-min" min="0" max="1440" value="5" required></label><label>Secondi<input type="number" id="timer-sec" min="0" max="59" value="0" required></label><button class="button subtle" type="submit">Avvia timer</button></form><small>Il conto alla rovescia continua tra i passaggi. L’avviso è disponibile quando l’app è attiva.</small></div></div><div class="cook-bottom"><button class="button subtle" id="previous-step" '+(step===0?'disabled':'')+'>← Indietro</button><button class="button subtle" id="toggle-step">'+(done?'Annulla spunta':'Spunta')+'</button><button class="button primary" id="next-step">'+(step===r.steps.length-1?'Termina ✓':'Avanti →')+'</button></div>';
+    cooking.innerHTML='<div class="cook-top"><a class="back" href="#ricetta/'+esc(r.id)+'">← Esci dalla modalità cucina</a><small id="wake-status"></small></div><div class="cook-title"><h2>'+esc(r.title)+'</h2><span class="progress">'+esc(yieldText(r,currentPortions))+'</span></div><progress class="bar" max="'+r.steps.length+'" value="'+checks.steps.filter(n=>Number.isInteger(n)&&n>=0&&n<r.steps.length).length+'"></progress><div class="cook-step panel"><div class="cook-step-head"><span class="eyebrow">PASSAGGIO '+(step+1)+' DI '+r.steps.length+'</span><span class="progress">'+(done?'✓ Completato':'Da completare')+'</span></div><p class="cook-instruction">'+esc(r.steps[step])+'</p>'+(ingredients.length?'<h3>Ingredienti citati (indicativi)</h3>'+ingredientList(ingredients):'')+'<details class="cook-all"><summary>Tutti gli ingredienti</summary>'+ingredientList(r.ingredients)+'</details><div class="cook-timers"><h3>Timer</h3><div class="workspace-actions">'+suggested.map(n=>'<button class="button subtle" data-seconds="'+n+'">◷ '+(n%60===0?minutes(n/60):n+' sec')+'</button>').join('')+'</div><form id="custom-timer" class="inline-form"><label>Minuti<input type="number" id="timer-min" min="0" max="1440" value="5" required></label><label>Secondi<input type="number" id="timer-sec" min="0" max="59" value="0" required></label><button class="button subtle" type="submit">Avvia timer</button></form><small>Il conto alla rovescia continua tra i passaggi. Alla scadenza, vibrazione e un allarme sonoro ripetuto; premi Ferma allarme per interromperlo. L’avviso funziona se l’app rimane attiva; non è garantito quando l’app è sospesa o chiusa.</small></div></div><div class="cook-bottom"><button class="button subtle" id="previous-step" '+(step===0?'disabled':'')+'>← Indietro</button><button class="button subtle" id="toggle-step">'+(done?'Annulla spunta':'Spunta')+'</button><button class="button primary" id="next-step">'+(step===r.steps.length-1?'Termina ✓':'Avanti →')+'</button></div>';
     updateWake();requestWake();
     const setDone=value=>{const c=checkData(r);c.steps=value?[...new Set([...c.steps,step])]:c.steps.filter(n=>n!==step);state.checks[r.id]=c;save();};
     $('toggle-step').onclick=()=>{setDone(!done);renderCooking(r);};

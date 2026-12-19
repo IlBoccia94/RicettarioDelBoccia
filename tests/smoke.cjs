@@ -90,7 +90,8 @@ const quickCount=seed.filter(r=>r.prep+(r.cookMax??r.cook)+(r.restMax??r.rest)<=
  await page.locator('a.card-link[href="#ricetta/hummus-ceci-tahina"]').click();await page.locator('#start-cooking').click();
  assert.equal(await page.locator('.cook-instruction').isVisible(),true);await page.locator('#timer-min').fill('0');await page.locator('#timer-sec').fill('1');await page.locator('#custom-timer button').click();
  await page.locator('#next-step').click();assert.match(await page.locator('.cook-step-head').textContent(),/PASSAGGIO 2/);await page.waitForFunction(()=>document.querySelector('#timer-count')?.textContent==='Tempo scaduto!');
- await page.locator('#timer-stop').click();await page.locator('#nav-all').click();
+ assert.equal(await page.locator('#timer-stop').textContent(),'Ferma allarme');
+ await page.locator('#timer-stop').click();assert.equal(await page.locator('#timer-banner').isVisible(),false);await page.locator('#nav-all').click();
  await page.screenshot({path:'/tmp/ricettario-mobile-catalog.png',fullPage:true});
  await page.locator('#new-recipe').click();
  await page.locator('#edit-title').fill('Test ricetta');
