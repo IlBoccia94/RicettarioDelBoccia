@@ -2520,5 +2520,61 @@ window.RECIPE_SEED = [
       "Non inzuppare troppo i biscotti, per mantenere gli strati ben definiti."
     ],
     "createdAt": "2026-12-19T00:45:13Z"
+  },
+  {
+    "id": "porridge-letizia-nocciolata",
+    "title": "Il porridge di Letizia con Nocciolata Dark",
+    "description": "La colazione di Letizia: fiocchi d’avena cremosi, latte vegetale, sciroppo d’agave e cannella, completati a freddo con Nocciolata Dark. Da preparare preferibilmente la sera prima.",
+    "category": "Colazione",
+    "diet": "Vegana",
+    "glutenFree": false,
+    "difficulty": "Facile",
+    "servings": 1,
+    "prep": 5,
+    "cook": 3,
+    "cookMax": 5,
+    "rest": 480,
+    "image": "assets/porridge-letizia.webp",
+    "ingredients": [
+      {
+        "amount": 4,
+        "unit": "cucchiaini abbondanti",
+        "name": "fiocchi d’avena"
+      },
+      {
+        "amount": 2,
+        "unit": "cucchiaini",
+        "name": "sciroppo d’agave"
+      },
+      {
+        "amount": 0.25,
+        "unit": "cucchiaino",
+        "name": "cannella in polvere"
+      },
+      {
+        "amount": 150,
+        "unit": "ml",
+        "name": "latte vegetale"
+      },
+      {
+        "amount": null,
+        "unit": "q.b.",
+        "name": "Nocciolata Bio La Dark Rigoni di Asiago"
+      }
+    ],
+    "steps": [
+      "La sera precedente mescola i fiocchi d’avena con il latte vegetale, lo sciroppo d’agave e la cannella in una ciotola o in un contenitore con coperchio.",
+      "Copri e lascia riposare in frigorifero tutta la notte, così l’avena assorbe il latte e si ammorbidisce.",
+      "Al mattino trasferisci il composto in un pentolino. Scalda a fiamma medio-bassa per 3–5 minuti, mescolando, finché il porridge sarà caldo e cremoso.",
+      "Versa in una ciotola e lascia raffreddare. Attendi almeno 5–10 minuti, o finché non sarà freddo.",
+      "Solo quando il porridge si è raffreddato, aggiungi la Nocciolata Dark sulla superficie, nella quantità che preferisci."
+    ],
+    "ahead": "La versione preferita di Letizia si prepara la sera prima: lascia l’avena a bagno nel latte in frigorifero per tutta la notte (circa 8 ore). Al mattino basta scaldarla. Se non hai preparato l’avena la sera prima, mescola gli ingredienti al mattino e attendi che il composto assorba il latte e si rapprenda prima di scaldarlo.",
+    "tips": [
+      "La Nocciolata si aggiunge solo a porridge raffreddato, non durante la cottura.",
+      "Usa cucchiaini abbondanti per i fiocchi d’avena, come nella ricetta originale di Letizia.",
+      "Il riposo indicato è orientativo: corrisponde a una notte in frigorifero; considera anche il tempo necessario al raffreddamento prima della Nocciolata."
+    ],
+    "createdAt": "2026-12-19T00:34:23Z"
   }
 ];
