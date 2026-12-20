@@ -1,4 +1,4 @@
-const VERSION = '27';
+const VERSION = '28';
 const CACHE = 'boccia-ricettario-v'+VERSION;
 const scope = new URL(self.registration.scope);
 const url = path => new URL(path,scope).href;
@@ -45,7 +45,7 @@ const SHELL = [
   'assets/bombette-pizza-filanti.webp',
   'assets/mozzarella-vegana-bocconcini.webp',
   'assets/hummus-ceci-tahina.webp',
-  'assets/ragu-vegetale-funghi-noci.webp','assets/besciamella-vegana.webp','assets/farinata-ceci.webp',
+  'assets/ragu-vegetale-funghi-noci.webp','assets/besciamella-vegana.webp','assets/farinata-ceci.webp','assets/piadine-fatte-in-casa.webp',
   'assets/icon-192.png','assets/icon-512.png','assets/icon-maskable.png'
 ];
 self.addEventListener('install', event => {
