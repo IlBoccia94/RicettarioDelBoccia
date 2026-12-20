@@ -8,11 +8,12 @@ const quickCount=seed.filter(r=>r.prep+(r.cookMax??r.cook)+(r.restMax??r.rest)<=
  const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),headless:true,args:['--no-sandbox']});
  const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow'});
  // Never mutate production: emulate the relational RPC transport in browser tests.
+ const events=[];
  const backend={revision:0,payload:{version:1,overrides:seed,removed:[],favorites:[],menus:[],shopping:{entries:[],manual:[],checked:{}}}};
  await context.route('https://*.supabase.co/rest/v1/**',async route=>{
    const request=route.request(),url=request.url();
    let data=backend;
-   if(url.includes('ricettario_apply_catalog')){
+   if(url.includes('ricettario_activity_events')){if(request.method()==='POST'){const e=request.postDataJSON();if(!events.some(a=>a.event_id===e.event_id))events.push({...e,sequence:events.length+1});data={};}else data=events;}else if(url.includes('ricettario_apply_catalog')){
      const body=request.postDataJSON();
      if(body.expected_revision!==backend.revision)data=null;else{backend.payload=body.payload;backend.revision++;}
    }else if(url.includes('ricettario_legacy_seed'))data=[{recipes:seed}];

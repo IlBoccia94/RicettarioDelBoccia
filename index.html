@@ -9,30 +9,39 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
-  <link rel="stylesheet" href="styles.css?v=28">
-  <script defer src="planner.js?v=28"></script>
-  <script defer src="catalog-cache.js?v=28"></script>
-  <script defer src="app.js?v=28"></script>
-  <script defer src="timer-alarm.js?v=28"></script>
-  <script defer src="workspace.js?v=28"></script>
-  <script defer src="sync-core.js?v=28"></script>
-  <script defer src="sync-config.js?v=28"></script>
-  <script defer src="sync.js?v=28"></script>
-  <script defer src="importer-core.js?v=28"></script>
-  <script defer src="recipe-import.js?v=28"></script>
+  <link rel="stylesheet" href="styles.css?v=29">
+  <script defer src="planner.js?v=29"></script>
+  <script defer src="catalog-cache.js?v=29"></script>
+  <script defer src="app.js?v=29"></script>
+  <script defer src="timer-alarm.js?v=29"></script>
+  <script defer src="workspace.js?v=29"></script>
+  <script defer src="sync-core.js?v=29"></script>
+  <script defer src="sync-config.js?v=29"></script>
+  <script defer src="intelligence-core.js?v=29"></script>
+  <script defer src="activity.js?v=29"></script>
+  <script defer src="extras.js?v=29"></script>
+  <script defer src="sync.js?v=29"></script>
+  <script defer src="importer-core.js?v=29"></script>
+  <script defer src="recipe-import.js?v=29"></script>
 </head>
 <body>
   <header class="topbar" inert>
     <div class="top-inner">
       <a class="brand" href="#" aria-label="Ricettario del Boccia, tutte le ricette"><span class="logo">B<span>✳</span></span><span>Il Ricettario<small>DEL BOCCIA</small></span></a>
-      <nav aria-label="Navigazione principale"><button class="nav-button active" id="nav-all">Ricette</button><button class="nav-button" id="nav-favorites">♡ Preferiti</button><button class="nav-button" id="nav-menus">Menu</button><button class="nav-button" id="nav-shopping">Spesa</button></nav>
+      <nav aria-label="Navigazione principale"><button class="nav-button active" id="nav-all">Ricette</button><button class="nav-button" id="nav-favorites">✓ Provati</button><button class="nav-button" id="nav-menus">Menu</button><button class="nav-button" id="nav-shopping">Spesa</button></nav>
       <button class="button primary" id="new-recipe"><span aria-hidden="true">＋</span> <span>Nuova ricetta</span></button>
     </div>
   </header>
   <main id="main">
-    <div class="sync-strip"><span id="sync-status" class="sync-status" role="status"><span class="sync-dot"></span><span id="sync-message">Avvio sincronizzazione…</span></span><button class="text-button" type="button" id="sync-now">Sincronizza ora</button><button class="button subtle" type="button" id="sync-resolve" hidden>Risolvi conflitto</button></div>
+    <div class="sync-strip"><span id="sync-status" class="sync-status" role="status"><span class="sync-dot"></span><span id="sync-message">Avvio sincronizzazione…</span><small id="activity-status" aria-live="polite"></small></span><button class="text-button" type="button" id="sync-now">Sincronizza ora</button><button class="button subtle" type="button" id="sync-resolve" hidden>Risolvi conflitto</button></div>
     <section id="catalog" inert>
       <div class="heading"><div><p class="eyebrow">LA TUA COLLEZIONE</p><h1>In cucina, <em>con Boccia.</em></h1><p class="intro">Le ricette da provare, da ricordare e da rifare.</p></div><div class="catalog-actions"><button class="button subtle" id="install" hidden>Installa app</button><button class="button subtle" id="refresh-app" aria-label="Aggiorna app" title="Aggiorna app"><span class="refresh-symbol" aria-hidden="true">↻</span><span class="refresh-label">Aggiorna</span></button><button class="button subtle" id="export-data">Esporta</button><button class="button subtle" id="import-data">Importa backup</button><button class="button primary" id="import-recipes">Importa ricette</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div>
+      <div class="discovery-grid" aria-label="Strumenti del ricettario">
+        <button type="button" class="discovery-button" data-extra="pantry"><span aria-hidden="true">🥕</span><strong>Dispensa del miracolo</strong></button>
+        <button type="button" class="discovery-button" data-extra="dinner"><span aria-hidden="true">🍳</span><strong>Cosa cucino stasera?</strong></button>
+        <button type="button" class="discovery-button" data-extra="menu"><span aria-hidden="true">🍽️</span><strong>Menu senza ritegno</strong></button>
+        <button type="button" class="discovery-button" data-extra="stats"><span aria-hidden="true">🏆</span><strong>Palmarès della forchetta</strong></button>
+      </div>
       <div class="filter-panel">
         <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Cerca ricetta o ingrediente..." aria-label="Cerca ricetta o ingrediente"></label>
         <div class="filters">
@@ -40,10 +49,10 @@
           <details class="multi-filter" id="diet"><summary>Alimentazione <span data-selection>Tutte</span></summary><div class="filter-options"></div></details>
           <details class="multi-filter" id="difficulty"><summary>Difficoltà <span data-selection>Tutte</span></summary><div class="filter-options"></div></details>
           <details class="multi-filter" id="time"><summary>Tempo totale <span data-selection>Qualsiasi</span></summary><div class="filter-options"></div></details>
-          <button class="text-button" id="reset-filters">Azzera</button>
+          <label class="tried-select" id="tried-filter-label">Stato<select id="tried-filter"><option value="">Tutte</option><option value="untried">Da provare</option><option value="tried">Provate</option><option value="liked">Doppio sì</option></select></label><button class="text-button" id="reset-filters">Azzera</button>
         </div>
       </div>
-      <div class="results-heading"><h2 id="collection-title">Tutte le ricette <span id="recipe-count" aria-live="polite"></span></h2><label class="sort">Ordina per <select id="sort"><option value="recent">Più recenti</option><option value="title">Nome (A-Z)</option><option value="time">Tempo totale</option></select></label></div>
+      <div class="tried-tabs" id="tried-tabs" hidden><button type="button" id="tried-all" aria-pressed="true">Tutte le provate</button><button type="button" id="tried-liked" aria-pressed="false">♥ Preferiti</button></div><div class="results-heading"><h2 id="collection-title">Tutte le ricette <span id="recipe-count" aria-live="polite"></span></h2><label class="sort">Ordina per <select id="sort"><option value="recent">Più recenti</option><option value="title">Nome (A-Z)</option><option value="time">Tempo totale</option><option value="cooks">Più cucinate</option></select></label></div>
       <div id="recipe-list" class="recipe-list"></div>
       <div class="empty" id="empty" hidden><h3>Nessuna ricetta trovata</h3><p>Prova a modificare i filtri o aggiungi una nuova ricetta.</p><button class="button subtle" id="empty-reset">Mostra tutte le ricette</button></div>
     </section>
@@ -52,6 +61,8 @@
     <section id="cooking" hidden></section>
   </main>
   <footer><span>Il Ricettario del Boccia</span><span>Le tue ricette, anche offline.</span></footer>
+  <dialog id="extras-dialog" aria-labelledby="extras-title"><div class="extra-shell"><div class="dialog-head"><h2 id="extras-title"></h2><button class="icon-button" type="button" id="close-extras" aria-label="Chiudi">×</button></div><div id="extras-body"></div></div></dialog>
+  <dialog id="photo-dialog" aria-labelledby="photo-title"><form id="photo-form"><div class="dialog-head"><h2 id="photo-title"></h2><button type="button" class="icon-button" id="close-photo" aria-label="Chiudi">×</button></div><p class="muted">Le foto sono condivise, visibili anche a chi ha accesso al ricettario. Usa il codice di importazione già configurato; non caricare immagini private.</p><div id="photo-file-fields"><label>Foto (galleria o fotocamera)<input type="file" id="photo-file" accept="image/*"></label><label>Didascalia (facoltativa)<input id="photo-caption" maxlength="180" placeholder="La nostra prima prova"></label></div><label>Codice condiviso<input type="password" id="photo-code" minlength="12" maxlength="128" required autocomplete="off"></label><p class="form-error" id="photo-error" role="alert"></p><div class="dialog-actions"><button type="submit" class="button primary" id="photo-submit">Carica foto</button></div></form></dialog>
   <dialog id="recipe-importer" aria-labelledby="importer-title">
     <div class="import-shell">
       <div class="dialog-head"><h2 id="importer-title">Importa ricette</h2><button class="icon-button" type="button" id="close-importer" aria-label="Chiudi importazione">×</button></div>

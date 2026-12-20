@@ -57,7 +57,7 @@
     const a=document.activeElement,serve=$('serve-time');
     // Keep an uncommitted time-picker draft intact, including native mobile pickers.
     const timeDraft=!$('workspace').hidden&&serve&&serve.value!==serve.dataset.saved;
-    return $('editor').open||$('menu-picker').open||!$('cooking').hidden||Boolean(timeDraft)||
+    return $('editor').open||$('extras-dialog').open||$('photo-dialog').open||$('menu-picker').open||!$('cooking').hidden||Boolean(timeDraft)||
       (!$('workspace').hidden&&a?.matches('input:not([type=checkbox]),textarea,select')&&viewContains(a));
   }
   const viewContains=a=>$('workspace').contains(a);
