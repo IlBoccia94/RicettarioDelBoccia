@@ -12,13 +12,13 @@
   const sig=JSON.stringify([...map]);if(force||sig!==lastRender){lastRender=sig;
    if(!$('catalog').hidden&&state.catalogReady)renderCatalog();
    else if(!$('detail').hidden&&selectedId){const r=recipes().find(x=>x.id===selectedId);if(r){const area=$('activity-detail');if(area)area.innerHTML=detail(r);}}
-   window.Extras?.refreshStats();
+   window.Extras?.refreshStats();window.Extras?.refreshAlternatives();
   }
   const el=$('activity-status');if(el)el.textContent=status+(pending.length?' · '+pending.length+' in coda':'');
  }
  async function request(url,options={}){const res=await fetch(url,{...options,headers:{...headers,...options.headers},cache:'no-store',signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error('HTTP '+res.status);return res;}
  async function sync(){
-  if(inFlight){queued=true;return;}if(!navigator.onLine){status='Voti offline';refresh();return;}
+  if(inFlight){queued=true;return;}if(!navigator.onLine){status='Attività offline';refresh();return;}
   inFlight=true;queued=false;
   try{
    // Post one at a time; each UUID is idempotent and can survive connection loss.
@@ -28,13 +28,27 @@
    }
    const next=[];let offset=0;
    while(true){const result=await request(endpoint+'?select=*&order=sequence.asc&offset='+offset+'&limit=500');const page=await result.json();if(!Array.isArray(page))throw Error('Risposta non valida');next.push(...page);if(page.length<500)break;offset+=page.length;}
-   cache=next;loaded=true;persist();status='Voti e foto sincronizzati';
-  }catch{status='Voti offline / sincronizzazione in attesa';}
+   cache=next;loaded=true;persist();status='Attività sincronizzate';
+  }catch{status='Attività offline / sincronizzazione in attesa';}
   finally{inFlight=false;refresh();if(queued){queued=false;clearTimeout(timer);timer=setTimeout(sync,550);}}
  }
- function change(id,kind,value){if(!recipes().some(r=>r.id===id))return;
-  const e={event_id:crypto.randomUUID(),recipe_id:id,kind,...(kind==='cook'?{}:{value})};
-  pending.push(e);persist();status='Sincronizzazione voti…';refresh(true);sync();
+ function enqueue(id,kind,fields={}){
+  if(!recipes().some(r=>r.id===id))return false;
+  const e={event_id:crypto.randomUUID(),recipe_id:id,kind,...fields};
+  pending.push(e);persist();status='Sincronizzazione attività…';refresh(true);sync();return true;
+ }
+ function change(id,kind,value){return enqueue(id,kind,kind==='cook'?{}:{value});}
+ function saveAlternative(id,key,entry){
+  const r=recipes().find(r=>r.id===id);if(!r?.ingredients.some(i=>core.ingredientKey(i.name)===key))return false;
+  const name=String(entry.name||'').trim(),quantity=String(entry.quantity||'').trim(),note=String(entry.note||'').trim();
+  if(!name||name.length>200||quantity.length>100||note.length>500)return false;
+  const alternative_id=entry.id||crypto.randomUUID();
+  if(entry.id&&!get(id).alternatives.some(a=>a.id===entry.id&&a.key===key))return false;
+  return enqueue(id,'alternative_set',{ingredient_key:key,alternative_id,alternative_name:name,alternative_quantity:quantity,alternative_note:note});
+ }
+ function removeAlternative(id,key,altId){
+  if(!get(id).alternatives.some(a=>a.id===altId&&a.key===key))return false;
+  return enqueue(id,'alternative_remove',{ingredient_key:key,alternative_id:altId});
  }
  const thumb='<span class="thumb-glyph" aria-hidden="true">👍︎</span>';
  function controls(id){const a=get(id),b=a.boccia,l=a.letizia;return '<div class="approval-row"><button type="button" class="tried-toggle '+(a.tried?'is-tried':'')+'" data-favorite="'+safeText(id)+'" aria-pressed="'+a.tried+'">'+(a.tried?'✓ Provata':'○ Da provare')+'</button><button type="button" class="vote boccia '+(b?'approved':'')+'" aria-label="Pollice in su di Boccia" title="Boccia" data-vote="boccia" data-id="'+safeText(id)+'" aria-pressed="'+b+'">'+thumb+' <span>Boccia</span></button><button type="button" class="vote letizia '+(l?'approved':'')+'" aria-label="Pollice in su di Letizia" title="Letizia" data-vote="letizia" data-id="'+safeText(id)+'" aria-pressed="'+l+'">'+thumb+' <span>Letizia</span></button></div>';}
@@ -64,7 +78,7 @@
    $('photo-code').value='';d.close();toast(remove?'Foto rimossa.':'Foto aggiunta!');sync();
   }catch(e){err.textContent=e.message||'Operazione non riuscita.';}finally{b.disabled=false;}
  };
- window.Activity={get,change,controls,detail,cooked,sync,backup:()=>[...cache,...pending]};
+ window.Activity={get,change,saveAlternative,removeAlternative,controls,detail,cooked,sync,backup:()=>[...cache,...pending]};
  window.addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync();});$('sync-now').addEventListener('click',sync);
  setInterval(sync,20000);setTimeout(sync,100);refresh();
 })();

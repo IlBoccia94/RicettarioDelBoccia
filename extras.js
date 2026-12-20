@@ -37,11 +37,51 @@
     const m={id:'menu-'+crypto.randomUUID(),name:p.name.replace(/ 🐷| ❤️/g,''),serve:'',entries:current.map(x=>({recipeId:x.recipe.id,portions:n}))};state.menus.push(m);save();modal.close();window.Workspace?.selectMenu(m.id);toast('Menu creato!');};$('shuffle-menu').onclick=generate;}
  }
  function stats(){if(mode!=='stats')return;title.textContent='Il palmarès della forchetta';const rows=recipes().map(r=>({r,a:window.Activity.get(r.id)})),tried=rows.filter(x=>x.a.tried).length,liked=rows.filter(x=>x.a.boccia&&x.a.letizia).length,rank=rows.filter(x=>x.a.cooks>0).sort((a,b)=>b.a.cooks-a.a.cooks||a.r.title.localeCompare(b.r.title,'it')),total=rank.reduce((s,x)=>s+x.a.cooks,0);body.innerHTML='<div class="extra-stats">'+[['Provate',tried],['Da provare',rows.length-tried],['Doppio sì',liked],['Cucinate',total]].map(([l,v])=>'<div class="stat"><strong>'+v+'</strong><small>'+l+'</small></div>').join('')+'</div><h3>Le più cucinate</h3>'+(rank.length?rank.map((x,i)=>recipeRow(x.r,(i+1)+' · '+x.a.cooks+' '+(x.a.cooks===1?'volta':'volte'),x.a.boccia&&x.a.letizia?'Approvata da entrambi':'')).join(''):'<p class="muted">Ancora nessuna cucinata registrata. Usa «L’ho cucinata!» o termina un procedimento in modalità cucina.</p>')+'<small>Le statistiche iniziano dalla nuova versione, senza inventare cucinate passate.</small>';}
- function substitution(id,index){const r=recipes().find(x=>x.id===id);if(!r||!r.ingredients[index])return;const i=r.ingredients[index],options=I.alternatives(i.name);mode='substitution';title.textContent='Piano B: salva la ricetta';modal.showModal();body.innerHTML='<h3>'+esc(i.name)+'</h3><p class="muted">Alternative indicative: verifica la funzione dell’ingrediente, le quantità e gli allergeni. Nessun pinolo.</p>'+(options.length?options.map((a,n)=>'<section class="substitution-option"><h3>'+esc(a.name)+'</h3><p>'+esc(a.note)+'</p><button class="button subtle" type="button" data-sub-index="'+n+'">Usa come bozza</button></section>').join(''):'<p>Nessuna alternativa affidabile già configurata per questo ingrediente.</p>')+button('Modifica manualmente','manual-sub')+'<small>Modifica anche i passaggi in cui è citato l’ingrediente. Il senza glutine va riconfermato dopo ogni modifica.</small>';
-  const manual=(replacement)=>{modal.close();const draft=structuredClone(r);if(replacement){draft.ingredients[index].name=replacement;draft.glutenFree=false;}openEditor(draft);if(replacement)toast('Controlla quantità, procedimento e allergeni prima di salvare.');};
-  $('manual-sub').onclick=()=>manual();body.querySelectorAll('[data-sub-index]').forEach(b=>b.onclick=()=>manual(options[Number(b.dataset.subIndex)].name));
+ let activeAlternative=null;
+ function substitution(id,index){
+  const r=recipes().find(x=>x.id===id);if(!r||!r.ingredients[index])return;
+  const i=r.ingredients[index],key=I.ingredientKey(i.name),options=I.alternatives(i.name);
+  activeAlternative={id,key};mode='substitution';title.textContent='Piano B: salva la ricetta';modal.showModal();
+  body.innerHTML='<div><p class="muted">Ingrediente originale</p><h3>'+esc(i.name)+'</h3></div>'
+   +'<section class="saved-alternatives"><h3>Le nostre alternative provate</h3><div id="saved-alternatives"></div>'+button('＋ Aggiungi alternativa provata','manual-sub','primary')+'</section>'
+   +'<form id="alternative-form" class="alternative-form" hidden><h3 id="alternative-form-title">Nuova alternativa</h3><label>Ingrediente alternativo<input id="alternative-name" maxlength="200" required placeholder="Es. tofu vellutato"></label><label>Quantità (facoltativa)<input id="alternative-quantity" maxlength="100" placeholder="Es. 80 g oppure stessa quantità"></label><label>Com’è andata? (facoltativo)<textarea id="alternative-note" maxlength="500" rows="3" placeholder="Annota il risultato o gli accorgimenti"></textarea></label><p class="form-error" id="alternative-error" role="alert"></p><div class="workspace-actions"><button class="button primary" type="submit">Salva alternativa</button><button class="button subtle" type="button" id="cancel-alternative">Annulla</button></div></form>'
+   +'<section><h3>Idee da provare</h3><p class="muted">Verifica quantità, funzione dell’ingrediente e allergeni. Queste idee non sono ancora registrate come provate.</p>'
+   +(options.length?options.map((a,n)=>'<section class="substitution-option"><h3>'+esc(a.name)+'</h3><p>'+esc(a.note)+'</p><button class="button subtle" type="button" data-sub-index="'+n+'">Registra se provata</button></section>').join(''):'<p class="muted">Nessun suggerimento automatico per questo ingrediente.</p>')+'</section>';
+  const form=$('alternative-form');
+  function edit(entry={}){
+   form.dataset.entry=entry.id||'';$('alternative-form-title').textContent=entry.id?'Modifica alternativa':'Nuova alternativa';
+   $('alternative-name').value=entry.name||'';$('alternative-quantity').value=entry.quantity||'';$('alternative-note').value=entry.note||'';$('alternative-error').textContent='';
+   form.hidden=false;$('alternative-name').focus();form.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }
+  $('manual-sub').onclick=()=>edit();
+  $('cancel-alternative').onclick=()=>{form.hidden=true;form.reset();delete form.dataset.entry;};
+  body.querySelectorAll('[data-sub-index]').forEach(b=>b.onclick=()=>{const a=options[Number(b.dataset.subIndex)];edit({name:a.name});});
+  $('saved-alternatives').onclick=e=>{
+   const b=e.target.closest('[data-alt-edit],[data-alt-remove]');if(!b)return;
+   const entry=window.Activity.get(id).alternatives.find(a=>a.id===(b.dataset.altEdit||b.dataset.altRemove)&&a.key===key);
+   if(!entry)return;
+   if(b.hasAttribute('data-alt-edit'))edit(entry);
+   else if(confirm('Rimuovere questa alternativa provata?')){
+    if(window.Activity.removeAlternative(id,key,entry.id)){if(form.dataset.entry===entry.id)$('cancel-alternative').click();toast('Alternativa rimossa.');}
+    else toast('Alternativa non disponibile.');
+   }
+  };
+  form.onsubmit=e=>{
+   e.preventDefault();const name=$('alternative-name').value.trim(),quantity=$('alternative-quantity').value.trim(),note=$('alternative-note').value.trim();
+   if(!name){$('alternative-error').textContent='Inserisci il nome dell’ingrediente alternativo.';return;}
+   if(I.ingredientKey(name)===key){$('alternative-error').textContent='Inserisci un ingrediente diverso da quello originale.';return;}
+   if(!window.Activity.saveAlternative(id,key,{id:form.dataset.entry||null,name,quantity,note})){$('alternative-error').textContent='Salvataggio non riuscito: controlla i campi o riapri la ricetta.';return;}
+   form.hidden=true;form.reset();delete form.dataset.entry;toast('Alternativa salvata. Ricetta originale invariata.');
+  };
+  refreshAlternatives();
+ }
+ function refreshAlternatives(){
+  if(!modal.open||mode!=='substitution'||!activeAlternative||!$('saved-alternatives'))return;
+  const {id,key}=activeAlternative;
+  const entries=window.Activity.get(id).alternatives.filter(a=>a.key===key);
+  $('saved-alternatives').innerHTML=entries.length?entries.map(a=>'<article class="substitution-option"><h4>'+esc(a.name)+'</h4>'+(a.quantity?'<p><strong>Quantità:</strong> '+esc(a.quantity)+'</p>':'')+(a.note?'<p>'+esc(a.note)+'</p>':'')+'<div class="workspace-actions"><button type="button" class="button subtle" data-alt-edit="'+esc(a.id)+'">Modifica</button><button type="button" class="button subtle" data-alt-remove="'+esc(a.id)+'">Rimuovi</button></div></article>').join(''):'<p class="muted">Nessuna alternativa provata registrata.</p>';
  }
  $('close-extras').onclick=()=>modal.close();
  document.addEventListener('click',e=>{const b=e.target.closest('[data-extra],[data-substitute],[data-extra-route]');if(!b)return;if(b.dataset.extra)open(b.dataset.extra);else if(b.hasAttribute('data-substitute'))substitution(b.dataset.id,Number(b.dataset.substitute));else if(b.hasAttribute('data-extra-route')){modal.close();if(b.hash===location.hash)openRoute();}});
- window.Extras={refreshStats:()=>{if(modal.open&&mode==='stats')stats();}};
+ window.Extras={refreshStats:()=>{if(modal.open&&mode==='stats')stats();},refreshAlternatives};
 })();

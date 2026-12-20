@@ -1,6 +1,7 @@
 (function(root,factory){const api=factory();if(typeof module==='object')module.exports=api;else root.RecipeIntelligence=api;})(typeof window==='object'?window:globalThis,function(){
 'use strict';
-const blank=()=>({tried:false,boccia:false,letizia:false,cooks:0,photos:[]});
+const blank=()=>({tried:false,boccia:false,letizia:false,cooks:0,photos:[],alternatives:[]});
+const ingredientKey=name=>String(name||'').normalize('NFC').toLocaleLowerCase('it-IT').replace(/\s+/g,' ').trim().slice(0,500);
 function activity(events,legacy=[]){
  const map=new Map(legacy.map(id=>[id,{...blank(),tried:true}])),seen=new Set();
  for(const e of events){if(!e||!e.recipe_id||!e.event_id||seen.has(e.event_id))continue;seen.add(e.event_id);
@@ -10,6 +11,12 @@ function activity(events,legacy=[]){
  if(e.kind==='cook'){s.tried=true;s.cooks++;}
  if(e.kind==='photo_add'&&e.photo_id&&!s.photos.some(p=>p.id===e.photo_id))s.photos.push({id:e.photo_id,caption:e.caption||''});
  if(e.kind==='photo_remove')s.photos=s.photos.filter(p=>p.id!==e.photo_id);
+ if(e.kind==='alternative_set'&&e.alternative_id&&e.ingredient_key&&typeof e.alternative_name==='string'&&e.alternative_name.trim()){
+  const entry={id:e.alternative_id,key:e.ingredient_key,name:e.alternative_name,quantity:e.alternative_quantity||'',note:e.alternative_note||''};
+  const existing=s.alternatives.findIndex(a=>a.id===entry.id&&a.key===entry.key);
+  if(existing<0)s.alternatives.push(entry);else s.alternatives[existing]=entry;
+ }
+ if(e.kind==='alternative_remove')s.alternatives=s.alternatives.filter(a=>a.id!==e.alternative_id||a.key!==e.ingredient_key);
  }return map;
 }
 const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
@@ -89,5 +96,5 @@ const substitutions=[
  [/\bpatate\b/,'Patate dolci','Stesso peso per contorni o ripieni; tempi e consistenza possono cambiare.']
 ];
 function alternatives(name){const n=normalize(name);const direct=substitutions.filter(([re])=>re.test(n));if(/farina|crema|burro|latte|panna|bevanda|salsa|sciroppo|amido|succo/.test(n))return direct.filter(([re])=>/farina|panna|philadelphia|formaggio|latte|bevanda|salsa|sciroppo|amido|succo/.test(re.source)).slice(0,1).map(([,name,note])=>({name,note}));return direct.slice(0,2).map(([,name,note])=>({name,note}));}
-return {blank,activity,normalize,coverage,suggest,menu,presets,time,categories,alternatives};
+return {blank,activity,ingredientKey,normalize,coverage,suggest,menu,presets,time,categories,alternatives};
 });

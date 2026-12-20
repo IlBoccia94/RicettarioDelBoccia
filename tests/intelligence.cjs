@@ -1,11 +1,19 @@
 const assert=require('node:assert/strict'),I=require('../intelligence-core.js'),seed=require('./fixture.cjs');
 const id='abc',e=(kind,value,seq)=>({kind,value,event_id:String(seq),recipe_id:id});
 let m=I.activity([e('boccia',true,1),e('letizia',true,2),e('cook',null,3),e('cook',null,3)],[]);
-assert.deepEqual(m.get(id),{tried:true,boccia:true,letizia:true,cooks:1,photos:[]});
+assert.deepEqual(m.get(id),{tried:true,boccia:true,letizia:true,cooks:1,photos:[],alternatives:[]});
 m=I.activity([e('tried',false,4)],[id]);assert.equal(m.get(id).tried,false);
 m=I.activity([e('boccia',true,1),e('letizia',true,2),e('tried',false,4),e('cook',null,5)],[]);
 assert.equal(m.get(id).tried,true);assert.equal(m.get(id).boccia,false);assert.equal(m.get(id).cooks,1);
 m=I.activity([{...e('photo_add',null,1),photo_id:'p'},{...e('photo_remove',null,2),photo_id:'p'}]);assert.equal(m.get(id).photos.length,0);
+// Alternative events are independent of cooking history and scoped to the original ingredient.
+const key=I.ingredientKey('Panna Vegetale'),alt=(kind,seq,fields={})=>({...e(kind,null,seq),ingredient_key:key,alternative_id:'alt-1',...fields});
+const saveAlt=alt('alternative_set',11,{alternative_name:'Crema di anacardi',alternative_quantity:'100 ml',alternative_note:'Buona'});
+const editAlt=alt('alternative_set',12,{alternative_name:'Crema di mandorle',alternative_quantity:'80 ml',alternative_note:'Più densa'});
+const otherAlt=alt('alternative_set',13,{ingredient_key:I.ingredientKey('Patate'),alternative_id:'alt-2',alternative_name:'Zucca',alternative_quantity:'',alternative_note:''});
+const alts=I.activity([saveAlt,saveAlt,editAlt,otherAlt]);assert.equal(alts.get(id).alternatives.length,2);assert.equal(alts.get(id).alternatives[0].name,'Crema di mandorle');assert.equal(alts.get(id).alternatives[0].quantity,'80 ml');assert.equal(alts.get(id).tried,false);
+const removed=I.activity([saveAlt,editAlt,otherAlt,alt('alternative_remove',14)]);assert.equal(removed.get(id).alternatives.length,1);assert.equal(removed.get(id).alternatives[0].key,'patate');
+assert.equal(I.ingredientKey(' PANNA   vegetale '),key);
 const recipe={id:'a',title:'Test',prep:10,cook:2,rest:0,ingredients:[{name:'patate grandi'},{name:'funghi champignon'},{name:'farina di ceci'},{name:'sale'},{name:'paprika (facoltativa)'}],categories:['Primo'],diet:'Vegana',difficulty:'Facile'};
 const coverage=I.coverage(recipe,['patata','fungo','ceci']);assert.equal(coverage.have.length,2);assert.equal(coverage.missing.length,1);assert.equal(coverage.missing[0].name,'farina di ceci');
 assert.equal(I.suggest([recipe],{time:10}).length,0);assert.equal(I.suggest([recipe],{time:15,category:'Primo',available:['patate']}).length,1);
