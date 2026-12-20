@@ -54,6 +54,6 @@ assert.equal(migrated.evaluate("migrateCatalogRecipes([{id:'olive-croccanti-pana
 evaluate("state.overrides=[]");
 const rs=JSON.parse(evaluate('JSON.stringify(seed)'));
 for(const r of rs){assert(fs.existsSync(path.join(root,r.image))); assert(read('sw.js').includes(r.image));}
-const html=read('index.html'); assert(html.includes('id="edit-gluten-free"')); assert(!html.includes('recipes.js')); assert(read('sw.js').includes("VERSION = '29'"));
+const html=read('index.html'); assert(html.includes('id="edit-gluten-free"')); assert(!html.includes('recipes.js')); assert(read('sw.js').includes("VERSION = '30'"));
 if(process.env.DB_CATALOG){const db=JSON.parse(fs.readFileSync(process.env.DB_CATALOG,'utf8'));ctx.dbRecipes=db.payload.overrides;assert(evaluate('dbRecipes.every(isRecipe)'));assert.equal(db.payload.overrides.length,47);assert.equal(db.payload.overrides.filter(r=>r.glutenFree===true).length,13);}
 console.log('PASS: schema, 47 ricette, 13 senza glutine, filtro e ricerca, categorie, compatibilità legacy, asset e cache.');

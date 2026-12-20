@@ -84,3 +84,7 @@ Test aggiuntivi: `node tests/importer.cjs`, `node tests/importer-edge.cjs`, `nod
 - Lettura vocale nativa italiana in modalità cucina, manuale o automatica, arrestabile; disponibilità di voci e funzionamento offline dipendono dal dispositivo. Piano B: alternative curate, modificabili come bozza, senza inferire automaticamente allergeni o senza glutine. Palmarès della forchetta: conteggi e classifica dalle cucinate registrate.
 - Migrazione: `supabase/ricettario-activity.sql` già applicata alla produzione; non rieseguire. Funzione Edge `supabase/functions/ricettario-photo/index.ts` già distribuita.
 - Test: `node tests/intelligence.cjs`, `node tests/intelligence-browser.cjs` (server statico porta 8765, browser e backend simulato).
+
+## Versione 30 — Filtro ingredienti della cena
+
+«Cosa cucino stasera?» richiede tutti gli ingredienti selezionati per impostazione predefinita, oppure almeno uno con l'apposita scelta. Senza ingredienti, si applicano soltanto gli altri filtri. La corrispondenza è calcolata sui nomi degli ingredienti, inclusi quelli facoltativi o di base, indipendentemente dal calcolo della copertura della dispensa. Il testo digitato viene aggiunto anche premendo «Trova ricette» o cambiando un filtro. Il riconoscimento è testuale e usa la normalizzazione italiana già configurata, senza confondere ad esempio i ceci con la farina di ceci.

@@ -13,13 +13,14 @@ function activity(events,legacy=[]){
  }return map;
 }
 const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
-const aliases=[['patata','patate'],['zucchina','zucchine'],['fungo','funghi'],['cipolla','cipolle'],['pomodoro','pomodori'],['carota','carote'],['cece','ceci'],['lenticchia','lenticchie'],['noce','noci'],['nocciola','nocciole'],['melanzana','melanzane'],['porro','porri'],['limone','limoni'],['olive','oliva'],['olio evo','olio extravergine di oliva','olio extravergine d oliva'],['aglio','spicchio d aglio'],['panna vegana','panna vegetale'],['spinacio','spinaci'],['fagiolo','fagioli'],['peperone','peperoni']];
+const aliases=[['patata','patate'],['zucchina','zucchine'],['fungo','funghi'],['cipolla','cipolle'],['pomodoro','pomodori'],['carota','carote'],['cece','ceci','cecio'],['lenticchia','lenticchie'],['noce','noci'],['nocciola','nocciole'],['melanzana','melanzane'],['porro','porri'],['limone','limoni'],['olive','oliva'],['olio evo','olio extravergine di oliva','olio extravergine d oliva'],['aglio','spicchio d aglio'],['panna vegana','panna vegetale'],['spinacio','spinaci'],['fagiolo','fagioli'],['peperone','peperoni'],['pera','pere'],['zucca','zucche'],['mandorla','mandorle'],['pistacchio','pistacchi'],['anacardio','anacardi']];
 function canonical(s){let n=normalize(s);for(const group of aliases){for(const x of group.slice(1).sort((a,b)=>b.length-a.length))n=n.replace(new RegExp('(^| )'+x+'(?= |$)','g'),'$1'+group[0]);}return n;}
 const optional=s=>/facoltativ|opzional|a piacere/.test(normalize(s));
 const staple=s=>/^(sale|pepe(?: nero)?|acqua|olio evo|olio extravergine(?: di oliva)?|olio di oliva)(?: |$)/.test(canonical(s))&&!/aromatizz|sesamo|cocco/.test(canonical(s));
+const cleanIngredient=s=>canonical(s).replace(/\b(?:facoltativo|facoltativa|facoltativi|facoltative|q b|tritato|tritata|tritati|tritate|fresco|fresca|freschi|fresche|tostato|tostate|tostati|denocciolato|denocciolate|medio|medi|grande|grandi|piccolo|piccola|piccole|piccoli)\b/g,' ').replace(/\s+/g,' ').trim();
 function matches(ingredient,available){
- const n=canonical(ingredient).replace(/\b(?:facoltativo|facoltativa|q b|tritato|tritata|fresco|fresca|freschi|fresche|tostato|tostate|tostati|denocciolato|denocciolate|medio|medi|grande|grandi|piccolo|piccola)\b/g,' ').replace(/\s+/g,' ').trim();
- return available.some(a=>{const x=canonical(a);if(!x)return false;if(n===x)return true;
+ const n=cleanIngredient(ingredient);
+ return available.some(a=>{const x=cleanIngredient(a);if(!x)return false;if(n===x)return true;
  // Named products such as chickpea flour are not the same as chickpeas.
  if(/^(farina|crema|burro|latte|panna|salsa|olio|amido|bevanda|lievito|pangrattato)\b/.test(n)&&!n.startsWith(x+' '))return false;
  if(/\b(secchi|secche|sott olio|concentrato|sur gelati|in scatola)\b/.test(n)&&!n.startsWith(x+' '))return false;
@@ -28,14 +29,25 @@ function matches(ingredient,available){
  return n.startsWith(x+' ')||n.endsWith(' '+x)&&/^(spicchio|foglia|mazzetto|rametto|scorza|succo)\b/.test(n);
  });
 }
+// Explicit ingredient search is independent of the pantry coverage calculation:
+ // optional ingredients and basics still count when the user requests them.
+function ingredientMatches(ingredient,requested){
+ if(matches(ingredient,[requested]))return true;
+ // Some recipes store several ingredients in one row (e.g. "sale, pepe e rosmarino").
+ // Split only that row, not arbitrary title or procedure text. Ingredient forms
+ // remain distinct: chickpea flour is not chickpeas, dried tomatoes are not fresh.
+ const parts=String(ingredient||'').replace(/\([^)]*\)/g,'').split(/[,;]|\s+(?:e|o|oppure)\s+/i);
+ return parts.length>1&&parts.some(part=>matches(part,[requested]));
+}
 function coverage(r,available,basics=true){const required=(r.ingredients||[]).filter(i=>!optional(i.name)&&!(basics&&staple(i.name)));const have=required.filter(i=>matches(i.name,available)),missing=required.filter(i=>!matches(i.name,available));return {have,missing,required:required.length,ratio:required.length?have.length/required.length:1};}
 const categories=r=>Array.isArray(r.categories)&&r.categories.length?r.categories:[r.category];
 const time=r=>(+r.prep||0)+(+(r.cookMax??r.cook)||0)+(+(r.restMax??r.rest)||0);
 function suggest(recipes,filters={}){
- const a=filters.available||[];
+ const a=(filters.available||[]).filter(s=>typeof s==='string'&&normalize(s));
+ const ingredientMatch=filters.ingredientMatch||(filters.matchOnly?'any':'none');
  return recipes.filter(r=>(!filters.time||time(r)<=filters.time)&&(!filters.difficulty||r.difficulty===filters.difficulty)&&(!filters.category||categories(r).includes(filters.category))&&(!filters.diet||r.diet===filters.diet)&&(!filters.glutenFree||r.glutenFree===true)&&(filters.status!=='untried'||!filters.getActivity?.(r.id).tried)&&(filters.status!=='tried'||filters.getActivity?.(r.id).tried))
- .map(r=>({r,...coverage(r,a,filters.basics!==false)}))
- .filter(x=>!filters.matchOnly||x.have.length>0)
+ .map(r=>({r,...coverage(r,a,filters.basics!==false),matchedIngredients:a.filter(requested=>(r.ingredients||[]).some(i=>ingredientMatches(i.name,requested)))}))
+ .filter(x=>ingredientMatch==='all'?x.matchedIngredients.length===a.length:ingredientMatch==='any'?x.matchedIngredients.length>0:true)
  .sort((a,b)=>a.missing.length===0&&b.missing.length!==0?-1:b.missing.length===0&&a.missing.length!==0?1:b.ratio-a.ratio||a.missing.length-b.missing.length||time(a.r)-time(b.r)||a.r.title.localeCompare(b.r.title,'it'));
 }
 const presets=[

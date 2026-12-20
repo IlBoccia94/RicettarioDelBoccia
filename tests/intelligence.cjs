@@ -9,6 +9,28 @@ m=I.activity([{...e('photo_add',null,1),photo_id:'p'},{...e('photo_remove',null,
 const recipe={id:'a',title:'Test',prep:10,cook:2,rest:0,ingredients:[{name:'patate grandi'},{name:'funghi champignon'},{name:'farina di ceci'},{name:'sale'},{name:'paprika (facoltativa)'}],categories:['Primo'],diet:'Vegana',difficulty:'Facile'};
 const coverage=I.coverage(recipe,['patata','fungo','ceci']);assert.equal(coverage.have.length,2);assert.equal(coverage.missing.length,1);assert.equal(coverage.missing[0].name,'farina di ceci');
 assert.equal(I.suggest([recipe],{time:10}).length,0);assert.equal(I.suggest([recipe],{time:15,category:'Primo',available:['patate']}).length,1);
+// Dinner must exclude recipes without the selected ingredients, not just rank them lower.
+const noMatch={...recipe,id:'b',title:'Patate e funghi nel titolo, ma non negli ingredienti',ingredients:[{name:'riso'},{name:'sale, pepe e rosmarino'}]};
+const oneMatch={...recipe,id:'c',ingredients:[{name:'patate farinose'}]};
+const catalog=[recipe,noMatch,oneMatch];
+const search=(available,ingredientMatch='all',extra={})=>I.suggest(catalog,{available,ingredientMatch,...extra}).map(x=>x.r.id).sort();
+assert.deepEqual(search(['funghi']),['a']);
+assert.deepEqual(search(['patate grandi']),['a','c']);
+assert.deepEqual(search(['patate','funghi']),['a']);
+assert.deepEqual(search(['patate','funghi'],'any'),['a','c']);
+assert.deepEqual(search(['ingrediente inesistente']),[]);
+assert.deepEqual(search(['patate','ingrediente inesistente']),[]);
+assert.deepEqual(search(['paprika']),['a']); // optional ingredient still counts
+assert.deepEqual(search(['pepe']),['b']); // combined ingredient row
+assert.deepEqual(search(['sale']),['a','b']); // basics still count even when assumed available
+assert.deepEqual(search(['ceci']),[]); // flour is not the whole ingredient
+assert.deepEqual(search(['farina di ceci']),['a']);
+assert.deepEqual(search(['funghi'],'all',{time:5}),[]);
+assert.deepEqual(search(['funghi'],'all',{category:'Dolce'}),[]);
+assert.deepEqual(search([]),['a','b','c']); // no ingredient filter is valid
+const fungus=I.suggest(seed,{available:['funghi'],ingredientMatch:'all'});
+assert.ok(fungus.length>0&&fungus.length<seed.length);
+assert.ok(fungus.every(x=>x.r.ingredients.some(i=>/fungh/i.test(i.name))));
 for(const p of I.presets){const {items}=I.menu(seed,p,{diet:'Vegana'},()=>.5);const chosen=items.filter(x=>x.recipe);assert.equal(new Set(chosen.map(x=>x.recipe.id)).size,chosen.length);assert.ok(chosen.length);for(const x of chosen)assert.ok(I.categories(x.recipe).some(c=>x.course.split(' / ').includes(c)));}
 assert.ok(I.alternatives('Philadelphia vegetale').length);assert.ok(I.alternatives('pinoli').every(x=>!x.name.includes('pinoli')));
 console.log('Intelligence: activity reducer, pantry, filters, menu and alternatives OK');
