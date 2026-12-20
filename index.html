@@ -4,30 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#263a31">
-  <meta name="description" content="Il Ricettario del Boccia — tutte le tue ricette, in cucina e ovunque.">
-  <title>Ricettario del Boccia</title>
+  <meta name="description" content="Il Ricettario delle Palline — tutte le tue ricette, in cucina e ovunque.">
+  <title>Il Ricettario delle Palline</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
-  <link rel="stylesheet" href="styles.css?v=31">
-  <script defer src="planner.js?v=31"></script>
-  <script defer src="catalog-cache.js?v=31"></script>
-  <script defer src="app.js?v=31"></script>
-  <script defer src="timer-alarm.js?v=31"></script>
-  <script defer src="workspace.js?v=31"></script>
-  <script defer src="sync-core.js?v=31"></script>
-  <script defer src="sync-config.js?v=31"></script>
-  <script defer src="intelligence-core.js?v=31"></script>
-  <script defer src="activity.js?v=31"></script>
-  <script defer src="extras.js?v=31"></script>
-  <script defer src="sync.js?v=31"></script>
-  <script defer src="importer-core.js?v=31"></script>
-  <script defer src="recipe-import.js?v=31"></script>
+  <link rel="stylesheet" href="styles.css?v=32">
+  <script defer src="planner.js?v=32"></script>
+  <script defer src="catalog-cache.js?v=32"></script>
+  <script defer src="app.js?v=32"></script>
+  <script defer src="timer-alarm.js?v=32"></script>
+  <script defer src="workspace.js?v=32"></script>
+  <script defer src="sync-core.js?v=32"></script>
+  <script defer src="sync-config.js?v=32"></script>
+  <script defer src="intelligence-core.js?v=32"></script>
+  <script defer src="activity.js?v=32"></script>
+  <script defer src="extras.js?v=32"></script>
+  <script defer src="sync.js?v=32"></script>
+  <script defer src="importer-core.js?v=32"></script>
+  <script defer src="recipe-import.js?v=32"></script>
 </head>
 <body>
   <header class="topbar" inert>
     <div class="top-inner">
-      <a class="brand" href="#" aria-label="Ricettario del Boccia, tutte le ricette"><span class="logo">B<span>✳</span></span><span>Il Ricettario<small>DEL BOCCIA</small></span></a>
+      <a class="brand" href="#" aria-label="Il Ricettario delle Palline, tutte le ricette"><span class="logo">B<span>✳</span></span><span>Il Ricettario<small>DELLE PALLINE</small></span></a>
       <nav aria-label="Navigazione principale"><button class="nav-button active" id="nav-all">Ricette</button><button class="nav-button" id="nav-favorites">✓ Provati</button><button class="nav-button" id="nav-menus">Menu</button><button class="nav-button" id="nav-shopping">Spesa</button></nav>
       <button class="button primary" id="new-recipe"><span aria-hidden="true">＋</span> <span>Nuova ricetta</span></button>
     </div>
@@ -35,7 +35,7 @@
   <main id="main">
     <div class="sync-strip"><span id="sync-status" class="sync-status" role="status"><span class="sync-dot"></span><span id="sync-message">Avvio sincronizzazione…</span><small id="activity-status" aria-live="polite"></small></span><button class="text-button" type="button" id="sync-now">Sincronizza ora</button><button class="button subtle" type="button" id="sync-resolve" hidden>Risolvi conflitto</button></div>
     <section id="catalog" inert>
-      <div class="heading"><div><p class="eyebrow">LA TUA COLLEZIONE</p><h1>In cucina, <em>con Boccia.</em></h1><p class="intro">Le ricette da provare, da ricordare e da rifare.</p></div><div class="catalog-actions"><button class="button subtle" id="install" hidden>Installa app</button><button class="button subtle" id="refresh-app" aria-label="Aggiorna app" title="Aggiorna app"><span class="refresh-symbol" aria-hidden="true">↻</span><span class="refresh-label">Aggiorna</span></button><button class="button subtle" id="export-data">Esporta</button><button class="button subtle" id="import-data">Importa backup</button><button class="button primary" id="import-recipes">Importa ricette</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div>
+      <div class="heading"><div><p class="eyebrow">LA TUA COLLEZIONE</p><h1>Due Palline <em>in Cucina</em></h1><p class="intro">Le ricette da provare, da ricordare e da rifare.</p></div><div class="catalog-actions"><button class="button subtle" id="install" hidden>Installa app</button><button class="button subtle" id="refresh-app" aria-label="Aggiorna app" title="Aggiorna app"><span class="refresh-symbol" aria-hidden="true">↻</span><span class="refresh-label">Aggiorna</span></button><button class="button subtle" id="export-data">Esporta</button><button class="button subtle" id="import-data">Importa backup</button><button class="button primary" id="import-recipes">Importa ricette</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div>
       <div class="discovery-grid" aria-label="Strumenti del ricettario">
         <button type="button" class="discovery-button" data-extra="pantry"><span aria-hidden="true">🥕</span><strong>Dispensa del miracolo</strong></button>
         <button type="button" class="discovery-button" data-extra="dinner"><span aria-hidden="true">🍳</span><strong>Cosa cucino stasera?</strong></button>
@@ -60,7 +60,7 @@
     <section id="workspace" hidden></section>
     <section id="cooking" hidden></section>
   </main>
-  <footer><span>Il Ricettario del Boccia</span><span>Le tue ricette, anche offline.</span></footer>
+  <footer><span>Il Ricettario delle Palline</span><span>Le tue ricette, anche offline.</span></footer>
   <dialog id="extras-dialog" aria-labelledby="extras-title"><div class="extra-shell"><div class="dialog-head"><h2 id="extras-title"></h2><button class="icon-button" type="button" id="close-extras" aria-label="Chiudi">×</button></div><div id="extras-body"></div></div></dialog>
   <dialog id="photo-dialog" aria-labelledby="photo-title"><form id="photo-form"><div class="dialog-head"><h2 id="photo-title"></h2><button type="button" class="icon-button" id="close-photo" aria-label="Chiudi">×</button></div><p class="muted">Le foto sono condivise, visibili anche a chi ha accesso al ricettario. Usa il codice di importazione già configurato; non caricare immagini private.</p><div id="photo-file-fields"><label>Foto (galleria o fotocamera)<input type="file" id="photo-file" accept="image/*"></label><label>Didascalia (facoltativa)<input id="photo-caption" maxlength="180" placeholder="La nostra prima prova"></label></div><label>Codice condiviso<input type="password" id="photo-code" minlength="12" maxlength="128" required autocomplete="off"></label><p class="form-error" id="photo-error" role="alert"></p><div class="dialog-actions"><button type="submit" class="button primary" id="photo-submit">Carica foto</button></div></form></dialog>
   <dialog id="recipe-importer" aria-labelledby="importer-title">

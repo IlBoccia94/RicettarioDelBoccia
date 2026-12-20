@@ -1,4 +1,4 @@
-# Il Ricettario del Boccia
+# Il Ricettario delle Palline
 
 PWA personale in italiano, con catalogo condiviso, ricerca, filtri multipli, preferiti, menu, lista della spesa, modalità cucina e timer.
 

@@ -12,7 +12,7 @@
   const btn=(label,action,style='subtle')=>'<button type="button" class="button '+style+'" data-action="'+action+'">'+label+'</button>';
   function go(hash){if(location.hash===hash)route(hash);else location.hash=hash;}
   function show(title,description,content,nav){
-    selectedId=null;switchView('workspace');setNavigation(nav);document.title=title+' | Ricettario del Boccia';
+    selectedId=null;switchView('workspace');setNavigation(nav);document.title=title+' | Il Ricettario delle Palline';
     view.innerHTML='<div class="workspace-heading"><h1>'+esc(title)+'</h1><p class="intro">'+esc(description)+'</p></div>'+content;
   }
   function entryControl(e,i,kind){
