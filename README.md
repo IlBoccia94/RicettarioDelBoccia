@@ -92,3 +92,7 @@ Test aggiuntivi: `node tests/importer.cjs`, `node tests/importer-edge.cjs`, `nod
 ## Versione 31 — Alternative provate per ingrediente
 
 Piano B permette ora di registrare, modificare e rimuovere più alternative provate (nome, quantità facoltativa, nota) direttamente nel dialog dell'ingrediente, senza modificare la ricetta, i passaggi o i metadati alimentari. Le idee automatiche possono precompilare una nuova alternativa ma non sono considerate provate fino al salvataggio esplicito. Le alternative sono condivise, accodate offline e salvate nel journal delle attività mediante gli eventi `alternative_set` e `alternative_remove`. La migrazione `supabase/ricettario-alternatives.sql` è già stata applicata; non rieseguire. Il legame è per ID ricetta e nome normalizzato dell'ingrediente (indipendente dall'ordine della lista; rinominare l'ingrediente crea un nuovo riferimento). L'export del journal conserva anche le alternative come riferimento; come per gli altri eventi, l'import tradizionale non riproduce il journal.
+
+## Versione 33 — Identità visiva delle Palline
+
+Nuovo marchio approvato (cuore blu e rosso, posate e ricettario): logo nell'intestazione, favicon, icone PWA 192×192 e 512×512 e versione maskable 512×512 con margine adattivo. I nomi delle nuove risorse evitano di riutilizzare i file precedenti in cache. Il manifest mantiene lo stesso ID applicativo e la PWA conserva i dati e l'origine esistenti. Il launcher può aggiornare l'icona con i propri tempi di cache.
