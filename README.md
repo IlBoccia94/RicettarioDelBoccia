@@ -96,3 +96,7 @@ Piano B permette ora di registrare, modificare e rimuovere più alternative prov
 ## Versione 33 — Identità visiva delle Palline
 
 Nuovo marchio approvato (cuore blu e rosso, posate e ricettario): logo nell'intestazione, favicon, icone PWA 192×192 e 512×512 e versione maskable 512×512 con margine adattivo. I nomi delle nuove risorse evitano di riutilizzare i file precedenti in cache. Il manifest mantiene lo stesso ID applicativo e la PWA conserva i dati e l'origine esistenti. Il launcher può aggiornare l'icona con i propri tempi di cache.
+
+## Versione 34 — Quali ricette vuoi vedere?
+
+Nella dispensa e in «Cosa cucino stasera?» le due scelte sono disponibili direttamente sotto gli ingredienti: **Almeno uno degli ingredienti** (predefinita, unione dei risultati) e **Tutti gli ingredienti insieme** (solo ricette che contengono ogni ingrediente selezionato). I risultati indicano quali ingredienti sono stati trovati. I filtri per tempo, alimentazione, tipologia e difficoltà continuano a restringere l'elenco. Senza ingredienti, la cena usa soltanto gli altri filtri e la dispensa invita a compilare la lista. La ricerca distingue anche noci e noce moscata.

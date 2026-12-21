@@ -15,5 +15,5 @@ const html=read('index.html').toString();
 assert.match(html,/<img class="logo" src="assets\/icon-palline-192\.png"/);
 assert.match(html,/<link rel="icon" href="assets\/icon-palline-192\.png">/);
 assert.match(html,/<link rel="apple-touch-icon" href="assets\/icon-palline-192\.png">/);
-assert.match(html,/<link rel="manifest" href="manifest\.webmanifest\?v=33">/);
+assert.match(html,/<link rel="manifest" href="manifest\.webmanifest\?v=34">/);
 console.log('PASS: new app icon, favicon, header, Android maskable and offline precache');

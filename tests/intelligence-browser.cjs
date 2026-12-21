@@ -32,23 +32,36 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),seed
  await page.locator('[data-substitute]').first().click();assert.match(await page.locator('#saved-alternatives').textContent(),/Provata e approvata/);await page.locator('#close-extras').click();
  await page.locator('#start-cooking').click();await page.locator('#read-step').waitFor();await page.locator('#stop-voice').click();await page.locator('#cooking .back').click();
  await page.locator('#nav-all').click();
- await page.locator('[data-extra="pantry"]').click();await page.locator('#pantry-input').fill('patate, funghi');await page.locator('#pantry-add').click();assert.equal(await page.locator('.pantry-chip').count(),2);assert.ok(await page.locator('.extra-recipe').count()>0);await page.locator('#close-extras').click();
- await page.locator('[data-extra="dinner"]').click();
  const resultIds=()=>page.locator('#extra-results .extra-recipe-title').evaluateAll(as=>as.map(a=>decodeURIComponent(a.hash.split('/')[1])));
- // Two available items from the pantry are a strict AND unless the user selects OR.
- let ids=await resultIds();assert.ok(ids.length>0&&ids.length<seed.length);assert.ok(ids.every(id=>{const r=seed.find(x=>x.id===id);return r.ingredients.some(i=>/patat/i.test(i.name))&&r.ingredients.some(i=>/fungh/i.test(i.name));}));
- await page.locator('#ingredient-match').selectOption('any');const anyIds=await resultIds();assert.ok(anyIds.length>ids.length&&anyIds.length<seed.length);
- await page.locator('#ingredient-match').selectOption('all');await page.locator('#pantry-input').fill('ingrediente inesistente');await page.locator('#find-dinner').click();assert.equal(await page.locator('.pantry-chip').count(),3);assert.equal((await resultIds()).length,0);
+ const any=()=>page.getByRole('radio',{name:/Almeno uno degli ingredienti/}),all=()=>page.getByRole('radio',{name:/Tutti gli ingredienti insieme/});
+ await page.locator('[data-extra="pantry"]').click();assert.ok(await any().isChecked());
+ // The user's actual example: each single ingredient contributes its own recipes.
+ await page.locator('#pantry-input').fill('pere, noci, cioccolato');await page.locator('#find-dinner').click();assert.equal(await page.locator('.pantry-chip').count(),3);
+ const exactAny=await resultIds();assert.ok(exactAny.length>0&&exactAny.length<seed.length);assert.ok(exactAny.every(id=>seed.find(r=>r.id===id).ingredients.some(i=>/\b(?:per[ae]|noci|cioccolato)\b/i.test(i.name))));
+ for(const item of ['pere','noci','cioccolato'])assert.ok(exactAny.some(id=>seed.find(r=>r.id===id).ingredients.some(i=>new RegExp(item==='pere'?'\\bper[ae]\\b':'\\b'+item+'\\b','i').test(i.name))));
+ await all().check();assert.equal((await resultIds()).length,0);await any().check();assert.deepEqual((await resultIds()).sort(),exactAny.sort());
+ await page.locator('#close-extras').click();
+ await page.locator('[data-extra="dinner"]').click();assert.ok(await any().isChecked());assert.deepEqual((await resultIds()).sort(),exactAny.sort());
+ await page.getByRole('button',{name:'Rimuovi noci',exact:true}).click();
+ const pearChocolate=await resultIds();assert.ok(pearChocolate.length>0);await all().check();assert.ok((await resultIds()).length<pearChocolate.length);
+ await any().check();assert.deepEqual((await resultIds()).sort(),pearChocolate.sort());
+ // Use a pair that co-occurs, to confirm the stricter mode is still useful.
+ await page.getByRole('button',{name:'Rimuovi pere',exact:true}).click();await page.getByRole('button',{name:'Rimuovi cioccolato',exact:true}).click();
+ await page.locator('#pantry-input').fill('patate, funghi');await page.locator('#find-dinner').click();const anyIds=await resultIds();assert.ok(anyIds.length>0&&anyIds.length<seed.length);
+ await all().check();let ids=await resultIds();assert.ok(ids.length>0&&ids.length<anyIds.length);assert.ok(ids.every(id=>{const r=seed.find(x=>x.id===id);return r.ingredients.some(i=>/patat/i.test(i.name))&&r.ingredients.some(i=>/fungh/i.test(i.name));}));
+ await page.locator('#pantry-input').fill('ingrediente inesistente');await page.locator('#find-dinner').click();assert.equal(await page.locator('.pantry-chip').count(),3);assert.equal((await resultIds()).length,0);
+ await any().check();assert.deepEqual((await resultIds()).sort(),anyIds.sort());
  await page.getByRole('button',{name:'Rimuovi ingrediente inesistente',exact:true}).click();
- await page.getByRole('button',{name:'Rimuovi patate',exact:true}).click(); // leave only mushrooms
+ await page.getByRole('button',{name:'Rimuovi patate',exact:true}).click();
  await page.locator('#extra-time').selectOption('30');ids=await resultIds();assert.ok(ids.length>0);assert.ok(ids.every(id=>seed.find(r=>r.id===id).ingredients.some(i=>/fungh/i.test(i.name))));
+ assert.equal(await page.locator('#extras-dialog').evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
  await page.locator('#close-extras').click();
  await page.locator('[data-extra="menu"]').click();await page.locator('#generate-menu').click();assert.ok(await page.locator('.generated-course .extra-recipe').count()>1);await page.locator('#save-generated').click();await page.locator('#workspace .planner-entry').first().waitFor();
  await page.locator('#nav-all').click();await page.locator('[data-extra="stats"]').click();assert.match(await page.locator('#extras-body').textContent(),/1 volta/);await page.locator('#close-extras').click();
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('ricettario-activity-v1')).pending.length===0);
  assert.equal(events.filter(e=>e.kind==='cook').length,1);assert.equal(events.filter(e=>e.kind==='alternative_set').length,3);assert.equal(events.filter(e=>e.kind==='alternative_remove').length,1);assert.deepEqual(errors,[]);
- await page.screenshot({path:'/tmp/ricettario-v31-mobile.png',fullPage:false});
+ await page.screenshot({path:'/tmp/ricettario-v34-mobile.png',fullPage:false});
  console.log('Mobile: independent votes, favorites, stats, pantry, dinner, menu, substitutions, cooking controls, sync OK');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1);});

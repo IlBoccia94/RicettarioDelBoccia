@@ -39,6 +39,13 @@ assert.deepEqual(search([]),['a','b','c']); // no ingredient filter is valid
 const fungus=I.suggest(seed,{available:['funghi'],ingredientMatch:'all'});
 assert.ok(fungus.length>0&&fungus.length<seed.length);
 assert.ok(fungus.every(x=>x.r.ingredients.some(i=>/fungh/i.test(i.name))));
+const ingredientExample=['pere','noci','cioccolato'];const oneAtATime=new Set(ingredientExample.flatMap(i=>I.suggest(seed,{available:[i],ingredientMatch:'any'}).map(x=>x.r.id)));
+const anyExample=I.suggest(seed,{available:ingredientExample,ingredientMatch:'any'});
+assert.deepEqual(new Set(anyExample.map(x=>x.r.id)),oneAtATime);
+assert.ok(anyExample.length>0&&anyExample.length>I.suggest(seed,{available:ingredientExample,ingredientMatch:'all'}).length);
+const nutmeg={...recipe,id:'nutmeg',ingredients:[{name:'sale, pepe e noce moscata'}]};
+assert.equal(I.suggest([nutmeg],{available:['noci'],ingredientMatch:'any'}).length,0);
+assert.equal(I.suggest([nutmeg],{available:['noce moscata'],ingredientMatch:'any'}).length,1);
 for(const p of I.presets){const {items}=I.menu(seed,p,{diet:'Vegana'},()=>.5);const chosen=items.filter(x=>x.recipe);assert.equal(new Set(chosen.map(x=>x.recipe.id)).size,chosen.length);assert.ok(chosen.length);for(const x of chosen)assert.ok(I.categories(x.recipe).some(c=>x.course.split(' / ').includes(c)));}
 assert.ok(I.alternatives('Philadelphia vegetale').length);assert.ok(I.alternatives('pinoli').every(x=>!x.name.includes('pinoli')));
 console.log('Intelligence: activity reducer, pantry, filters, menu and alternatives OK');

@@ -33,6 +33,8 @@ function matches(ingredient,available){
  if(/\b(secchi|secche|sott olio|concentrato|sur gelati|in scatola)\b/.test(n)&&!n.startsWith(x+' '))return false;
  if(x==='pomodoro'&&/\b(?:secchi|secche)\b/.test(n))return false;
  if(x==='patata'&&/\bdolci?\b/.test(n))return false;
+ // A walnut is not nutmeg or coconut, despite the shared word in Italian.
+ if(x==='noce'&&/^noce (?:moscat[ae]|di cocco|del brasile|pecan)\b/.test(n))return false;
  return n.startsWith(x+' ')||n.endsWith(' '+x)&&/^(spicchio|foglia|mazzetto|rametto|scorza|succo)\b/.test(n);
  });
 }
