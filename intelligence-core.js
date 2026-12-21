@@ -48,6 +48,15 @@ function ingredientMatches(ingredient,requested){
  const parts=String(ingredient||'').replace(/\([^)]*\)/g,'').split(/[,;]|\s+(?:e|o|oppure)\s+/i);
  return parts.length>1&&parts.some(part=>matches(part,[requested]));
 }
+// Exclusions are broader than desired-ingredient searches: a derivative (e.g. flour
+// made from chickpeas) can contain an ingredient even if it is not the same food.
+function excludedIngredientMatches(ingredient,requested){
+ if(ingredientMatches(ingredient,requested))return true;
+ const n=canonical(ingredient),x=canonical(requested);
+ if(!x)return false;
+ if(x==='noce'&&/\bnoce (?:moscat[ae]|di cocco|del brasile|pecan)\b/.test(n))return false;
+ return (' '+n+' ').includes(' '+x+' ');
+}
 function coverage(r,available,basics=true){const required=(r.ingredients||[]).filter(i=>!optional(i.name)&&!(basics&&staple(i.name)));const have=required.filter(i=>matches(i.name,available)),missing=required.filter(i=>!matches(i.name,available));return {have,missing,required:required.length,ratio:required.length?have.length/required.length:1};}
 const categories=r=>Array.isArray(r.categories)&&r.categories.length?r.categories:[r.category];
 const time=r=>(+r.prep||0)+(+(r.cookMax??r.cook)||0)+(+(r.restMax??r.rest)||0);
@@ -55,6 +64,7 @@ function suggest(recipes,filters={}){
  const a=(filters.available||[]).filter(s=>typeof s==='string'&&normalize(s));
  const ingredientMatch=filters.ingredientMatch||(filters.matchOnly?'any':'none');
  return recipes.filter(r=>(!filters.time||time(r)<=filters.time)&&(!filters.difficulty||r.difficulty===filters.difficulty)&&(!filters.category||categories(r).includes(filters.category))&&(!filters.diet||r.diet===filters.diet)&&(!filters.glutenFree||r.glutenFree===true)&&(filters.status!=='untried'||!filters.getActivity?.(r.id).tried)&&(filters.status!=='tried'||filters.getActivity?.(r.id).tried))
+ .filter(r=>!(filters.excluded||[]).some(requested=>(r.ingredients||[]).some(i=>excludedIngredientMatches(i.name,requested))))
  .map(r=>({r,...coverage(r,a,filters.basics!==false),matchedIngredients:a.filter(requested=>(r.ingredients||[]).some(i=>ingredientMatches(i.name,requested)))}))
  .filter(x=>ingredientMatch==='all'?x.matchedIngredients.length===a.length:ingredientMatch==='any'?x.matchedIngredients.length>0:true)
  .sort((a,b)=>a.missing.length===0&&b.missing.length!==0?-1:b.missing.length===0&&a.missing.length!==0?1:b.ratio-a.ratio||a.missing.length-b.missing.length||time(a.r)-time(b.r)||a.r.title.localeCompare(b.r.title,'it'));

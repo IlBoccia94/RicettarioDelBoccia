@@ -69,3 +69,22 @@ body:has(#timer-banner.timer-finished:not([hidden])) main{padding-bottom:150px}b
 
 /* Natural-language ingredient matching, visible directly below the pantry chips. */
 .ingredient-match-choices{min-width:0;margin:0;padding:9px;border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.ingredient-match-choices legend{font-weight:650;font-size:13px;color:var(--green);padding:0 6px}.ingredient-match-choices .ingredient-choice{display:flex;align-items:flex-start;gap:9px;margin:0;border:1px solid var(--line);border-radius:9px;background:var(--white);cursor:pointer;padding:10px;line-height:1.35;min-width:0}.ingredient-choice input[type=radio]{width:18px;height:18px;min-height:0;margin:2px 0 0;flex-shrink:0;accent-color:var(--green)}.ingredient-choice span{min-width:0}.ingredient-choice strong{display:block;color:var(--ink);font-size:13px}.ingredient-choice small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.ingredient-choice:has(input:checked){background:var(--sage);border-color:#9cae98}.ingredient-choice:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}@media(max-width:500px){.ingredient-match-choices{grid-template-columns:1fr}}
+
+/* The shared pantry inventory and dinner ideas are separate workflows. */
+.pantry-sync{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stock-form,.stock-recipes{padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--white);display:grid;gap:12px}
+.stock-form h3,.stock-recipes h3{margin:0}
+.stock-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stock-fields input{min-width:0;width:100%}
+.stock-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.stock-item>div:first-child{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:2px}
+.stock-actions{display:flex;gap:6px;flex-shrink:0}
+.stock-actions .button{padding:6px 10px;min-height:36px;font-size:13px}
+.stock-notice{margin:8px 0;padding:10px 12px;border-radius:10px;background:#fff3d4;color:#755014;font-size:14px}
+.stock-notice.expired{background:#f9e4e0;color:#9e3737}
+.stock-item .expired{color:#9e3737}.stock-item .expiring{color:#886016}
+.dinner-pick{background:#e8f0e9;border:1px solid #aebfad;border-radius:15px;padding:12px 14px}
+.dinner-pick h3{margin:0 0 8px}
+@media(max-width:400px){.stock-fields{grid-template-columns:1fr}.stock-item{gap:6px}.stock-actions .button{padding:5px 8px}}
+#extras-body .stock-item small.expired{color:#9e3737}
+#extras-body .stock-item small.expiring{color:#886016}

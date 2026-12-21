@@ -1,10 +1,10 @@
-const VERSION = '35';
+const VERSION = '36';
 const CACHE = 'boccia-ricettario-v'+VERSION;
 const scope = new URL(self.registration.scope);
 const url = path => new URL(path,scope).href;
 const INDEX = url('index.html?v='+VERSION);
 const SHELL = [
-  'index.html?v='+VERSION,'styles.css?v='+VERSION,'catalog-cache.js?v='+VERSION,'planner.js?v='+VERSION,'app.js?v='+VERSION,'timer-alarm.js?v='+VERSION,'workspace.js?v='+VERSION,'sync-core.js?v='+VERSION,'sync-config.js?v='+VERSION,'sync.js?v='+VERSION,'importer-core.js?v='+VERSION,'recipe-import.js?v='+VERSION,'intelligence-core.js?v='+VERSION,'activity.js?v='+VERSION,'extras.js?v='+VERSION,
+  'index.html?v='+VERSION,'styles.css?v='+VERSION,'catalog-cache.js?v='+VERSION,'planner.js?v='+VERSION,'app.js?v='+VERSION,'timer-alarm.js?v='+VERSION,'workspace.js?v='+VERSION,'sync-core.js?v='+VERSION,'sync-config.js?v='+VERSION,'sync.js?v='+VERSION,'importer-core.js?v='+VERSION,'recipe-import.js?v='+VERSION,'intelligence-core.js?v='+VERSION,'activity.js?v='+VERSION,'pantry-core.js?v='+VERSION,'pantry.js?v='+VERSION,'extras.js?v='+VERSION,
   'manifest.webmanifest?v='+VERSION,'manifest.webmanifest','assets/millefoglie.webp','assets/tartufini-nocciolata.webp','assets/olive-croccanti.webp','assets/zucchine-ripiene.webp','assets/polpette-glassate.webp','assets/gnocchi-funghi-pomodori-secchi-noci.webp','assets/strudel-patate-funghi.webp',
   'assets/pasta-pere-noci-philadelphia.webp',
   'assets/risotto-zafferano-zucchine-limone.webp',
