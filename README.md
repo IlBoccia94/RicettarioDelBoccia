@@ -100,3 +100,7 @@ Nuovo marchio approvato (cuore blu e rosso, posate e ricettario): logo nell'inte
 ## Versione 34 — Quali ricette vuoi vedere?
 
 Nella dispensa e in «Cosa cucino stasera?» le due scelte sono disponibili direttamente sotto gli ingredienti: **Almeno uno degli ingredienti** (predefinita, unione dei risultati) e **Tutti gli ingredienti insieme** (solo ricette che contengono ogni ingrediente selezionato). I risultati indicano quali ingredienti sono stati trovati. I filtri per tempo, alimentazione, tipologia e difficoltà continuano a restringere l'elenco. Senza ingredienti, la cena usa soltanto gli altri filtri e la dispensa invita a compilare la lista. La ricerca distingue anche noci e noce moscata.
+
+## Versione 35 — Monogramma S/L
+
+L'opzione 11 scelta da Simone sostituisce il logo, la favicon e le icone PWA con il monogramma dorato S/L e le palline rossa e blu su fondo verde. Nuove risorse `icon-monogram-*`, inclusa la variante maskable con margine adattivo; invariati ID, scope, dati condivisi e funzionalità.
