@@ -6,30 +6,30 @@
   <meta name="theme-color" content="#263a31">
   <meta name="description" content="Il nostro ricettario — tutte le tue ricette, in cucina e ovunque.">
   <title>Il nostro ricettario</title>
-  <link rel="manifest" href="manifest.webmanifest?v=36">
-  <link rel="icon" href="assets/icon-monogram-192.png">
-  <link rel="apple-touch-icon" href="assets/icon-monogram-192.png">
-  <link rel="stylesheet" href="styles.css?v=36">
-  <script defer src="planner.js?v=36"></script>
-  <script defer src="catalog-cache.js?v=36"></script>
-  <script defer src="app.js?v=36"></script>
-  <script defer src="timer-alarm.js?v=36"></script>
-  <script defer src="workspace.js?v=36"></script>
-  <script defer src="sync-core.js?v=36"></script>
-  <script defer src="sync-config.js?v=36"></script>
-  <script defer src="intelligence-core.js?v=36"></script>
-  <script defer src="activity.js?v=36"></script>
-  <script defer src="pantry-core.js?v=36"></script>
-  <script defer src="pantry.js?v=36"></script>
-  <script defer src="extras.js?v=36"></script>
-  <script defer src="sync.js?v=36"></script>
-  <script defer src="importer-core.js?v=36"></script>
-  <script defer src="recipe-import.js?v=36"></script>
+  <link rel="manifest" href="manifest.webmanifest?v=37">
+  <link rel="icon" href="assets/icon-botanico-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-botanico-192.png">
+  <link rel="stylesheet" href="styles.css?v=37">
+  <script defer src="planner.js?v=37"></script>
+  <script defer src="catalog-cache.js?v=37"></script>
+  <script defer src="app.js?v=37"></script>
+  <script defer src="timer-alarm.js?v=37"></script>
+  <script defer src="workspace.js?v=37"></script>
+  <script defer src="sync-core.js?v=37"></script>
+  <script defer src="sync-config.js?v=37"></script>
+  <script defer src="intelligence-core.js?v=37"></script>
+  <script defer src="activity.js?v=37"></script>
+  <script defer src="pantry-core.js?v=37"></script>
+  <script defer src="pantry.js?v=37"></script>
+  <script defer src="extras.js?v=37"></script>
+  <script defer src="sync.js?v=37"></script>
+  <script defer src="importer-core.js?v=37"></script>
+  <script defer src="recipe-import.js?v=37"></script>
 </head>
 <body>
   <header class="topbar" inert>
     <div class="top-inner">
-      <a class="brand" href="#" aria-label="Il nostro ricettario, tutte le ricette"><img class="logo" src="assets/icon-monogram-192.png" width="44" height="44" alt="" aria-hidden="true"><span>Il nostro<small>ricettario</small></span></a>
+      <a class="brand" href="#" aria-label="Il nostro ricettario, tutte le ricette"><img class="logo" src="assets/icon-botanico-192.png" width="44" height="44" alt="" aria-hidden="true"><span>Il nostro<small>ricettario</small></span></a>
       <nav aria-label="Navigazione principale"><button class="nav-button active" id="nav-all">Ricette</button><button class="nav-button" id="nav-favorites">✓ Provati</button><button class="nav-button" id="nav-menus">Menu</button><button class="nav-button" id="nav-shopping">Spesa</button></nav>
       <button class="button primary" id="new-recipe"><span aria-hidden="true">＋</span> <span>Nuova ricetta</span></button>
     </div>
@@ -37,7 +37,7 @@
   <main id="main">
     <div class="sync-strip"><span id="sync-status" class="sync-status" role="status"><span class="sync-dot"></span><span id="sync-message">Avvio sincronizzazione…</span><small id="activity-status" aria-live="polite"></small></span><button class="text-button" type="button" id="sync-now">Sincronizza ora</button><button class="button subtle" type="button" id="sync-resolve" hidden>Risolvi conflitto</button></div>
     <section id="catalog" inert>
-      <div class="heading"><div><p class="eyebrow">LA TUA COLLEZIONE</p><h1>In cucina con <em>Simo e Lety</em></h1><p class="intro">Le ricette da provare, da ricordare e da rifare.</p></div><div class="catalog-actions"><button class="button subtle" id="install" hidden>Installa app</button><button class="button subtle" id="refresh-app" aria-label="Aggiorna app" title="Aggiorna app"><span class="refresh-symbol" aria-hidden="true">↻</span><span class="refresh-label">Aggiorna</span></button><button class="button subtle" id="export-data">Esporta</button><button class="button subtle" id="import-data">Importa backup</button><button class="button primary" id="import-recipes">Importa ricette</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div>
+      <div class="heading"><div><p class="eyebrow">LA TUA COLLEZIONE</p><h1>Due palline <em>in cucina</em></h1><p class="intro">Le ricette da provare, da ricordare e da rifare.</p></div><div class="catalog-actions"><button class="button subtle" id="install" hidden>Installa app</button><button class="button subtle" id="refresh-app" aria-label="Aggiorna app" title="Aggiorna app"><span class="refresh-symbol" aria-hidden="true">↻</span><span class="refresh-label">Aggiorna</span></button><button class="button subtle" id="export-data">Esporta</button><button class="button subtle" id="import-data">Importa backup</button><button class="button primary" id="import-recipes">Importa ricette</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div>
       <div class="discovery-grid" aria-label="Strumenti del ricettario">
         <button type="button" class="discovery-button" data-extra="pantry"><span aria-hidden="true">🥕</span><strong>Dispensa del miracolo</strong></button>
         <button type="button" class="discovery-button" data-extra="dinner"><span aria-hidden="true">🍳</span><strong>Cosa cucino stasera?</strong></button>
