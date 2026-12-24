@@ -6,25 +6,25 @@
   <meta name="theme-color" content="#263a31">
   <meta name="description" content="Il nostro ricettario — tutte le tue ricette, in cucina e ovunque.">
   <title>Il nostro ricettario</title>
-  <link rel="manifest" href="manifest.webmanifest?v=37">
+  <link rel="manifest" href="manifest.webmanifest?v=38">
   <link rel="icon" href="assets/icon-botanico-192.png">
   <link rel="apple-touch-icon" href="assets/icon-botanico-192.png">
-  <link rel="stylesheet" href="styles.css?v=37">
-  <script defer src="planner.js?v=37"></script>
-  <script defer src="catalog-cache.js?v=37"></script>
-  <script defer src="app.js?v=37"></script>
-  <script defer src="timer-alarm.js?v=37"></script>
-  <script defer src="workspace.js?v=37"></script>
-  <script defer src="sync-core.js?v=37"></script>
-  <script defer src="sync-config.js?v=37"></script>
-  <script defer src="intelligence-core.js?v=37"></script>
-  <script defer src="activity.js?v=37"></script>
-  <script defer src="pantry-core.js?v=37"></script>
-  <script defer src="pantry.js?v=37"></script>
-  <script defer src="extras.js?v=37"></script>
-  <script defer src="sync.js?v=37"></script>
-  <script defer src="importer-core.js?v=37"></script>
-  <script defer src="recipe-import.js?v=37"></script>
+  <link rel="stylesheet" href="styles.css?v=38">
+  <script defer src="planner.js?v=38"></script>
+  <script defer src="catalog-cache.js?v=38"></script>
+  <script defer src="app.js?v=38"></script>
+  <script defer src="timer-alarm.js?v=38"></script>
+  <script defer src="workspace.js?v=38"></script>
+  <script defer src="sync-core.js?v=38"></script>
+  <script defer src="sync-config.js?v=38"></script>
+  <script defer src="intelligence-core.js?v=38"></script>
+  <script defer src="activity.js?v=38"></script>
+  <script defer src="pantry-core.js?v=38"></script>
+  <script defer src="pantry.js?v=38"></script>
+  <script defer src="extras.js?v=38"></script>
+  <script defer src="sync.js?v=38"></script>
+  <script defer src="importer-core.js?v=38"></script>
+  <script defer src="recipe-import.js?v=38"></script>
 </head>
 <body>
   <header class="topbar" inert>
@@ -101,7 +101,15 @@
         <label>Preparazione (min)<input type="number" id="edit-prep" min="0" max="9999" required></label><label>Cottura (min)<input type="number" id="edit-cook" min="0" max="9999" required></label><label>Cottura massima (min, facoltativo)<input type="number" id="edit-cook-max" min="0" max="9999"></label>
         <label>Riposo (min)<input type="number" id="edit-rest" min="0" max="9999" required></label>
         <label>Riposo massimo (min, facoltativo)<input type="number" id="edit-rest-max" min="0" max="9999"></label>
-        <label class="wide">Foto (URL HTTPS, facoltativo)<input id="edit-image" placeholder="https://..."></label>
+        <fieldset class="wide cover-editor"><legend>Immagine principale</legend>
+          <div class="cover-preview photo"><span class="photo-placeholder" id="edit-cover-placeholder">Nessuna immagine</span><img id="edit-cover-preview" alt="Anteprima immagine principale" hidden></div>
+          <p class="muted">È la foto che compare nella raccolta e nella scheda della ricetta.</p>
+          <div id="edit-cover-upload"><label>Scegli una foto dalla galleria o dal dispositivo<input type="file" id="edit-cover-file" accept="image/*"></label><label id="edit-cover-code-field" hidden>Codice condiviso per il caricamento<input id="edit-cover-code" type="password" maxlength="128" autocomplete="off"></label><p class="muted" id="edit-cover-help">La foto verrà compressa e condivisa al salvataggio. Non caricare immagini private.</p></div>
+          <p class="muted" id="edit-cover-first" hidden>Salva prima la ricetta, poi riaprila per caricare una foto dal dispositivo.</p>
+          <label>Oppure inserisci un URL HTTPS (facoltativo)<input id="edit-image" placeholder="https://..."></label>
+          <button type="button" class="button subtle" id="edit-cover-remove">Rimuovi immagine</button>
+          <p id="edit-cover-status" role="status" aria-live="polite"></p>
+        </fieldset>
       </div>
       <h3>Ingredienti</h3><div class="ingredient-labels"><span>Quantità</span><span>Max (fac.)</span><span>Unità</span><span>Ingrediente</span><span></span></div><div id="ingredient-editor"></div><button type="button" class="button subtle" id="add-ingredient">＋ Ingrediente</button>
       <h3>Procedimento</h3><label>Scrivi un passaggio per riga<textarea id="edit-steps" rows="6" required placeholder="Prepara gli ingredienti..."></textarea></label>
@@ -117,3 +125,4 @@
   <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
+

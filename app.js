@@ -163,23 +163,62 @@ function clearGlutenFree(){ $('edit-gluten-free').checked=false; }
 function addIngredient(i={amount:null,unit:'',name:''}){
   const row=document.createElement('div');row.className='ingredient-row';row.innerHTML='<input aria-label="Quantità" type="number" min="0" step="any" placeholder="q.b." value="'+safeText(i.amount??'')+'"><input aria-label="Quantità massima (facoltativa)" type="number" min="0" step="any" placeholder="max" value="'+safeText(i.amountMax??'')+'"><input aria-label="Unità" placeholder="g / ml" value="'+safeText(i.unit)+'"><input aria-label="Nome ingrediente" placeholder="Ingrediente" value="'+safeText(i.name)+'" required><button type="button" class="icon-button" aria-label="Rimuovi ingrediente">×</button>';row.querySelector('input[aria-label="Nome ingrediente"]').oninput=clearGlutenFree;row.querySelector('button').onclick=()=>{clearGlutenFree();if($('ingredient-editor').children.length>1)row.remove();else row.querySelectorAll('input').forEach(x=>x.value='');};$('ingredient-editor').append(row);
 }
-let importEditorCallback=null;
+let importEditorCallback=null,coverObjectURL='',coverUploading=false;
+function clearCoverFile(){
+  if(coverObjectURL)URL.revokeObjectURL(coverObjectURL);
+  coverObjectURL='';$('edit-cover-file').value='';$('edit-cover-code').value='';$('edit-cover-code').required=false;$('edit-cover-code-field').hidden=true;$('edit-cover-status').textContent='';
+}
+function refreshCoverPreview(){
+  const url=coverObjectURL||imageSource({image:$('edit-image').value});
+  const img=$('edit-cover-preview');img.hidden=!url;
+  $('edit-cover-placeholder').hidden=!!url;
+  if(url)img.src=url;else img.removeAttribute('src');
+  $('edit-cover-remove').disabled=!url&&!$('edit-image').value;
+}
+$('edit-cover-preview').onerror=()=>{ $('edit-cover-preview').hidden=true;$('edit-cover-placeholder').hidden=false; };
+$('edit-cover-file').onchange=()=>{
+  const file=$('edit-cover-file').files[0];
+  if(coverObjectURL)URL.revokeObjectURL(coverObjectURL);coverObjectURL='';
+  $('edit-cover-status').textContent='';
+  if(file&&file.size>30*1024*1024){clearCoverFile();$('edit-cover-status').textContent='Scegli una foto fino a 30 MB.';refreshCoverPreview();return;}
+  if(file){coverObjectURL=URL.createObjectURL(file);$('edit-cover-code-field').hidden=false;$('edit-cover-code').required=true;$('edit-cover-code').value=$('import-code')?.value||'';}
+  else clearCoverFile();
+  refreshCoverPreview();
+};
+$('edit-image').oninput=()=>{clearCoverFile();refreshCoverPreview();};
+$('edit-cover-remove').onclick=()=>{clearCoverFile();$('edit-image').value='';refreshCoverPreview();};
+$('editor').addEventListener('close',clearCoverFile);
+$('editor').addEventListener('cancel',e=>{if(coverUploading)e.preventDefault();});
+
 function openEditor(r=null,onImportEdit=null){
   importEditorCallback=onImportEdit;
   editingId=r?.id||null;$('recipe-form').reset();$('editor-title').textContent=onImportEdit?'Verifica ricetta importata':r?'Modifica ricetta':'Nuova ricetta';$('form-error').textContent='';
   const values={title:r?.title||'',description:r?.description||'',diet:r?.diet||'Vegana',difficulty:r?.difficulty||'Facile',servings:r?.servings??2,'servings-max':r?.servingsMax??'','serving-label':r?.servingLabel??'',prep:r?.prep??20,cook:r?.cook??0,'cook-max':r?.cookMax??'',rest:r?.rest??0,'rest-max':r?.restMax??'',image:r?.image||'',steps:r?.steps.join('\n')||'',ahead:r?.ahead||'',tips:r?.tips.join('\n')||''};Object.entries(values).forEach(([key,value])=>$('edit-'+key).value=value);
   checkboxes($('edit-category'),CATEGORIES,r?tools.categories(r):['Primo']);
-  $('edit-gluten-free').checked=r?.glutenFree===true;$('ingredient-editor').replaceChildren();(r?.ingredients||[{}]).forEach(i=>addIngredient(i));$('editor').showModal();$('edit-title').focus();
+  $('edit-gluten-free').checked=r?.glutenFree===true;$('ingredient-editor').replaceChildren();(r?.ingredients||[{}]).forEach(i=>addIngredient(i));clearCoverFile();$('edit-cover-upload').hidden=!r||!!onImportEdit;$('edit-cover-first').hidden=!!r&&!onImportEdit;refreshCoverPreview();$('editor').showModal();$('edit-title').focus();
 }
 const lineList=id=>$(id).value.split('\n').map(s=>s.trim()).filter(Boolean);
-$('recipe-form').onsubmit=e=>{
-  e.preventDefault();const old=recipes().find(r=>r.id===editingId);
+$('recipe-form').onsubmit=async e=>{
+  e.preventDefault();if(coverUploading)return;const old=recipes().find(r=>r.id===editingId);
   const ingredients=[...$('ingredient-editor').children].map(row=>{const [amount,max,unit,name]=row.querySelectorAll('input');return {amount:amount.value===''?null:Number(amount.value),...(max.value===''?{}:{amountMax:Number(max.value)}),unit:unit.value.trim(),name:name.value.trim()};});
   const get=key=>$('edit-'+key).value.trim();
   const categories=choices('edit-category');if(!categories.length){$('form-error').textContent='Seleziona almeno una tipologia di piatto.';return;}
   const primary=categories.includes(old?.category)?old.category:categories[0];
   const r={id:old?.id||('ricetta-'+(crypto.randomUUID?.()||Date.now().toString(36))),title:get('title'),description:get('description'),category:primary,categories:[primary,...categories.filter(c=>c!==primary)],diet:get('diet'),glutenFree:$('edit-gluten-free').checked,difficulty:get('difficulty'),servings:Number(get('servings')),...(get('servings-max')?{servingsMax:Number(get('servings-max'))}:{}),...(get('serving-label')?{servingLabel:get('serving-label')}:{}),prep:Number(get('prep')),cook:Number(get('cook')),...(get('cook-max')?{cookMax:Number(get('cook-max'))}:{}),rest:Number(get('rest')),...(get('rest-max')?{restMax:Number(get('rest-max'))}:{}),image:get('image'),ingredients,steps:lineList('edit-steps'),ahead:get('ahead'),tips:lineList('edit-tips'),createdAt:old?.createdAt||new Date().toISOString()};
-  if(!isRecipe(r)|| (r.image&&!imageSource(r))){$('form-error').textContent='Controlla i campi obbligatori, i valori minimi e massimi (il massimo non può essere inferiore al minimo), e l’eventuale URL della foto (HTTPS).';return;}
+  const file=$('edit-cover-file').files[0];
+  if(!isRecipe(r)|| (!file&&r.image&&!imageSource(r))){$('form-error').textContent='Controlla i campi obbligatori, i valori minimi e massimi (il massimo non può essere inferiore al minimo), e l’eventuale URL della foto (HTTPS).';return;}
+  if(file){
+    if(!old||importEditorCallback){$('form-error').textContent='Salva prima la ricetta e riaprila per caricare la foto.';return;}
+    if(!navigator.onLine){$('form-error').textContent='Serve una connessione per caricare la foto. La ricetta non è stata modificata.';return;}
+    const form=$('recipe-form'),submit=form.querySelector('button[type="submit"]');coverUploading=true;form.inert=true;submit.textContent='Caricamento foto…';$('edit-cover-status').textContent='Caricamento immagine in corso…';$('form-error').textContent='';
+    try{
+      r.image=await window.Activity.uploadCover(old.id,file,$('edit-cover-code').value);
+      if(!imageSource(r))throw Error('Il server non ha restituito un’immagine valida.');
+    }catch(err){
+      $('form-error').textContent=err.message||'Caricamento non riuscito. Riprova.';$('edit-cover-status').textContent='Foto non salvata.';return;
+    }finally{coverUploading=false;form.inert=false;submit.textContent='Salva ricetta';}
+    if(!recipes().some(x=>x.id===old.id)){$('form-error').textContent='La ricetta è stata eliminata da un altro dispositivo.';return;}
+  }
   if(importEditorCallback){const done=importEditorCallback;importEditorCallback=null;done(r);$('editor').close();return;}
   state.overrides=[...state.overrides.filter(x=>x.id!==r.id),r];state.removed=state.removed.filter(id=>id!==r.id);if(old&&JSON.stringify([old.ingredients,old.steps])!==JSON.stringify([r.ingredients,r.steps]))delete state.checks[r.id];const ok=save();$('editor').close();selectedId=null;location.hash='ricetta/'+r.id;openRoute();if(ok)toast('Ricetta salvata. Sincronizzazione in corso se online.');
 };
@@ -220,3 +259,4 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
 }
 
 if(!persistent)toast('Memoria locale non disponibile. Esporta le ricette per conservarle.');
+

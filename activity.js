@@ -68,6 +68,17 @@
    for(let q=.83;q>=.35;q-=.1){const data=canvas.toDataURL('image/jpeg',q).split(',')[1];if(data&&data.length<=920000)return data;}throw Error('Foto troppo grande anche dopo la compressione.');
   }finally{image?.close?.();if(objectUrl)URL.revokeObjectURL(objectUrl);}
  }
+ async function uploadCover(recipe_id,file,code){
+  if(!navigator.onLine)throw Error('Serve una connessione per caricare la foto.');
+  if(!code||code.length<12)throw Error('Inserisci il codice condiviso di caricamento.');
+  const photo_id=crypto.randomUUID(),jpeg=await compress(file);
+  const response=await fetch(cfg.url+'/functions/v1/ricettario-photo',{method:'POST',headers:{...headers,'Content-Type':'application/json','x-import-code':code},body:JSON.stringify({action:'cover',recipe_id,photo_id,jpeg}),signal:AbortSignal.timeout(30000)});
+  const data=await response.json();
+  if(!response.ok||!data.ok)throw Error(data.error||'Caricamento non riuscito.');
+  const expected=cfg.url+'/storage/v1/object/public/ricettario-photos/'+encodeURIComponent(recipe_id)+'/cover-'+photo_id+'.jpg';
+  if(data.url!==expected)throw Error('Risposta del caricamento non valida.');
+  return expected;
+ }
  $('close-photo').onclick=()=>$('photo-dialog').close();
  $('photo-form').onsubmit=async e=>{e.preventDefault();const d=$('photo-dialog'),b=$('photo-submit'),err=$('photo-error');b.disabled=true;err.textContent='';
   try{if(!navigator.onLine)throw Error('Serve una connessione per caricare o rimuovere foto.');
@@ -78,7 +89,8 @@
    $('photo-code').value='';d.close();toast(remove?'Foto rimossa.':'Foto aggiunta!');sync();
   }catch(e){err.textContent=e.message||'Operazione non riuscita.';}finally{b.disabled=false;}
  };
- window.Activity={get,change,saveAlternative,removeAlternative,controls,detail,cooked,sync,backup:()=>[...cache,...pending]};
+ window.Activity={get,change,uploadCover,saveAlternative,removeAlternative,controls,detail,cooked,sync,backup:()=>[...cache,...pending]};
  window.addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync();});$('sync-now').addEventListener('click',sync);
  setInterval(sync,20000);setTimeout(sync,100);refresh();
 })();
+

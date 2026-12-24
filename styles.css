@@ -88,3 +88,15 @@ body:has(#timer-banner.timer-finished:not([hidden])) main{padding-bottom:150px}b
 @media(max-width:400px){.stock-fields{grid-template-columns:1fr}.stock-item{gap:6px}.stock-actions .button{padding:5px 8px}}
 #extras-body .stock-item small.expired{color:#9e3737}
 #extras-body .stock-item small.expiring{color:#886016}
+
+
+/* Immagine principale della ricetta */
+.cover-editor{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;margin:0;display:grid;gap:10px}
+.cover-editor legend{font-weight:700;font-size:13px;color:var(--green);padding:0 6px}
+.cover-preview{aspect-ratio:3/2;max-height:230px;border-radius:10px;width:100%}
+.cover-preview .photo-placeholder{font-size:18px}
+.cover-editor p{margin:0}
+#edit-cover-upload{display:grid;gap:8px;min-width:0}
+#edit-cover-file{font-size:13px;max-width:100%}
+#edit-cover-remove{justify-self:start}
+#edit-cover-status{font-size:13px;color:var(--accent)}

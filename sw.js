@@ -1,4 +1,4 @@
-const VERSION = '37';
+const VERSION = '38';
 const CACHE = 'boccia-ricettario-v'+VERSION;
 const scope = new URL(self.registration.scope);
 const url = path => new URL(path,scope).href;
@@ -46,7 +46,7 @@ const SHELL = [
   'assets/mozzarella-vegana-bocconcini.webp',
   'assets/hummus-ceci-tahina.webp',
   'assets/ragu-vegetale-funghi-noci.webp','assets/besciamella-vegana.webp','assets/farinata-ceci.webp','assets/piadine-fatte-in-casa.webp',
-  'assets/icon-botanico-192.png','assets/icon-botanico-512.png','assets/icon-botanico-maskable.png'
+  'assets/carbonara-vegana.webp','assets/icon-botanico-192.png','assets/icon-botanico-512.png','assets/icon-botanico-maskable.png'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL.map(path=>new Request(url(path),{cache:'reload'})))).then(()=>self.skipWaiting()));
@@ -72,3 +72,4 @@ self.addEventListener('fetch', event => {
     }
   })());
 });
+

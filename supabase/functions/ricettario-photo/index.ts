@@ -25,6 +25,16 @@ Deno.serve(async(req:Request)=>{
   if(!/^[a-zA-Z0-9_-]{1,160}$/.test(recipe)||!uuid.test(id))return reply(400,{error:'Ricetta o foto non valida.'});
   const exists=await fetch(url+'/rest/v1/ricettario_recipe_ids?id=eq.'+encodeURIComponent(recipe)+'&removed=eq.false&select=id',{headers:auth});
   if(!exists.ok||!(await exists.json()).length)return reply(404,{error:'Ricetta non trovata o non ancora sincronizzata.'});
+  // Covers use a separate immutable name and do not create gallery events.
+  if(body.action==='cover'){
+   if(typeof body.jpeg!=='string')return reply(400,{error:'Foto mancante.'});
+   const bytes=Uint8Array.from(atob(body.jpeg),c=>c.charCodeAt(0));
+   if(bytes.length<4||bytes.length>700000||bytes[0]!==255||bytes[1]!==216||bytes[2]!==255||bytes[bytes.length-2]!==255||bytes[bytes.length-1]!==217)return reply(400,{error:'Serve una foto JPEG valida entro 700 KB.'});
+   const path=recipe+'/cover-'+id+'.jpg';
+   const upload=await fetch(url+'/storage/v1/object/ricettario-photos/'+path,{method:'POST',headers:{...auth,'Content-Type':'image/jpeg','x-upsert':'false','Cache-Control':'3600'},body:bytes});
+   if(!upload.ok)return reply(502,{error:'Caricamento non riuscito.'});
+   return reply(200,{ok:true,url:url+'/storage/v1/object/public/ricettario-photos/'+path});
+  }
   const path=recipe+'/'+id+'.jpg';
   const event={event_id:crypto.randomUUID(),recipe_id:recipe,kind:'photo_add',photo_id:id,caption:String(body.caption||'').trim().slice(0,180)};
   const lookup=await fetch(url+'/rest/v1/ricettario_activity_events?recipe_id=eq.'+encodeURIComponent(recipe)+'&photo_id=eq.'+id+'&select=kind&order=sequence.desc&limit=1',{headers:auth});
@@ -50,3 +60,4 @@ Deno.serve(async(req:Request)=>{
   return reply(200,{ok:true});
  }catch{return reply(400,{error:'Foto o richiesta non valida.'});}
 });
+
