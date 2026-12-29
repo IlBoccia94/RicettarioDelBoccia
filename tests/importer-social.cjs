@@ -2,6 +2,11 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm'),{stripTypeScriptTypes}=require('node:module');
 const core=require('../importer-core');
 const id='abcdefghijk';
+const instagramShared='https://www.instagram.com/share/RBVwWK3cp/';
+assert.equal(core.socialLink('https://www.instagram.com/share/RBVwWK3cp').url,instagramShared);
+assert.equal(core.socialLink('https://www.instagram.com/share/reel/RBVwWK3cp/?igsh=abc').url,'https://www.instagram.com/share/reel/RBVwWK3cp/');
+assert.equal(core.socialLink('https://instagram.com/share/p/RBVwWK3cp?utm_source=abc').url,'https://www.instagram.com/share/p/RBVwWK3cp/');
+assert.equal(core.socialLink('https://www.instagram.com/share/').url,'');
 assert.deepEqual(core.socialLink('https://www.youtube.com/shorts/'+id+'?si=tracking'),{platform:'YouTube',url:'https://www.youtube.com/watch?v='+id,video:true});
 assert.equal(core.socialLink('https://youtu.be/'+id).url,'https://www.youtube.com/watch?v='+id);
 assert.equal(core.socialLink('https://www.instagram.com/reel/C0abc/?igsh=abc').url,'https://www.instagram.com/reel/C0abc/');
@@ -29,5 +34,22 @@ const req=body=>new Request('https://example.test',{method:'POST',headers:{origi
  r=await handler(req({mode:'media',files:[{mime:'video/mp4',data}]}));assert.equal(r.status,200);assert.equal(payload.input[1].type,'video');
  r=await handler(req({mode:'media',files:[{mime:'video/mp4',data:'JVBERi0='}]}));assert.equal(r.status,400);
  r=await handler(req({mode:'url',url:'https://www.instagram.com/reel/abc/'}));assert.equal(r.status,422);assert.equal(payload.tools[0].type,'url_context');
+ // Separate runtime: test public share redirects, block login/external redirects,
+ // and ensure only canonical public links go to Gemini.
+ let shareHandler,redirectTo='/reel/Abc_123/?igsh=tracking',shareStatus=302,googleRequests=0,instagramRequests=0;
+ vm.runInNewContext(stripTypeScriptTypes(fs.readFileSync(require('path').join(__dirname,'../supabase/functions/ricettario-import/index.ts'),'utf8')),{...context,Deno:{env:{get:k=>env[k]},serve:fn=>shareHandler=fn},fetch:async(url,opts)=>{
+  if(String(url).startsWith('https://www.instagram.com/')){
+   instagramRequests++;assert.equal(opts.redirect,'manual');assert.equal(opts.method,'GET');assert.ok(!opts.headers.Cookie);
+   return new Response(null,{status:shareStatus,headers:redirectTo?{location:redirectTo}:{}});
+  }
+  googleRequests++;assert.ok(String(url).startsWith('https://generativelanguage.googleapis.com/'));payload=JSON.parse(opts.body);
+  return new Response(JSON.stringify({steps:[{type:'url_context_result',status:'success'},{type:'model_output',content:[{type:'text',text:JSON.stringify({recipes:[{title:'Test',ingredients:['100 g ceci'],steps:['Cuoci']}]})}]}]}));
+ }});
+ r=await shareHandler(req({mode:'url',url:instagramShared}));assert.equal(r.status,200);assert.equal((await r.json()).source,'https://www.instagram.com/reel/Abc_123/');assert.ok(payload.input.endsWith('https://www.instagram.com/reel/Abc_123/'));
+ redirectTo='https://evil.example/';r=await shareHandler(req({mode:'url',url:instagramShared}));assert.equal(r.status,422);assert.equal(googleRequests,1);
+ redirectTo='/accounts/login/';r=await shareHandler(req({mode:'url',url:instagramShared}));assert.equal(r.status,422);assert.equal(googleRequests,1);
+ shareStatus=403;redirectTo='';r=await shareHandler(req({mode:'url',url:instagramShared}));assert.equal(r.status,422);assert.equal(googleRequests,1);
+ shareStatus=200;r=await shareHandler(req({mode:'url',url:instagramShared}));assert.equal(r.status,200);assert.equal((await r.json()).source,instagramShared);assert.equal(googleRequests,2);
+ shareStatus=302;redirectTo='/share/RBVwWK3cp/';r=await shareHandler(req({mode:'url',url:instagramShared}));assert.equal(r.status,422);assert.equal(googleRequests,2);assert.equal(instagramRequests,6);
  console.log('Social: riconoscimento, share, YouTube video, MIME, fallback URL non confermato OK');
 })().catch(err=>{console.error(err);process.exit(1);});
