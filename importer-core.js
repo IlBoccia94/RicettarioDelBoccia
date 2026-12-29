@@ -30,6 +30,31 @@ function ingredient(s){
 function integer(v,max,min=0){if(v===null||v===undefined||v==='')return null;const n=Number(v);return Number.isInteger(n)&&n>=min&&n<=max?n:null;}
 function isoMinutes(v){if(typeof v==='number')return integer(v,9999);const match=String(v??'').match(/^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/i);return match?integer(Number(match[1]||0)*1440+Number(match[2]||0)*60+Number(match[3]||0)+Math.ceil(Number(match[4]||0)/60),9999):null;}
 function safeUrl(s){try{const u=new URL(String(s));return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch{return '';}}
+// Exact host matches; never treat lookalike domains as social platforms.
+function socialLink(value){
+ const safe=safeUrl(value);if(!safe)return null;
+ const u=new URL(safe);if(u.port)return null;const host=u.hostname.toLowerCase(),path=u.pathname;
+ if(['youtube.com','www.youtube.com','m.youtube.com','youtu.be'].includes(host)){
+  const id=host==='youtu.be'?path.split('/')[1]:path==='/watch'?u.searchParams.get('v'):path.match(/^\/(?:shorts|embed|live)\/([\w-]+)\/?$/)?.[1];
+  return {platform:'YouTube',url:/^[\w-]{11}$/.test(id||'')?'https://www.youtube.com/watch?v='+id:'',video:true};
+ }
+ if(['instagram.com','www.instagram.com','m.instagram.com'].includes(host)){
+  const m=path.match(/^\/(reel|reels|p|tv)\/([\w-]+)\/?$/i);
+  return {platform:'Instagram',url:m?'https://www.instagram.com/'+(m[1]==='reels'?'reel':m[1])+'/'+m[2]+'/':'',video:true};
+ }
+ if(['tiktok.com','www.tiktok.com','m.tiktok.com','vm.tiktok.com','vt.tiktok.com'].includes(host)){
+  const full=path.match(/^\/@[\w.-]+\/video\/\d+\/?$/),short=/^\/[\w-]+\/?$/.test(path)&&['vm.tiktok.com','vt.tiktok.com'].includes(host),t=/^\/t\/[\w-]+\/?$/.test(path);
+  return {platform:'TikTok',url:full?'https://www.tiktok.com'+path:short||t?'https://'+host+path:'',video:true};
+ }
+ return null;
+}
+function sharedInput(search){
+ const p=new URLSearchParams(search),title=(p.get('share_title')||'').slice(0,200),text=(p.get('share_text')||'').slice(0,120000),url=(p.get('share_url')||'').slice(0,2048);
+ if(!title&&!text&&!url)return null;
+ const embedded=text.match(/https:\/\/[^\s<>"']+/i)?.[0]?.replace(/[),.;!]+$/,'')||'';
+ const link=safeUrl(url)||safeUrl(embedded);
+ const body=text.replace(embedded,'').trim();return {url:link,text:[(!link||body)?title:'',body].filter(Boolean).join('\n').trim().slice(0,120000)};
+}
 function parseYield(s){const m=String(s??'').match(/(?:^|\b)(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?(?:\s*([\p{L}]+))?/u);return m?{servings:integer(m[1],100,1),servingsMax:integer(m[2],100,1),servingLabel:m[3]||''}:{};}
 function normalize(raw,source=''){
  if(!raw||typeof raw!=='object')return null;
@@ -79,5 +104,5 @@ function jsonLdRecipes(value,source=''){
  const result=normalize({title:x.name,description:x.description,ingredients:x.recipeIngredient,steps,...parseYield([x.recipeYield].flat()[0]),prep:isoMinutes(x.prepTime),cook:isoMinutes(x.cookTime),rest:null,image,categories:cats,diet},source);if(result)out.push(result);}
  return out;
 }
-return {parseText,ingredient,normalize,jsonLdRecipes,titleKey,safeUrl,categories,diets,difficulties};
+return {parseText,ingredient,normalize,jsonLdRecipes,titleKey,safeUrl,socialLink,sharedInput,categories,diets,difficulties};
 });
