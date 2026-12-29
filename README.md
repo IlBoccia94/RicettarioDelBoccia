@@ -128,3 +128,7 @@ Nell'editor di una ricetta già salvata si può scegliere una foto dal dispositi
 ## Versione 40 — link Instagram condivisi
 
 Riconosce anche gli URL pubblici /share/ (incluse le varianti /share/reel/ e /share/p/). Il backend prova a risolvere i redirect HTTP su domini Instagram consentiti, senza credenziali, senza oltrepassare login o protezioni; se l’accesso è bloccato propone il link diretto, la descrizione o il video autorizzato. La lettura del contenuto dipende sempre dalla disponibilità pubblica.
+
+### Rettifica backend v40 — lettura Instagram in due fasi
+
+Per i link Instagram, prima viene usato il tool ufficiale URL Context di GenerateContent senza schema JSON; si verifica esplicitamente che il risultato indichi successo per lo stesso post. Solo allora una seconda chiamata Interactions organizza il testo in una bozza strutturata. In caso di errore di accesso, metadata assenti, URL diverso, testo mancante o quota esaurita non viene creata una ricetta e si restituisce una diagnosi distinta. Le richieste restano protette dal codice condiviso e dalla quota del modello già configurato; non sono stati aggiunti servizi o modalità a pagamento. Non occorre aggiornare la PWA: la modifica è solo sul backend.
