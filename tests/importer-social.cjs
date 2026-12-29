@@ -1,0 +1,33 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm'),{stripTypeScriptTypes}=require('node:module');
+const core=require('../importer-core');
+const id='abcdefghijk';
+assert.deepEqual(core.socialLink('https://www.youtube.com/shorts/'+id+'?si=tracking'),{platform:'YouTube',url:'https://www.youtube.com/watch?v='+id,video:true});
+assert.equal(core.socialLink('https://youtu.be/'+id).url,'https://www.youtube.com/watch?v='+id);
+assert.equal(core.socialLink('https://www.instagram.com/reel/C0abc/?igsh=abc').url,'https://www.instagram.com/reel/C0abc/');
+assert.equal(core.socialLink('https://vm.tiktok.com/ZABC/?x=1').url,'https://vm.tiktok.com/ZABC/');
+assert.equal(core.socialLink('https://www.tiktok.com/@chef/video/1234?x=1').url,'https://www.tiktok.com/@chef/video/1234');
+assert.equal(core.socialLink('https://instagram.com.evil.example/reel/abc/'),null);
+assert.equal(core.socialLink('https://www.youtube.com/playlist?list=abc').url,'');
+assert.equal(core.sharedInput('?share_title=Instagram&share_text=https%3A%2F%2Fwww.instagram.com%2Freel%2Fabc%2F').text,'');
+assert.equal(core.sharedInput('?share_text=Ingredienti%0A100g+ceci').text,'Ingredienti\n100g ceci');
+assert.equal(core.sharedInput('?share_url=javascript:alert(1)').url,'');
+assert.equal(core.sharedInput('?refresh=123'),null);
+let handler, payload, calls=0;
+const env={RICETTARIO_IMPORT_CODE:'secret-for-tests-123',RICETTARIO_GEMINI_API_KEY:'fake'};
+const context={Deno:{env:{get:k=>env[k]},serve:fn=>handler=fn},Response,Request,URL,TextEncoder,TextDecoder,AbortSignal,crypto,atob,console,fetch:async(url,opts)=>{
+ calls++;payload=JSON.parse(opts.body);
+ assert.ok(String(url).startsWith('https://generativelanguage.googleapis.com/'));
+ return new Response(JSON.stringify({steps:[{type:'model_output',content:[{type:'text',text:JSON.stringify({recipes:[{title:'Test',ingredients:['100 g ceci'],steps:['Cuoci']}]})}]}]}));
+}};
+vm.runInNewContext(stripTypeScriptTypes(fs.readFileSync(require('path').join(__dirname,'../supabase/functions/ricettario-import/index.ts'),'utf8')),context);
+const req=body=>new Request('https://example.test',{method:'POST',headers:{origin:'https://ilboccia94.github.io','x-import-code':env.RICETTARIO_IMPORT_CODE},body:JSON.stringify(body)});
+(async()=>{
+ let r=await handler(req({mode:'youtube',url:'https://www.youtube.com/watch?v='+id}));assert.equal(r.status,200);assert.equal(payload.input[1].type,'video');assert.equal(payload.input[1].uri,'https://www.youtube.com/watch?v='+id);assert.equal(payload.tools,undefined);
+ r=await handler(req({mode:'youtube',url:'https://evil.example/watch?v='+id}));assert.equal(r.status,422);assert.equal(calls,1);
+ const data=Buffer.from([0,0,0,24,102,116,121,112,105,115,111,109,0,0,0,0,0,0,0,0,0,0,0,0]).toString('base64');
+ r=await handler(req({mode:'media',files:[{mime:'video/mp4',data}]}));assert.equal(r.status,200);assert.equal(payload.input[1].type,'video');
+ r=await handler(req({mode:'media',files:[{mime:'video/mp4',data:'JVBERi0='}]}));assert.equal(r.status,400);
+ r=await handler(req({mode:'url',url:'https://www.instagram.com/reel/abc/'}));assert.equal(r.status,422);assert.equal(payload.tools[0].type,'url_context');
+ console.log('Social: riconoscimento, share, YouTube video, MIME, fallback URL non confermato OK');
+})().catch(err=>{console.error(err);process.exit(1);});
