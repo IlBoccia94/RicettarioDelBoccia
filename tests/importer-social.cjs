@@ -33,23 +33,45 @@ const req=body=>new Request('https://example.test',{method:'POST',headers:{origi
  const data=Buffer.from([0,0,0,24,102,116,121,112,105,115,111,109,0,0,0,0,0,0,0,0,0,0,0,0]).toString('base64');
  r=await handler(req({mode:'media',files:[{mime:'video/mp4',data}]}));assert.equal(r.status,200);assert.equal(payload.input[1].type,'video');
  r=await handler(req({mode:'media',files:[{mime:'video/mp4',data:'JVBERi0='}]}));assert.equal(r.status,400);
- r=await handler(req({mode:'url',url:'https://www.instagram.com/reel/abc/'}));assert.equal(r.status,422);assert.equal(payload.tools[0].type,'url_context');
+ r=await handler(req({mode:'url',url:'https://www.instagram.com/reel/abc/'}));assert.equal(r.status,422);assert.ok(payload.tools[0].urlContext);
  // Separate runtime: test public share redirects, block login/external redirects,
  // and ensure only canonical public links go to Gemini.
- let shareHandler,redirectTo='/reel/Abc_123/?igsh=tracking',shareStatus=302,googleRequests=0,instagramRequests=0;
+ let shareHandler,redirectTo='/reel/DhN8bP0q4tQ/?igsh=tracking',shareStatus=302,googleRequests=0,instagramRequests=0;
  vm.runInNewContext(stripTypeScriptTypes(fs.readFileSync(require('path').join(__dirname,'../supabase/functions/ricettario-import/index.ts'),'utf8')),{...context,Deno:{env:{get:k=>env[k]},serve:fn=>shareHandler=fn},fetch:async(url,opts)=>{
   if(String(url).startsWith('https://www.instagram.com/')){
    instagramRequests++;assert.equal(opts.redirect,'manual');assert.equal(opts.method,'GET');assert.ok(!opts.headers.Cookie);
    return new Response(null,{status:shareStatus,headers:redirectTo?{location:redirectTo}:{}});
   }
   googleRequests++;assert.ok(String(url).startsWith('https://generativelanguage.googleapis.com/'));payload=JSON.parse(opts.body);
-  return new Response(JSON.stringify({steps:[{type:'url_context_result',status:'success'},{type:'model_output',content:[{type:'text',text:JSON.stringify({recipes:[{title:'Test',ingredients:['100 g ceci'],steps:['Cuoci']}]})}]}]}));
+  if(String(url).endsWith(':generateContent')){
+   assert.ok(payload.tools[0].urlContext);assert.equal(payload.generationConfig.responseMimeType,undefined);
+   const target=payload.contents[0].parts[0].text.match(/https:\/\/www.instagram.com[^\s]+/)[0];
+   return new Response(JSON.stringify({candidates:[{urlContextMetadata:{urlMetadata:[{retrievedUrl:target,urlRetrievalStatus:'URL_RETRIEVAL_STATUS_SUCCESS'}]},content:{parts:[{text:'Farinata test; 100 g ceci; cuoci.'}]},finishReason:'STOP'}]}));
+  }
+  assert.equal(payload.tools,undefined);assert.ok(payload.input.includes('100 g ceci'));
+  return new Response(JSON.stringify({steps:[{type:'model_output',content:[{type:'text',text:JSON.stringify({recipes:[{title:'Test',ingredients:['100 g ceci'],steps:['Cuoci']}]})}]}]}));
  }});
- r=await shareHandler(req({mode:'url',url:instagramShared}));assert.equal(r.status,200);assert.equal((await r.json()).source,'https://www.instagram.com/reel/Abc_123/');assert.ok(payload.input.endsWith('https://www.instagram.com/reel/Abc_123/'));
- redirectTo='https://evil.example/';r=await shareHandler(req({mode:'url',url:instagramShared}));assert.equal(r.status,422);assert.equal(googleRequests,1);
- redirectTo='/accounts/login/';r=await shareHandler(req({mode:'url',url:instagramShared}));assert.equal(r.status,422);assert.equal(googleRequests,1);
- shareStatus=403;redirectTo='';r=await shareHandler(req({mode:'url',url:instagramShared}));assert.equal(r.status,422);assert.equal(googleRequests,1);
- shareStatus=200;r=await shareHandler(req({mode:'url',url:instagramShared}));assert.equal(r.status,200);assert.equal((await r.json()).source,instagramShared);assert.equal(googleRequests,2);
- shareStatus=302;redirectTo='/share/RBVwWK3cp/';r=await shareHandler(req({mode:'url',url:instagramShared}));assert.equal(r.status,422);assert.equal(googleRequests,2);assert.equal(instagramRequests,6);
+ r=await shareHandler(req({mode:'url',url:instagramShared}));assert.equal(r.status,200);assert.equal((await r.json()).source,'https://www.instagram.com/reel/DhN8bP0q4tQ/');assert.ok(payload.input.includes('Farinata test'));
+ redirectTo='https://evil.example/';r=await shareHandler(req({mode:'url',url:instagramShared}));assert.equal(r.status,422);assert.equal(googleRequests,2);
+ redirectTo='/accounts/login/';r=await shareHandler(req({mode:'url',url:instagramShared}));assert.equal(r.status,422);assert.equal(googleRequests,2);
+ shareStatus=403;redirectTo='';r=await shareHandler(req({mode:'url',url:instagramShared}));assert.equal(r.status,422);assert.equal(googleRequests,2);
+ shareStatus=200;r=await shareHandler(req({mode:'url',url:instagramShared}));assert.equal(r.status,200);assert.equal((await r.json()).source,instagramShared);assert.equal(googleRequests,4);
+ shareStatus=302;redirectTo='/share/RBVwWK3cp/';r=await shareHandler(req({mode:'url',url:instagramShared}));assert.equal(r.status,422);assert.equal(googleRequests,4);assert.equal(instagramRequests,6);
+ let diagnosticHandler,diagnostic='error',structuredCalls=0;
+ const actual='https://www.instagram.com/reel/DhN8bP0q4tQ/';
+ vm.runInNewContext(stripTypeScriptTypes(fs.readFileSync(require('path').join(__dirname,'../supabase/functions/ricettario-import/index.ts'),'utf8')),{...context,Deno:{env:{get:k=>env[k]},serve:fn=>diagnosticHandler=fn},fetch:async(url,opts)=>{
+  if(String(url).endsWith(':generateContent')){
+   const candidate={urlContextMetadata:{urlMetadata:[{retrievedUrl:diagnostic==='wrong'?'https://www.instagram.com/reel/other/':actual,urlRetrievalStatus:diagnostic==='error'?'URL_RETRIEVAL_STATUS_ERROR':'URL_RETRIEVAL_STATUS_SUCCESS'}]},content:{parts:[{text:diagnostic==='empty'?'NESSUNA_RICETTA':'100 g ceci; Cuoci.'}]},finishReason:'STOP'};
+   if(diagnostic==='missing')delete candidate.urlContextMetadata;
+   if(diagnostic==='quota')return new Response(null,{status:429});
+   return new Response(JSON.stringify({candidates:[candidate]}));
+  }
+  structuredCalls++;return new Response(JSON.stringify({steps:[{type:'model_output',content:[{type:'text',text:JSON.stringify({recipes:[{title:'Test',ingredients:['100 g ceci'],steps:['Cuoci']}]})}]}]}));
+ }});
+ for(const mode of ['error','wrong','missing','empty','quota','success']){
+  diagnostic=mode;r=await diagnosticHandler(req({mode:'url',url:actual}));assert.equal(r.status,mode==='success'?200:mode==='quota'?429:422);
+  if(mode==='error')assert.match((await r.json()).error,/lettura URL fallita/);
+ }
+ assert.equal(structuredCalls,1);
  console.log('Social: riconoscimento, share, YouTube video, MIME, fallback URL non confermato OK');
 })().catch(err=>{console.error(err);process.exit(1);});
