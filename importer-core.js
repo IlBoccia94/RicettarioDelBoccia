@@ -40,7 +40,8 @@ function socialLink(value){
  }
  if(['instagram.com','www.instagram.com','m.instagram.com'].includes(host)){
   const m=path.match(/^\/(reel|reels|p|tv)\/([\w-]+)\/?$/i);
-  return {platform:'Instagram',url:m?'https://www.instagram.com/'+(m[1]==='reels'?'reel':m[1])+'/'+m[2]+'/':'',video:true};
+  const share=path.match(/^\/share\/(?:reel\/|p\/)?[\w-]{1,128}\/?$/);
+  return {platform:'Instagram',url:m?'https://www.instagram.com/'+(m[1]==='reels'?'reel':m[1])+'/'+m[2]+'/':share?'https://www.instagram.com'+path.replace(/\/$/,'')+'/':'',video:true};
  }
  if(['tiktok.com','www.tiktok.com','m.tiktok.com','vm.tiktok.com','vt.tiktok.com'].includes(host)){
   const full=path.match(/^\/@[\w.-]+\/video\/\d+\/?$/),short=/^\/[\w-]+\/?$/.test(path)&&['vm.tiktok.com','vt.tiktok.com'].includes(host),t=/^\/t\/[\w-]+\/?$/.test(path);
