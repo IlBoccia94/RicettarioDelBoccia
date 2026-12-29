@@ -1,4 +1,4 @@
-const VERSION = '39';
+const VERSION = '40';
 const CACHE = 'boccia-ricettario-v'+VERSION;
 const scope = new URL(self.registration.scope);
 const url = path => new URL(path,scope).href;
