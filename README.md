@@ -124,3 +124,7 @@ Nell'editor di una ricetta già salvata si può scegliere una foto dal dispositi
 - La scheda Video accetta MP4, WebM e MOV: Gemini opzionale analizza audio e immagini per file fino a 6 MB, con il codice condiviso già esistente; l'OCR locale campiona fino a 12 fotogrammi per video fino a 25 MB / 3 minuti. Non è una trascrizione audio, può perdere scritte brevi: correggere e rielaborare il testo estratto. Non vengono caricati automaticamente file senza consenso AI.
 - La PWA registra un Web Share Target GET per link/testo pubblico su browser e sistemi operativi compatibili (ad esempio Chrome Android). Non accetta file condivisi direttamente. Potrebbe richiedere reinstallazione; i parametri vengono rimossi dall'URL client dopo la ricezione, ma possono apparire nei log di navigazione: non condividere testo privato. Non analizza né salva automaticamente.
 - Nessun nuovo account, download social o servizio a pagamento. L'accesso Gemini resta limitato dalla quota e configurazione del progetto Free; i risultati sono bozze da verificare.
+
+## Versione 40 — link Instagram condivisi
+
+Riconosce anche gli URL pubblici /share/ (incluse le varianti /share/reel/ e /share/p/). Il backend prova a risolvere i redirect HTTP su domini Instagram consentiti, senza credenziali, senza oltrepassare login o protezioni; se l’accesso è bloccato propone il link diretto, la descrizione o il video autorizzato. La lettura del contenuto dipende sempre dalla disponibilità pubblica.
