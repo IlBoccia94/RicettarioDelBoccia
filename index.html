@@ -6,25 +6,25 @@
   <meta name="theme-color" content="#263a31">
   <meta name="description" content="Il nostro ricettario — tutte le tue ricette, in cucina e ovunque.">
   <title>Il nostro ricettario</title>
-  <link rel="manifest" href="manifest.webmanifest?v=38">
+  <link rel="manifest" href="manifest.webmanifest?v=39">
   <link rel="icon" href="assets/icon-botanico-192.png">
   <link rel="apple-touch-icon" href="assets/icon-botanico-192.png">
-  <link rel="stylesheet" href="styles.css?v=38">
-  <script defer src="planner.js?v=38"></script>
-  <script defer src="catalog-cache.js?v=38"></script>
-  <script defer src="app.js?v=38"></script>
-  <script defer src="timer-alarm.js?v=38"></script>
-  <script defer src="workspace.js?v=38"></script>
-  <script defer src="sync-core.js?v=38"></script>
-  <script defer src="sync-config.js?v=38"></script>
-  <script defer src="intelligence-core.js?v=38"></script>
-  <script defer src="activity.js?v=38"></script>
-  <script defer src="pantry-core.js?v=38"></script>
-  <script defer src="pantry.js?v=38"></script>
-  <script defer src="extras.js?v=38"></script>
-  <script defer src="sync.js?v=38"></script>
-  <script defer src="importer-core.js?v=38"></script>
-  <script defer src="recipe-import.js?v=38"></script>
+  <link rel="stylesheet" href="styles.css?v=39">
+  <script defer src="planner.js?v=39"></script>
+  <script defer src="catalog-cache.js?v=39"></script>
+  <script defer src="app.js?v=39"></script>
+  <script defer src="timer-alarm.js?v=39"></script>
+  <script defer src="workspace.js?v=39"></script>
+  <script defer src="sync-core.js?v=39"></script>
+  <script defer src="sync-config.js?v=39"></script>
+  <script defer src="intelligence-core.js?v=39"></script>
+  <script defer src="activity.js?v=39"></script>
+  <script defer src="pantry-core.js?v=39"></script>
+  <script defer src="pantry.js?v=39"></script>
+  <script defer src="extras.js?v=39"></script>
+  <script defer src="sync.js?v=39"></script>
+  <script defer src="importer-core.js?v=39"></script>
+  <script defer src="recipe-import.js?v=39"></script>
 </head>
 <body>
   <header class="topbar" inert>
@@ -68,19 +68,21 @@
   <dialog id="recipe-importer" aria-labelledby="importer-title">
     <div class="import-shell">
       <div class="dialog-head"><h2 id="importer-title">Importa ricette</h2><button class="icon-button" type="button" id="close-importer" aria-label="Chiudi importazione">×</button></div>
-      <p class="import-intro">Da un documento, una foto o una pagina web. Controlla le bozze prima di aggiungerle al ricettario.</p>
+      <p class="import-intro">Da link, video, documenti, foto o testo. Controlla le bozze prima di aggiungerle al ricettario.</p>
       <div class="import-tabs" role="group" aria-label="Origine della ricetta">
-        <button class="button subtle" data-import-mode="pdf" aria-pressed="true">PDF</button><button class="button subtle" data-import-mode="photo" aria-pressed="false">Foto</button><button class="button subtle" data-import-mode="url" aria-pressed="false">Link</button><button class="button subtle" data-import-mode="text" aria-pressed="false">Testo</button>
+        <button class="button subtle" data-import-mode="pdf" aria-pressed="true">PDF</button><button class="button subtle" data-import-mode="photo" aria-pressed="false">Foto</button><button class="button subtle" data-import-mode="url" aria-pressed="false">Link</button><button class="button subtle" data-import-mode="video" aria-pressed="false">Video</button><button class="button subtle" data-import-mode="text" aria-pressed="false">Testo</button>
       </div>
       <div id="import-pdf-panel"><label>Documento PDF<input id="import-pdf" type="file" accept=".pdf,application/pdf"></label><small>Fino a 60 pagine e 25 MB per documento. Per documenti più grandi, dividi il PDF.</small></div>
       <div id="import-photo-panel" hidden><label>Foto della ricetta<input id="import-photos" type="file" accept="image/*" multiple></label><label>Oppure scatta una foto<input id="import-camera" type="file" accept="image/*" capture="environment"></label><small>Puoi scegliere fino a 10 immagini, nell'ordine delle pagine.</small></div>
-      <div id="import-url-panel" hidden><label>Link pubblico della ricetta<input id="import-url" type="url" placeholder="https://…" autocomplete="off"></label><small>Alcuni siti bloccano la lettura automatica. In alternativa incolla il testo.</small></div>
+      <div id="import-url-panel" hidden><label>Link pubblico della ricetta<input id="import-url" type="url" placeholder="https://…" autocomplete="off"></label><small>Supporta siti di ricette, Instagram, TikTok e YouTube (anche Shorts). I social possono limitare la lettura.</small>
+        <div id="import-social" hidden><p id="import-social-status" class="import-help"></p><label>Descrizione o trascrizione del video (facoltativa)<textarea id="import-social-text" rows="5" placeholder="Incolla qui ingredienti e procedimento del post, se disponibili"></textarea></label><small>Se inserisci il testo, verrà analizzato al posto del link, conservando la fonte.</small><button type="button" class="button subtle" id="import-social-video">Ho un video sul dispositivo</button></div></div>
+      <div id="import-video-panel" hidden><label>Video della ricetta<input id="import-video" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov"></label><small>Usa un video che puoi condividere. Gemini legge audio e immagini (max 6 MB); senza Gemini si leggono le scritte in alcuni fotogrammi (max 25 MB, 3 minuti). Il parlato non viene trascritto in locale.</small><p id="import-video-source" class="import-help" hidden></p></div>
       <div id="import-text-panel" hidden><label>Testo della ricetta o di più ricette<textarea id="import-text" rows="8" placeholder="Titolo&#10;Ingredienti&#10;…&#10;Procedimento&#10;…"></textarea></label></div>
       <details class="import-settings"><summary>Interpretazione intelligente (Gemini, quota gratuita)</summary>
         <label class="import-check"><input id="import-ai" type="checkbox"> Usa Gemini per migliorare il riconoscimento</label>
-        <label class="import-check"><input id="import-ai-vision" type="checkbox"> Analizza direttamente PDF e foto con Gemini (utile per scansioni, manoscritti o impaginazioni complesse; max 6 MB di file)</label>
+        <label class="import-check"><input id="import-ai-vision" type="checkbox"> Analizza direttamente PDF, foto e video con Gemini (utile per scansioni, manoscritti o impaginazioni complesse; max 6 MB di file)</label>
         <label>Codice importazione condiviso<input type="password" id="import-code" maxlength="128" autocomplete="off"></label>
-        <small>Il testo estratto o il link sarà inviato a Google solo se abiliti Gemini; attivando la lettura diretta invierai anche i file. Non usare contenuti riservati. Il codice non viene salvato. Nessun servizio a pagamento attivato. In modalità senza AI si usano regole locali; i siti supportati possono essere letti tramite la funzione protetta dal codice.</small>
+        <small>Il testo estratto o il link sarà inviato a Google solo se abiliti Gemini; attivando la lettura diretta (o scegliendo Gemini per un video) invierai anche i file. Non usare contenuti riservati. Il codice non viene salvato. Nessun servizio a pagamento attivato. In modalità senza AI si usano regole locali; i siti supportati possono essere letti tramite la funzione protetta dal codice.</small>
       </details>
       <div class="import-toolbar"><button class="button primary" type="button" id="analyze-import">Analizza ricette</button><button class="button subtle" type="button" id="cancel-analysis" hidden>Interrompi</button></div>
       <p id="import-progress" role="status" aria-live="polite"></p><div id="import-error" class="error" role="alert"></div>
