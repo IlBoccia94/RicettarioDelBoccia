@@ -7,7 +7,7 @@ const maxBytes=25*1024*1024;const maxText=120000;
 const active=n=>n===run&&!controller?.signal.aborted;
 function progress(message,n=run){if(active(n))el('import-progress').textContent=message;}
 function error(message){el('import-error').textContent=message||'';}
-function setBusy(value){busy=value;el('analyze-import').disabled=value;el('reanalyze-import').disabled=value;el('cancel-analysis').hidden=!value;el('save-import').disabled=true;modal.querySelectorAll('[data-import-mode],#import-pdf,#import-photos,#import-camera,#import-url,#import-social-text,#import-social-video,#import-video,#import-text,#import-extracted,#import-ai,#import-ai-vision,#import-code').forEach(x=>x.disabled=value);if(!value)updateSave();}
+function setBusy(value){busy=value;el('analyze-import').disabled=value;el('reanalyze-import').disabled=value;el('cancel-analysis').hidden=!value;el('save-import').disabled=true;modal.querySelectorAll('[data-import-mode],#import-pdf,#import-photos,#import-camera,#import-url,#import-social-text,#import-social-video,#import-video,#import-text,#import-text-file,#import-extracted,#import-ai,#import-ai-vision,#import-code').forEach(x=>x.disabled=value);if(!value)updateSave();}
 function invalidate(){run++;controller?.abort();controller=null;if(worker){worker.terminate().catch(()=>{});worker=null;}setBusy(false);}
 function stop(){if(!busy)return;invalidate();el('import-progress').textContent='Analisi interrotta. Puoi riprovare.';}
 function clearDrafts(){drafts=[];el('import-results').replaceChildren();el('import-review').hidden=true;el('import-confirmed').checked=false;updateSave();}
@@ -24,8 +24,13 @@ el('import-recipes').onclick=open;
 modal.querySelectorAll('[data-import-mode]').forEach(x=>x.onclick=()=>setMode(x.dataset.importMode));
 el('close-importer').onclick=()=>{if(busy){stop();}if(drafts.length&&!confirm('Chiudere e scartare le bozze non salvate?'))return;reset();modal.close();};
 modal.addEventListener('cancel',e=>{e.preventDefault();el('close-importer').click();});
-function reset(){invalidate();clearDrafts();source='';linkedVideo='';sharedSource='';el('import-video-source').hidden=true;el('import-video-source').textContent='';error('');el('import-progress').textContent='';el('import-extracted-panel').hidden=true;el('import-extracted').value='';['import-pdf','import-photos','import-camera','import-url','import-social-text','import-video','import-text','import-code'].forEach(k=>el(k).value='');socialInfo();}
+function reset(){invalidate();clearDrafts();source='';linkedVideo='';sharedSource='';el('import-video-source').hidden=true;el('import-video-source').textContent='';error('');el('import-progress').textContent='';el('import-extracted-panel').hidden=true;el('import-extracted').value='';['import-pdf','import-photos','import-camera','import-url','import-social-text','import-video','import-text','import-text-file','import-code'].forEach(k=>el(k).value='');socialInfo();}
 el('cancel-analysis').onclick=stop;
+el('import-text-file').onchange=async()=>{
+ const input=el('import-text-file'),file=input.files[0];if(!file||busy)return;
+ if(file.size>maxText||!(/\.txt$/i.test(file.name)||file.type==='text/plain')){error('Seleziona un file TXT di massimo 120 KB.');input.value='';return;}
+ try{const text=await file.text();if(input.files[0]!==file||busy)return;el('import-text').value=text;sharedSource=file.name;error('');}catch{error('File di testo non leggibile.');}
+};
 function requireOnline(){if(!navigator.onLine)throw Error('Serve una connessione Internet per scaricare gli strumenti la prima volta o usare Gemini. Puoi incollare il testo anche offline.');}
 async function loadPdf(){if(pdfLib)return pdfLib;requireOnline();const base='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';pdfLib=await import(base+'pdf.mjs');pdfLib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.mjs';return pdfLib;}
 async function loadOCR(){if(tesseract)return tesseract;requireOnline();if(!window.Tesseract)await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js';s.onload=resolve;s.onerror=()=>{s.remove();reject(Error('Impossibile caricare OCR. Verifica la connessione.'));};document.head.append(s);});tesseract=window.Tesseract;if(!tesseract)throw Error('OCR non disponibile.');return tesseract;}
