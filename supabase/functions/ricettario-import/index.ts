@@ -21,6 +21,38 @@ async function boundedBody(response:Request|Response,max:number){
  const reader=response.body?.getReader();if(!reader)return '';const decoder=new TextDecoder();let total=0,out='';
  try{while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>max){await reader.cancel();throw Error('Contenuto troppo grande.');}out+=decoder.decode(value,{stream:true});}return out+decoder.decode();}finally{reader.releaseLock();}
 }
+// Resolve only official Instagram share redirects. Never fetch arbitrary destinations,
+ // forward credentials, or follow login/challenge/consent redirects.
+const instagramHosts=new Set(['instagram.com','www.instagram.com','m.instagram.com']);
+const instagramShare=/^\/share\/(?:reel\/|p\/)?[\w-]{1,128}\/?$/;
+const instagramPost=/^\/(reel|reels|p|tv)\/([\w-]{1,128})\/?$/i;
+const instagramBlocked='Instagram non rende disponibile il link di condivisione. Aprilo nell’app e copia il link diretto /reel/ o /p/, oppure incolla la descrizione.';
+async function resolveInstagramShare(value:URL){
+ if(!instagramHosts.has(value.hostname)||!instagramShare.test(value.pathname))return value.href;
+ const original=new URL('https://www.instagram.com'+value.pathname.replace(/\/$/,'')+'/');
+ let current=original;
+ const signal=AbortSignal.timeout(8000);
+ const visited=new Set<string>();
+ for(let i=0;i<4;i++){
+  if(visited.has(current.href))throw Error(instagramBlocked);visited.add(current.href);
+  let response:Response;try{response=await fetch(current,{method:'GET',redirect:'manual',signal,headers:{'Accept':'text/html'}});}catch{throw Error(instagramBlocked);}
+  const status=response.status,location=response.headers.get('location');
+  await response.body?.cancel();
+  if(status>=300&&status<400&&location){
+   let next:URL;try{next=validURL(new URL(location,current).href);}catch{throw Error(instagramBlocked);}
+   if(!instagramHosts.has(next.hostname))throw Error(instagramBlocked);
+   const post=next.pathname.match(instagramPost);
+   if(post)return 'https://www.instagram.com/'+(post[1].toLowerCase()==='reels'?'reel':post[1].toLowerCase())+'/'+post[2]+'/';
+   if(!instagramShare.test(next.pathname))throw Error(instagramBlocked);
+   current=new URL('https://www.instagram.com'+next.pathname.replace(/\/$/,'')+'/');continue;
+  }
+  // An ordinary public HTML response can be read by URL Context; no extraction
+  // from hidden scripts or use of private endpoints, cookies, or browser sessions.
+  if(response.ok)return current.href;
+  throw Error(instagramBlocked);
+ }
+ throw Error(instagramBlocked);
+}
 function youtubeURL(value:unknown){
  const u=validURL(value);if(u.hostname!=='www.youtube.com'||u.pathname!=='/watch'||!/^[\w-]{11}$/.test(u.searchParams.get('v')||''))throw Error('Link YouTube non valido.');
  return 'https://www.youtube.com/watch?v='+u.searchParams.get('v');
@@ -61,8 +93,8 @@ Deno.serve(async(req:Request)=>{
   if(body?.mode==='site')return reply(200,await readSite(body.url));
   if(body?.mode!=='text'&&body?.mode!=='url'&&body?.mode!=='media'&&body?.mode!=='youtube')return reply(400,{error:'Modalità non valida.'});
   const key=Deno.env.get('RICETTARIO_GEMINI_API_KEY');if(!key)return reply(503,{error:'Gemini non configurato. Usa l’estrazione locale.'});
-  const isURL=body.mode==='url';let input:string|Array<Record<string,string>>;
-  if(isURL){const u=validURL(body.url);input=instruction+' Recupera esclusivamente questa pagina con URL Context. Se è un post social, usa solo la descrizione/testo realmente leggibile; un titolo, un’anteprima o una pagina di login da soli non costituiscono una ricetta. Non supporre il contenuto del video. URL: '+u.href;}
+  const isURL=body.mode==='url';let input:string|Array<Record<string,string>>,resolvedURL:string|undefined;
+  if(isURL){resolvedURL=await resolveInstagramShare(validURL(body.url));input=instruction+' Recupera esclusivamente questa pagina con URL Context. Se è un post social, usa solo la descrizione/testo realmente leggibile; un titolo, un’anteprima o una pagina di login da soli non costituiscono una ricetta. Non supporre il contenuto del video. URL: '+resolvedURL;}
   else if(body.mode==='youtube'){input=[{type:'text',text:instruction+' Analizza il parlato, le scritte visibili e le azioni effettivamente osservate nel video. Non dedurre quantità da immagini. Se non riesci a leggere il video restituisci recipes vuoto.'},{type:'video',uri:youtubeURL(body.url)}];}
   else if(body.mode==='media'){
    if(!Array.isArray(body.files)||!body.files.length||body.files.length>10)return reply(400,{error:'Seleziona al massimo 10 file.'});
@@ -84,6 +116,6 @@ Deno.serve(async(req:Request)=>{
   }
   const raw=blocks.map((b:any)=>b.text).join('');let parsed;try{parsed=JSON.parse(raw);}catch{return reply(502,{error:'Risposta AI incompleta. Prova con meno pagine o usa la lettura locale.'});}
   if(!Array.isArray(parsed?.recipes)||parsed.recipes.length>100)return reply(422,{error:'Risposta AI non valida o troppe ricette: suddividi il documento.'});
-  return reply(200,{recipes:parsed.recipes});
- }catch(err){const message=err instanceof Error?err.message:'';const safe=['Link YouTube non valido.','URL non valido.','Usa un URL HTTPS pubblico.','Sito non supportato dall’estrazione senza AI.','Il sito non consente la lettura. Incolla il testo o usa Gemini.','Nessuna ricetta strutturata rilevata. Incolla il testo o usa Gemini.','Contenuto troppo grande.','Reindirizzamento non valido.'];return reply(422,{error:safe.includes(message)?message:'Lettura non riuscita. Riprova o incolla il testo.'});}
+  return reply(200,{recipes:parsed.recipes,...(resolvedURL?{source:resolvedURL}:{})});
+ }catch(err){const message=err instanceof Error?err.message:'';const safe=[instagramBlocked,'Link YouTube non valido.','URL non valido.','Usa un URL HTTPS pubblico.','Sito non supportato dall’estrazione senza AI.','Il sito non consente la lettura. Incolla il testo o usa Gemini.','Nessuna ricetta strutturata rilevata. Incolla il testo o usa Gemini.','Contenuto troppo grande.','Reindirizzamento non valido.'];return reply(422,{error:safe.includes(message)?message:'Lettura non riuscita. Riprova o incolla il testo.'});}
 });
