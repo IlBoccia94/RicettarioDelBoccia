@@ -118,9 +118,10 @@ async function readSocial(social,n){
  source=social.url;const caption=el('import-social-text').value.trim();
  if(caption){el('import-extracted').value=caption;el('import-extracted-panel').hidden=false;return interpret(caption,n);}
  if(!el('import-ai').checked)throw Error('Attiva Gemini e inserisci il codice condiviso, oppure incolla la descrizione o seleziona un video.');
- progress(social.platform==='YouTube'?'Gemini sta analizzando il video YouTube…':'Gemini sta cercando la descrizione pubblica…',n);
+ progress(social.platform==='YouTube'?'Gemini sta analizzando il video YouTube…':social.platform==='Instagram'&&new URL(social.url).pathname.startsWith('/share/')?'Apertura del link condiviso Instagram e ricerca della descrizione…':'Gemini sta cercando la descrizione pubblica…',n);
  try{
   const data=await remote({mode:social.platform==='YouTube'?'youtube':'url',url:social.url},n);
+  const resolved=core.socialLink(data.source);if(resolved?.platform===social.platform&&resolved.url)source=resolved.url;
   const list=data.recipes.map(r=>core.normalize(r,source)).filter(Boolean);
   if(list.some(d=>d.recipe.ingredients.length||d.recipe.steps.length))return list;
   throw Error('Nessuna ricetta leggibile nel contenuto.');
